@@ -393,7 +393,12 @@ test_that("download_data passes path to the constituents reader", {
 })
 
 test_that("a web page instead of the holdings CSV fails with a clear message", {
-  html <- "<!doctype html>\n<html><head><title>iShares</title></head>\n<body>Asset Class</body></html>"
+  html <- paste(
+    "<!doctype html>",
+    "<html><head><title>iShares</title></head>",
+    "<body>Asset Class</body></html>",
+    sep = "\n"
+  )
   testthat::local_mocked_bindings(
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
@@ -415,7 +420,7 @@ test_that("a web page instead of the holdings CSV fails with a clear message", {
   expect_error(download_data_constituents(path = path), "is a web page")
 })
 
-test_that("exchange names of iShares' US holdings files get suffixes and currencies", {
+test_that("exchange names of iShares' US files get suffixes and currencies", {
   exchanges <- c(
     "Hong Kong Exchanges And Clearing Ltd",
     "Korea Exchange (Stock Market)",
@@ -458,7 +463,10 @@ test_that("US indexes point to iShares' latest-holdings files", {
           "Russell 3000", "S&P SmallCap 600", "MSCI World",
           "MSCI Emerging Markets", "MSCI ACWI")
   expect_true(all(grepl(
-    "^https://www\\.ishares\\.com/us/products/[0-9]+/[a-z0-9-]+/latest-holdings\\.csv$",
+    paste0(
+      "^https://www\\.ishares\\.com/us/products/[0-9]+/[a-z0-9-]+/",
+      "latest-holdings\\.csv$"
+    ),
     urls$url[urls$index %in% us]
   )))
 })
