@@ -117,6 +117,30 @@ download_data_constituents <- function(index = NULL, path = NULL) {
     text <- suppressWarnings(httr2::resp_body_string(response))
   }
 
+  # iShares answers a moved or retired holdings link with a web page, not
+  # an error, which would otherwise be parsed as a table.
+  if (grepl("^\\s*<(!doctype html|html)", text, ignore.case = TRUE)) {
+    if (is.null(path)) {
+      cli::cli_abort(
+        c(
+          paste(
+            "Got a web page instead of the holdings CSV for index",
+            "{.val {index}} from {.url {url}}."
+          ),
+          "i" = paste(
+            "iShares changed its website in December 2026 and no longer",
+            "serves this file at that address. Download the holdings CSV",
+            "from the fund's web page in your browser and pass it via",
+            "{.arg path}, e.g.",
+            "{.code download_data(\"Index Constituents\",",
+            "path = \"holdings.csv\")}."
+          )
+        )
+      )
+    }
+    cli::cli_abort("{.file {path}} is a web page, not a holdings CSV.")
+  }
+
   # Find the header row instead of skipping a fixed number of rows.
   lines <- strsplit(text, "\r?\n")[[1]]
   start <- which(grepl("Anlageklasse|Asset Class", lines))[1]
@@ -174,7 +198,8 @@ download_data_constituents <- function(index = NULL, path = NULL) {
     ) |>
     mutate(
       symbol = case_when(
-        exchange %in% c("Xetra", "Deutsche B\u00f6rse AG") ~
+        exchange %in%
+          c("Xetra", "Deutsche B\u00f6rse AG", "Deutsche Boerse Xetra") ~
           paste0(.data$symbol, ".DE"),
         exchange == "Boerse Berlin" ~ paste0(.data$symbol, ".BE"),
         exchange == "Borsa Italiana" ~ paste0(.data$symbol, ".MI"),
@@ -200,7 +225,12 @@ download_data_constituents <- function(index = NULL, path = NULL) {
           .data$symbol,
           ".T"
         ),
-        exchange == "Hong Kong Stock Exchange" ~ paste0(
+        exchange %in%
+          c(
+            "Hong Kong Stock Exchange",
+            "Hong Kong Exchanges And Clearing Ltd"
+          ) ~
+          paste0(
           .data$symbol,
           ".HK"
         ),
@@ -208,10 +238,16 @@ download_data_constituents <- function(index = NULL, path = NULL) {
           .data$symbol,
           ".TO"
         ),
-        exchange == "Euronext Brussels" ~ paste0(.data$symbol, ".BR"),
-        exchange == "Euronext Lisbon" ~ paste0(.data$symbol, ".LS"),
-        exchange == "Bovespa" ~ paste0(.data$symbol, ".SA"),
-        exchange == "Mexican Stock Exchange" ~ paste0(
+        exchange %in%
+          c("Euronext Brussels", "Nyse Euronext - Euronext Brussels") ~
+          paste0(.data$symbol, ".BR"),
+        exchange %in%
+          c("Euronext Lisbon", "Nyse Euronext - Euronext Lisbon") ~
+          paste0(.data$symbol, ".LS"),
+        exchange %in% c("Bovespa", "XBSP") ~ paste0(.data$symbol, ".SA"),
+        exchange %in%
+          c("Mexican Stock Exchange", "Bolsa Mexicana De Valores") ~
+          paste0(
           .data$symbol,
           ".MX"
         ),
@@ -219,7 +255,7 @@ download_data_constituents <- function(index = NULL, path = NULL) {
           .data$symbol,
           ".ST"
         ),
-        exchange == "Oslo Stock Exchange" ~ paste0(
+        exchange %in% c("Oslo Stock Exchange", "Oslo Bors Asa") ~ paste0(
           .data$symbol,
           ".OL"
         ),
@@ -227,7 +263,9 @@ download_data_constituents <- function(index = NULL, path = NULL) {
           .data$symbol,
           ".J"
         ),
-        exchange == "Korea Exchange" ~ paste0(.data$symbol, ".KS"),
+        exchange %in%
+          c("Korea Exchange", "Korea Exchange (Stock Market)") ~
+          paste0(.data$symbol, ".KS"),
         exchange == "Shanghai Stock Exchange" ~ paste0(
           .data$symbol,
           ".SS"
@@ -243,7 +281,12 @@ download_data_constituents <- function(index = NULL, path = NULL) {
     mutate(
       currency = case_when(
         exchange %in%
-          c("Xetra", "Boerse Berlin", "Deutsche B\u00f6rse AG") ~
+          c(
+            "Xetra",
+            "Boerse Berlin",
+            "Deutsche B\u00f6rse AG",
+            "Deutsche Boerse Xetra"
+          ) ~
           "EUR",
         exchange == "Borsa Italiana" ~ "EUR",
         exchange == "Nyse Euronext - Euronext Paris" ~ "EUR",
@@ -255,16 +298,26 @@ download_data_constituents <- function(index = NULL, path = NULL) {
         exchange == "SIX Swiss Exchange" ~ "CHF",
         exchange == "Tel Aviv Stock Exchange" ~ "ILS",
         exchange == "Tokyo Stock Exchange" ~ "JPY",
-        exchange == "Hong Kong Stock Exchange" ~ "HKD",
+        exchange %in%
+          c(
+            "Hong Kong Stock Exchange",
+            "Hong Kong Exchanges And Clearing Ltd"
+          ) ~
+          "HKD",
         exchange == "Toronto Stock Exchange" ~ "CAD",
-        exchange == "Euronext Brussels" ~ "EUR",
-        exchange == "Euronext Lisbon" ~ "EUR",
-        exchange == "Bovespa" ~ "BRL",
-        exchange == "Mexican Stock Exchange" ~ "MXN",
+        exchange %in%
+          c("Euronext Brussels", "Nyse Euronext - Euronext Brussels") ~
+          "EUR",
+        exchange %in% c("Euronext Lisbon", "Nyse Euronext - Euronext Lisbon") ~
+          "EUR",
+        exchange %in% c("Bovespa", "XBSP") ~ "BRL",
+        exchange %in% c("Mexican Stock Exchange", "Bolsa Mexicana De Valores") ~
+          "MXN",
         exchange == "Stockholm Stock Exchange" ~ "SEK",
-        exchange == "Oslo Stock Exchange" ~ "NOK",
+        exchange %in% c("Oslo Stock Exchange", "Oslo Bors Asa") ~ "NOK",
         exchange == "Johannesburg Stock Exchange" ~ "ZAR",
-        exchange == "Korea Exchange" ~ "KRW",
+        exchange %in% c("Korea Exchange", "Korea Exchange (Stock Market)") ~
+          "KRW",
         exchange == "Shanghai Stock Exchange" ~ "CNY",
         exchange == "Shenzhen Stock Exchange" ~ "CNY",
         TRUE ~ "USD"
