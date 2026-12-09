@@ -1,5 +1,21 @@
 # tidyfinance (development version)
 
+## Bug fixes
+
+- `download_data_constituents()` works again for the S&P 500, S&P 100,
+  S&P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging
+  Markets and MSCI ACWI. iShares changed its website in December 2026, and
+  the old `.ajax?fileType=csv` holdings links now return a web page, which
+  failed with "Can't transform a data frame with duplicate names". These
+  indexes now read the `latest-holdings.csv` files of iShares' US funds
+  (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as these
+  files spell them (e.g. "Hong Kong Exchanges And Clearing Ltd") get the
+  same Yahoo suffix and currency as before.
+- The European indexes (DAX, MDAX, TecDAX, EURO STOXX 50, STOXX Europe 600,
+  MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones, Nikkei 225) have no new
+  address yet. A download that returns a web page now fails with a message
+  that says so and points to `path`, instead of a parsing error.
+
 # tidyfinance 1.0.0
 
 ## Breaking changes
