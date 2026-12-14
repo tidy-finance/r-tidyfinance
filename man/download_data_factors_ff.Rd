@@ -80,6 +80,7 @@ Other download functions:
 \code{\link[=download_data_fred_md]{download_data_fred_md()}},
 \code{\link[=download_data_huggingface]{download_data_huggingface()}},
 \code{\link[=download_data_jkp]{download_data_jkp()}},
+\code{\link[=download_data_jln]{download_data_jln()}},
 \code{\link[=download_data_macro_predictors]{download_data_macro_predictors()}},
 \code{\link[=download_data_osap]{download_data_osap()}},
 \code{\link[=download_data_pastor_stambaugh]{download_data_pastor_stambaugh()}},

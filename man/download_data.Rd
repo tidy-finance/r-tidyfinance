@@ -19,7 +19,8 @@ returned by \code{\link[=list_supported_datasets]{list_supported_datasets()}}: \
 \code{"Goyal-Welch"}, \code{"WRDS"}, \code{"Pseudo Data"}, \code{"Index Constituents"},
 \code{"FRED"}, \code{"Stock Prices"}, \code{"Open Source Asset Pricing"},
 \code{"Global Factor Data"}, \code{"Pastor-Stambaugh"}, \code{"Stambaugh-Yuan"},
-\code{"Baker-Wurgler"}, \code{"Damodaran"}, or \code{"Tidy Finance"}. Use
+\code{"Baker-Wurgler"}, \code{"Jurado-Ludvigson-Ng"}, \code{"Damodaran"}, or
+\code{"Tidy Finance"}. Use
 \code{"Pseudo Data"} to obtain pseudo data with the same schema as \code{"WRDS"}
 for testing or rendering without a WRDS subscription. The previous
 machine-readable names (e.g., \code{"famafrench"}, \code{"wrds"}, \code{"pseudo"},
@@ -99,6 +100,13 @@ download_data(
   "2020-01-01",
   "2020-12-31"
 )
+download_data(
+  "Jurado-Ludvigson-Ng",
+  "uncertainty_monthly",
+  "2020-01-01",
+  "2020-12-31",
+  horizon = 12
+)
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 download_data(
   "Tidy Finance",
@@ -143,6 +151,7 @@ Other download functions:
 \code{\link[=download_data_fred_md]{download_data_fred_md()}},
 \code{\link[=download_data_huggingface]{download_data_huggingface()}},
 \code{\link[=download_data_jkp]{download_data_jkp()}},
+\code{\link[=download_data_jln]{download_data_jln()}},
 \code{\link[=download_data_macro_predictors]{download_data_macro_predictors()}},
 \code{\link[=download_data_osap]{download_data_osap()}},
 \code{\link[=download_data_pastor_stambaugh]{download_data_pastor_stambaugh()}},
