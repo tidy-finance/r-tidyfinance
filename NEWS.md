@@ -25,10 +25,24 @@
   (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as these
   files spell them (e.g. "Hong Kong Exchanges And Clearing Ltd") get the
   same Yahoo suffix and currency as before.
-- The European indexes (DAX, MDAX, TecDAX, EURO STOXX 50, STOXX Europe 600,
-  MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones, Nikkei 225) have no new
-  address yet. A download that returns a web page now fails with a message
-  that says so and points to `path`, instead of a parsing error.
+- `download_data_constituents()` no longer returns swaps and warrants for the
+  US indexes. iShares' `latest-holdings.csv` files list them with asset class
+  "Equity", so the S&P SmallCap 600 returned 63 duplicated symbols. Rows whose
+  `Type` is not "EQUITY" are now dropped.
+- `download_data_constituents()` works again for the DAX, MDAX, TecDAX,
+  EURO STOXX 50, STOXX Europe 600, MSCI Europe, FTSE 100, Nasdaq 100, Dow
+  Jones and Nikkei 225. These indexes now read the fund documents of
+  iShares' European funds, Excel 2003 XML workbooks, which `path` also
+  accepts. The workbooks state no location and no exchange of the holdings:
+  `location` is now `NA`, and `exchange` is set from the index for indexes
+  listed on one exchange (e.g. Xetra for the DAX) and otherwise from the
+  currency where that points to one exchange (e.g. GBP, CHF, SEK). Euro
+  stocks of the EURO STOXX 50, STOXX Europe 600 and MSCI Europe have no
+  exchange and no Yahoo suffix, so two of them can share a symbol (e.g. `SAN`
+  for Banco Santander and Sanofi). TecDAX now points to the right fund
+  (portfolio ID 251975 instead of 251948).
+- A download that returns a web page now fails with a message that says so
+  and points to `path`, instead of a parsing error.
 - Downloads no longer send a random browser user agent (#356). This affects 
   Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
   Hugging Face and index constituent downloads.

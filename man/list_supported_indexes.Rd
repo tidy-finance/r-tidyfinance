@@ -10,7 +10,7 @@ list_supported_indexes()
 A tibble with three columns:
 \describe{
 \item{index}{The name of the financial index (e.g., "DAX", "S&P 500").}
-\item{url}{The URL to the CSV file containing the holdings data for the
+\item{url}{The URL to the file containing the holdings data for the
 index.}
 \item{skip}{The number of preamble lines in the CSV file. Kept for
 compatibility; the header row is detected automatically.}
@@ -18,11 +18,12 @@ compatibility; the header row is detected automatically.}
 }
 \description{
 Returns a tibble containing information about supported financial indexes.
-Each index is associated with a URL that points to a CSV file containing the
-holdings of the index. Additionally, each index has a corresponding \code{skip}
-value, which indicates the number of preamble lines in the CSV file. It is
-kept for compatibility; \code{\link[=download_data_constituents]{download_data_constituents()}} detects the header
-row automatically.
+Each index is associated with a URL that points to the holdings of an
+iShares ETF on the index: a CSV file for the US funds and TOPIX, and an
+Excel 2003 XML workbook for the European funds. Additionally, each index has
+a corresponding \code{skip} value, which indicates the number of preamble lines
+in the CSV file. It is kept for compatibility;
+\code{\link[=download_data_constituents]{download_data_constituents()}} detects the header row automatically.
 }
 \examples{
 supported_indexes <- list_supported_indexes()
