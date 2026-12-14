@@ -299,3 +299,18 @@ test_that("download_data forwards arguments to Open Source Asset Pricing", {
   download_data("Open Source Asset Pricing", "signal_doc")
   expect_identical(captured$dataset, "signal_doc")
 })
+
+test_that("download_data forwards several factors to Global Factor Data", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_jkp = function(...) {
+      captured <<- list(...)
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  download_data("Global Factor Data", factors = c("be_me", "ret_12_1"))
+  expect_identical(captured$factors, c("be_me", "ret_12_1"))
+})
