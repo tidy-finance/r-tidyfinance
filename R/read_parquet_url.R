@@ -12,7 +12,6 @@
 #' @noRd
 download_parquet_url <- function(url, path) {
   httr2::request(url) |>
-    httr2::req_user_agent(get_random_user_agent()) |>
     httr2::req_retry(
       max_tries = 3,
       is_transient = \(resp) httr2::resp_status(resp) == 429,

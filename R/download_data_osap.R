@@ -358,7 +358,6 @@ download_osap_google_drive <- function(sheet_id) {
   url <- paste0("https://drive.google.com/uc?export=download&id=", sheet_id)
 
   response <- httr2::request(url) |>
-    httr2::req_user_agent(get_random_user_agent()) |>
     httr2::req_timeout(seconds = 120) |>
     httr2::req_perform()
   body <- httr2::resp_body_string(response)

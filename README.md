@@ -291,6 +291,37 @@ download_data(
 #> # ℹ 14 more rows
 ```
 
+To download the monthly investor sentiment index of Baker and Wurgler
+(2006, 2007) from [Jeffrey Wurgler’s
+website](https://pages.stern.nyu.edu/~jwurgler/). Reading the Excel file
+requires the `readxl` package:
+
+``` r
+download_data(
+  domain = "Baker-Wurgler",
+  dataset = "sentiment_monthly",
+  start_date = "2020-01-01",
+  end_date = "2020-12-31"
+)
+#> # A tibble: 12 × 15
+#>    date       sentiment sentiment_orth   pdnd  ripo  nipo  cefd      s indpro
+#>    <date>         <dbl>          <dbl>  <dbl> <dbl> <dbl> <dbl>  <dbl>  <dbl>
+#>  1 2020-01-01   0.149           0.299  -14.1   45      13  7.17 0.102   101. 
+#>  2 2020-02-01   0.0275          0.196  -16.8   24.9    20  9.52 0.107   101. 
+#>  3 2020-03-01  -0.0673          0.709  -16.3   -8.9     5 11.5  0.0960   97.4
+#>  4 2020-04-01  -0.0806          0.978   -8.15  38.5     9 11.3  0.0875   84.6
+#>  5 2020-05-01  -0.0781          0.341  -12.3   35.4    17 11.4  0.0877   86.0
+#>  6 2020-06-01   0.00818         0.206  -13.9   36.7    36 10.5  0.0987   91.6
+#>  7 2020-07-01   0.0384          0.0360 -16.9   44.5    46 10.7  0.102    95.0
+#>  8 2020-08-01   0.0785          0.0518 -19.2   61.9    46 10.4  0.107    96.0
+#>  9 2020-09-01   0.0717         -0.0560 -18.4   33.4    65 10.3  0.111    96.0
+#> 10 2020-10-01   0.203           0.0600 -21.0   18.2    92  9.91 0.118    96.7
+#> 11 2020-11-01   0.294           0.176  -24.2   38.5    42  9.22 0.120    97.1
+#> 12 2020-12-01   0.452           0.261  -26.5   84.7    73  8.73 0.128    98.4
+#> # ℹ 6 more variables: consdur <dbl>, consnon <dbl>, consserv <dbl>,
+#> #   recess <dbl>, employ <dbl>, cpi <dbl>
+```
+
 To download the cost of capital (WACC) by industry from [Aswath
 Damodaran’s data
 library](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html),
@@ -401,14 +432,14 @@ download_data(
 #> # A tibble: 506 × 8
 #>    symbol date          volume  open   low  high close adjusted_close
 #>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
-#>  1 AAPL   2020-01-02 135480400  74.1  73.8  75.2  75.1           72.3
-#>  2 AAPL   2020-01-03 146322800  74.3  74.1  75.1  74.4           71.6
+#>  1 AAPL   2020-01-02 135480400  74.1  73.8  75.2  75.1           72.2
+#>  2 AAPL   2020-01-03 146322800  74.3  74.1  75.1  74.4           71.5
 #>  3 AAPL   2020-01-06 118387200  73.4  73.2  75.0  74.9           72.1
-#>  4 AAPL   2020-01-07 108872000  75.0  74.4  75.2  74.6           71.8
-#>  5 AAPL   2020-01-08 132079200  74.3  74.3  76.1  75.8           73.0
-#>  6 AAPL   2020-01-09 170108400  76.8  76.6  77.6  77.4           74.5
-#>  7 AAPL   2020-01-10 140644800  77.7  77.1  78.2  77.6           74.7
-#>  8 AAPL   2020-01-13 121532000  77.9  77.8  79.3  79.2           76.3
+#>  4 AAPL   2020-01-07 108872000  75.0  74.4  75.2  74.6           71.7
+#>  5 AAPL   2020-01-08 132079200  74.3  74.3  76.1  75.8           72.9
+#>  6 AAPL   2020-01-09 170108400  76.8  76.6  77.6  77.4           74.4
+#>  7 AAPL   2020-01-10 140644800  77.7  77.1  78.2  77.6           74.6
+#>  8 AAPL   2020-01-13 121532000  77.9  77.8  79.3  79.2           76.2
 #>  9 AAPL   2020-01-14 161954400  79.2  78.0  79.4  78.2           75.2
 #> 10 AAPL   2020-01-15 121923600  78.0  77.4  78.9  77.8           74.9
 #> # ℹ 496 more rows
@@ -467,10 +498,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.8s]
+#> ✔ Connected to WRDS. [3.2s]
 #> 
 #> ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP monthly data from WRDS. [5.3s]
+#> ✔ Downloaded CRSP monthly data from WRDS. [2.7s]
 #> 
 #> # A tibble: 43,478 × 15
 #>    permno date       calculation_date      ret   shrout    prc primaryexch siccd
@@ -500,10 +531,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.8s]
+#> ✔ Connected to WRDS. [3s]
 #> 
 #> ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.
-#> ✔ Downloaded Compustat annual data from WRDS. [1.1s]
+#> ✔ Downloaded Compustat annual data from WRDS. [1.2s]
 #> 
 #> # A tibble: 11,993 × 25
 #>    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb
@@ -532,10 +563,10 @@ download_data(
   dataset = "ccm_links"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [3.3s]
+#> ✔ Connected to WRDS. [3.7s]
 #> 
 #> ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP-Compustat links from WRDS. [886ms]
+#> ✔ Downloaded CRSP-Compustat links from WRDS. [988ms]
 #> 
 #> # A tibble: 33,324 × 4
 #>    permno gvkey  linkdt     linkenddt 
@@ -544,7 +575,7 @@ download_data(
 #>  2  10015 001001 1983-09-20 1986-07-31
 #>  3  10023 001002 1972-12-14 1973-06-05
 #>  4  10031 001003 1983-12-07 1989-08-16
-#>  5  54594 001004 1972-04-24 2026-10-29
+#>  5  54594 001004 1972-04-24 2026-11-18
 #>  6  61903 001005 1973-01-31 1983-01-31
 #>  7  10058 001007 1973-10-01 1979-01-30
 #>  8  10058 001007 1979-01-31 1984-09-28
@@ -564,7 +595,7 @@ download_data(
   end_date = "2021-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.7s]
+#> ✔ Connected to WRDS. [3.2s]
 #> 
 #> ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.
 #> ✔ Downloaded enhanced TRACE data from WRDS. [1.1s]

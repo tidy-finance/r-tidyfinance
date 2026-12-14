@@ -16,7 +16,6 @@ test_that("download errors can return NULL", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) fallback
   )
 
@@ -28,7 +27,6 @@ test_that("non-200 responses fail", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 500)
     }
@@ -55,7 +53,6 @@ test_that("German CSV layout is parsed and cleaned", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 200, body = csv)
     }
@@ -132,7 +129,6 @@ test_that("Asset Class layout covers exchanges and symbol rules", {
     list_supported_indexes = function() {
       tibble::tibble(index = "MSCI World", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 200, body = csv)
     }
@@ -206,7 +202,6 @@ test_that("download request pipeline is executed", {
     list_supported_indexes = function() {
       tibble::tibble(index = "S&P 500", url = "mock-url", skip = 0)
     },
-    get_random_user_agent = function() "test-agent",
     handle_download_error = function(expr, fallback) expr()
   )
 
@@ -221,14 +216,8 @@ test_that("download request pipeline is executed", {
       req$error_checked <- TRUE
       req
     },
-    req_user_agent = function(req, user_agent) {
-      expect_equal(user_agent, "test-agent")
-      req$user_agent <- user_agent
-      req
-    },
     req_perform = function(req) {
       expect_true(req$error_checked)
-      expect_equal(req$user_agent, "test-agent")
       list(status_code = 200, body = csv)
     },
     resp_body_string = function(resp) resp$body
@@ -253,7 +242,6 @@ test_that("header row is detected after a preamble", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 200, body = csv)
     }
@@ -366,7 +354,6 @@ test_that("failed downloads name the index and point to path", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "https://example.com", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 404)
     }
@@ -390,4 +377,82 @@ test_that("download_data passes path to the constituents reader", {
   out <- download_data("Index Constituents", path = file)
 
   expect_equal(out$symbol, "AAPL")
+})
+
+test_that("a web page instead of the holdings CSV fails with a clear message", {
+  html <- paste(
+    "<!doctype html>",
+    "<html><head><title>iShares</title></head>",
+    "<body>Asset Class</body></html>",
+    sep = "\n"
+  )
+  testthat::local_mocked_bindings(
+    list_supported_indexes = function() {
+      tibble::tibble(index = "DAX", url = "url", skip = 0)
+    },
+    handle_download_error = function(expr, fallback) {
+      list(status_code = 200, body = html)
+    }
+  )
+  testthat::local_mocked_bindings(
+    .package = "httr2",
+    resp_body_string = function(resp) resp$body
+  )
+
+  expect_error(download_data_constituents("DAX"), "web page instead")
+
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines(html, path)
+  expect_error(download_data_constituents(path = path), "is a web page")
+})
+
+test_that("exchange names of iShares' US files get suffixes and currencies", {
+  exchanges <- c(
+    "Hong Kong Exchanges And Clearing Ltd",
+    "Korea Exchange (Stock Market)",
+    "Nyse Euronext - Euronext Brussels",
+    "Nyse Euronext - Euronext Lisbon",
+    "Oslo Bors Asa",
+    "Deutsche Boerse Xetra",
+    "Bolsa Mexicana De Valores",
+    "XBSP",
+    "NYSE"
+  )
+  csv <- paste(
+    "Ticker,Name,Type,Sector,Asset Class,Market Value,Location,Exchange",
+    paste0(
+      "SYM", seq_along(exchanges), ",Company ", seq_along(exchanges),
+      ",EQUITY,Sector,Equity,1,Loc,", exchanges,
+      collapse = "\n"
+    ),
+    sep = "\n"
+  )
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines(csv, path)
+
+  out <- download_data_constituents(path = path)
+
+  expect_equal(
+    out$symbol,
+    c("SYM1.HK", "SYM2.KS", "SYM3.BR", "SYM4.LS", "SYM5.OL", "SYM6.DE",
+      "SYM7.MX", "SYM8.SA", "SYM9")
+  )
+  expect_equal(
+    out$currency,
+    c("HKD", "KRW", "EUR", "EUR", "NOK", "EUR", "MXN", "BRL", "USD")
+  )
+})
+
+test_that("US indexes point to iShares' latest-holdings files", {
+  urls <- list_supported_indexes()
+  us <- c("S&P 500", "S&P 100", "Russell 1000", "Russell 2000",
+          "Russell 3000", "S&P SmallCap 600", "MSCI World",
+          "MSCI Emerging Markets", "MSCI ACWI")
+  expect_true(all(grepl(
+    paste0(
+      "^https://www\\.ishares\\.com/us/products/[0-9]+/[a-z0-9-]+/",
+      "latest-holdings\\.csv$"
+    ),
+    urls$url[urls$index %in% us]
+  )))
 })
