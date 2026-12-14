@@ -390,7 +390,6 @@ test_that("a web page instead of the holdings CSV fails with a clear message", {
     list_supported_indexes = function() {
       tibble::tibble(index = "DAX", url = "url", skip = 0)
     },
-    get_random_user_agent = function() "ua",
     handle_download_error = function(expr, fallback) {
       list(status_code = 200, body = html)
     }
