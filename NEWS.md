@@ -15,6 +15,17 @@
   MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones, Nikkei 225) have no new
   address yet. A download that returns a web page now fails with a message
   that says so and points to `path`, instead of a parsing error.
+- Downloads no longer send a random browser user agent (#356). This affects 
+  Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
+  Hugging Face and index constituent downloads.
+
+## New features
+
+- New `download_data_baker_wurgler()` and `download_data("Baker-Wurgler",
+  "sentiment_monthly")` download the monthly investor sentiment index of
+  Baker and Wurgler (2006, 2007), together with its sentiment proxies and
+  macroeconomic indicators, from Jeffrey Wurgler's website. Reading the Excel
+  file requires the `readxl` package.
 
 # tidyfinance 1.0.0
 
