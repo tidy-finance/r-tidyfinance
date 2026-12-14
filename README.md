@@ -322,6 +322,38 @@ download_data(
 #> #   recess <dbl>, employ <dbl>, cpi <dbl>
 ```
 
+To download the monthly Economic Policy Uncertainty index of Baker,
+Bloom, and Davis (2016) from
+[policyuncertainty.com](https://www.policyuncertainty.com/us_monthly.html),
+optionally selecting `"epu_monthly"` (the default, the news-based index
+from 1900) or `"epu_three_component_monthly"` (the legacy
+three-component index from 1985). Reading the Excel file requires the
+`readxl` package:
+
+``` r
+download_data(
+  domain = "Economic Policy Uncertainty",
+  dataset = "epu_monthly",
+  start_date = "2020-01-01",
+  end_date = "2020-12-31"
+)
+#> # A tibble: 12 × 2
+#>    date         epu
+#>    <date>     <dbl>
+#>  1 2020-01-01  165.
+#>  2 2020-02-01  216.
+#>  3 2020-03-01  426.
+#>  4 2020-04-01  401.
+#>  5 2020-05-01  504.
+#>  6 2020-06-01  300.
+#>  7 2020-07-01  428.
+#>  8 2020-08-01  263.
+#>  9 2020-09-01  253.
+#> 10 2020-10-01  306.
+#> 11 2020-11-01  328.
+#> 12 2020-12-01  327.
+```
+
 To download the monthly macro, financial, and real uncertainty indexes
 of Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021)
 from [Sydney Ludvigson’s
@@ -533,10 +565,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.7s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP monthly data from WRDS. [2.2s]
+#> ✔ Downloaded CRSP monthly data from WRDS. [2.1s]
 #> 
 #> # A tibble: 43,478 × 15
 #>    permno date       calculation_date      ret   shrout    prc primaryexch siccd
@@ -566,10 +598,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.7s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.
-#> ✔ Downloaded Compustat annual data from WRDS. [2.1s]
+#> ✔ Downloaded Compustat annual data from WRDS. [1s]
 #> 
 #> # A tibble: 11,993 × 25
 #>    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb
@@ -601,7 +633,7 @@ download_data(
 #> ✔ Connected to WRDS. [2.8s]
 #> 
 #> ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP-Compustat links from WRDS. [751ms]
+#> ✔ Downloaded CRSP-Compustat links from WRDS. [1s]
 #> 
 #> # A tibble: 33,324 × 4
 #>    permno gvkey  linkdt     linkenddt 
@@ -630,10 +662,10 @@ download_data(
   end_date = "2021-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.7s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.
-#> ✔ Downloaded enhanced TRACE data from WRDS. [723ms]
+#> ✔ Downloaded enhanced TRACE data from WRDS. [818ms]
 #> 
 #> # A tibble: 7,694 × 8
 #>    cusip_id  trd_exctn_dt trd_exctn_tm rptd_pr entrd_vol_qt yld_pt rpt_side_cd

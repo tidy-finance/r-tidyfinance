@@ -92,25 +92,27 @@
     Code
       result
     Output
-      # A tibble: 18 x 3
-         type                       dataset_name                                domain
-         <chr>                      <chr>                                       <chr> 
-       1 stock_prices               YahooFinance                                Stock~
-       2 constituents               various                                     Index~
-       3 fred                       various                                     FRED  
-       4 FRED-MD                    FRED-MD (McCracken-Ng, monthly)             FRED  
-       5 FRED-QD                    FRED-QD (McCracken-Ng, quarterly)           FRED  
-       6 osap                       Open Source Asset Pricing                   Open ~
-       7 jkp                        Global Factor Data                          Globa~
-       8 liquidity                  Liquidity Factors                           Pasto~
-       9 mispricing                 Mispricing Factors                          Stamb~
-      10 sentiment_monthly          Investor Sentiment Index (Monthly)          Baker~
-      11 uncertainty_monthly        Macro, Financial, and Real Uncertainty Ind~ Ludvi~
-      12 wacc                       Cost of Capital by Industry                 Damod~
-      13 risk_free                  Risk-Free Rate                              Tidy ~
-      14 high_frequency_sp500       High Frequency S&P 500                      Tidy ~
-      15 factor_library             Factor Library                              Tidy ~
-      16 factor_library_costs       Factor Library Costs                        Tidy ~
-      17 factor_library_grid        Factor Library Grid                         Tidy ~
-      18 factor_library_persistence Factor Library Persistence                  Tidy ~
+      # A tibble: 20 x 3
+         type                        dataset_name                               domain
+         <chr>                       <chr>                                      <chr> 
+       1 stock_prices                YahooFinance                               Stock~
+       2 constituents                various                                    Index~
+       3 fred                        various                                    FRED  
+       4 FRED-MD                     FRED-MD (McCracken-Ng, monthly)            FRED  
+       5 FRED-QD                     FRED-QD (McCracken-Ng, quarterly)          FRED  
+       6 osap                        Open Source Asset Pricing                  Open ~
+       7 jkp                         Global Factor Data                         Globa~
+       8 liquidity                   Liquidity Factors                          Pasto~
+       9 mispricing                  Mispricing Factors                         Stamb~
+      10 sentiment_monthly           Investor Sentiment Index (Monthly)         Baker~
+      11 epu_monthly                 Economic Policy Uncertainty Index (Monthl~ Econo~
+      12 epu_three_component_monthly Economic Policy Uncertainty Three-Compone~ Econo~
+      13 uncertainty_monthly         Macro, Financial, and Real Uncertainty In~ Ludvi~
+      14 wacc                        Cost of Capital by Industry                Damod~
+      15 risk_free                   Risk-Free Rate                             Tidy ~
+      16 high_frequency_sp500        High Frequency S&P 500                     Tidy ~
+      17 factor_library              Factor Library                             Tidy ~
+      18 factor_library_costs        Factor Library Costs                       Tidy ~
+      19 factor_library_grid         Factor Library Grid                        Tidy ~
+      20 factor_library_persistence  Factor Library Persistence                 Tidy ~
 

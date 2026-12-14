@@ -35,6 +35,12 @@
 
 ## New features
 
+- New `download_data_epu()` and `download_data("Economic Policy Uncertainty",
+  ...)` download the monthly US Economic Policy Uncertainty index of Baker,
+  Bloom, and Davis (2016) from policyuncertainty.com: `"epu_monthly"`, the
+  news-based index from 1900, and `"epu_three_component_monthly"`, the legacy
+  three-component index from 1985 with its components. Reading the Excel
+  file requires the `readxl` package.
 - New `download_data_jln()` and `download_data("Ludvigson", ...)`
   download the monthly macro, financial, and real uncertainty indexes of
   Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021) from
