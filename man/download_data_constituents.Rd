@@ -12,8 +12,9 @@ for which to download constituent data. The index must be one of the
 supported indexes listed by \code{\link[=list_supported_indexes]{list_supported_indexes()}}. Optional when
 \code{path} is given.}
 
-\item{path}{Optional. Path to a local iShares or BlackRock holdings CSV, as
-saved from the fund's web page, to read instead of downloading. Use it as
+\item{path}{Optional. Path to a local iShares or BlackRock holdings CSV or
+iShares fund document (an Excel 2003 XML workbook), as saved from the
+fund's web page, to read instead of downloading. Use it as
 a fallback when the download fails. \code{index} is optional in this case; when
 given, entries whose name contains the index name are dropped.}
 }
@@ -22,10 +23,15 @@ A tibble with five columns:
 \describe{
 \item{symbol}{The ticker symbol of the equity constituent.}
 \item{name}{The name of the equity constituent.}
-\item{location}{The location where the company is based.}
-\item{exchange}{The exchange where the equity is traded.}
+\item{location}{The location where the company is based. \code{NA} for
+the European iShares funds, whose fund documents do not state it.}
+\item{exchange}{The exchange where the equity is traded. For the
+European iShares funds, it is set from the index for indexes listed on
+one exchange and otherwise derived from the currency; it is \code{NA} where
+the currency, such as EUR, does not point to one exchange.}
 \item{currency}{The currency in which the equity is traded, derived
-from the exchange.}
+from the exchange or, for the European iShares funds, as stated in the
+fund document.}
 }
 The tibble is filtered to exclude non-equity entries, blacklisted symbols,
 empty names, entries containing "CASH", and, when \code{index} is given, entries
@@ -46,10 +52,10 @@ wrapper around other ETFs.
 }
 \examples{
 \donttest{
-  download_data_constituents("DAX")
+  download_data_constituents("S&P 500")
 }
 \dontrun{
-  download_data_constituents(path = "DAXEX_holdings.csv")
+  download_data_constituents(path = "IVV_holdings.csv")
 }
 
 }

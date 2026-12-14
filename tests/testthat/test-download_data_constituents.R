@@ -443,6 +443,22 @@ test_that("exchange names of iShares' US files get suffixes and currencies", {
   )
 })
 
+test_that("swaps and warrants in iShares' US files are dropped", {
+  csv <- paste(
+    "Ticker,Name,Type,Sector,Asset Class,Market Value,Location,Exchange",
+    "ABC,ALPHA INC,EQUITY,Sector,Equity,1,United States,NYSE",
+    "ABC,ALPHA INC,SWAP,Sector,Equity,0,United States,NYSE",
+    "XYZ,OMEGA WARRANT,WARRANT,Sector,Equity,0,United States,NASDAQ",
+    sep = "\n"
+  )
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines(csv, path)
+
+  out <- download_data_constituents(path = path)
+
+  expect_equal(out$symbol, "ABC")
+})
+
 test_that("US indexes point to iShares' latest-holdings files", {
   urls <- list_supported_indexes()
   us <- c("S&P 500", "S&P 100", "Russell 1000", "Russell 2000",
@@ -455,4 +471,167 @@ test_that("US indexes point to iShares' latest-holdings files", {
     ),
     urls$url[urls$index %in% us]
   )))
+})
+
+test_that("European indexes point to iShares' fund documents", {
+  urls <- list_supported_indexes()
+  europe <- c(
+    "DAX" = 251464, "EURO STOXX 50" = 251783,
+    "Dow Jones Industrial Average" = 251770, "Nasdaq 100" = 251896,
+    "FTSE 100" = 251795, "Nikkei 225" = 253742,
+    "STOXX Europe 600" = 251931, "MDAX" = 251845, "TecDAX" = 251975,
+    "MSCI Europe" = 251860
+  )
+  for (index in names(europe)) {
+    url <- urls$url[urls$index == index]
+    expect_match(url, "get-fund-document", fixed = TRUE)
+    expect_match(
+      url,
+      paste0("portfolioId=", europe[[index]], "&"),
+      fixed = TRUE
+    )
+  }
+})
+
+# A minimal workbook as iShares serves it for its European funds.
+ishares_workbook <- function(rows, header = NULL) {
+  if (is.null(header)) {
+    header <- c(
+      "Emittententicker", "Name", "Sektor", "Anlageklasse",
+      "Marktwährung"
+    )
+  }
+  row_xml <- function(values) {
+    cells <- vapply(
+      values,
+      \(value) {
+        paste0(
+          "<ss:Cell>\n<ss:Data ss:Type=\"String\">", value,
+          "</ss:Data>\n</ss:Cell>"
+        )
+      },
+      character(1)
+    )
+    paste0("<ss:Row>\n", paste(cells, collapse = "\n"), "\n</ss:Row>")
+  }
+  paste0(
+    "<?xml version=\"1.0\"?>\n",
+    "<ss:Workbook xmlns:ss=\"urn:schemas-microsoft-com:office:spreadsheet\">\n",
+    "<ss:Worksheet ss:Name=\"Fonds\">\n<ss:Table>\n",
+    row_xml("Emittententicker"),
+    "\n</ss:Table>\n</ss:Worksheet>\n",
+    "<ss:Worksheet ss:Name=\"Positionen\">\n<ss:Table>\n",
+    row_xml("All"), "\n<ss:Row></ss:Row>\n",
+    row_xml(header), "\n",
+    paste(vapply(rows, row_xml, character(1)), collapse = "\n"),
+    "\n<ss:Row>\n<ss:Cell/>\n</ss:Row>\n",
+    "</ss:Table>\n</ss:Worksheet>\n</ss:Workbook>\n"
+  )
+}
+
+mock_index_download <- function(index, text, env = parent.frame()) {
+  testthat::local_mocked_bindings(
+    list_supported_indexes = function() {
+      tibble::tibble(index = index, url = "url", skip = 0)
+    },
+    handle_download_error = function(expr, fallback) {
+      list(status_code = 200, body = text)
+    },
+    .env = env
+  )
+  testthat::local_mocked_bindings(
+    .package = "httr2",
+    resp_body_string = function(resp) resp$body,
+    .env = env
+  )
+}
+
+test_that("workbooks of single-exchange indexes get the index's exchange", {
+  mock_index_download(
+    "DAX",
+    ishares_workbook(list(
+      c("SAP", "SAP", "IT", "Aktien", "EUR"),
+      c("DAX", "DAX FUTURE", "Other", "Futures", "EUR"),
+      c("EUR", "EUR CASH", "Cash", "Geldmarkt", "EUR")
+    ))
+  )
+
+  out <- download_data_constituents("DAX")
+
+  expect_equal(out$symbol, "SAP.DE")
+  expect_equal(out$exchange, "Xetra")
+  expect_equal(out$currency, "EUR")
+  expect_true(is.na(out$location))
+})
+
+test_that("workbooks of multi-country indexes use the currency", {
+  mock_index_download(
+    "STOXX Europe 600",
+    ishares_workbook(list(
+      c("AZN", "ASTRAZENECA PLC", "Health", "Aktien", "GBP"),
+      c("NOVO B", "NOVO NORDISK", "Health", "Aktien", "DKK"),
+      c("PKO", "PKO BANK POLSKI SA", "Financials", "Aktien", "PLN"),
+      c("ASML", "ASML HOLDING NV", "IT", "Aktien", "EUR"),
+      c("MC", "LVMH MOET HENNESSY &amp; LOUIS VUITTON", "Cons", "Aktien",
+        "EUR"),
+      c("BAD", "M&S PLC", "Cons", "Aktien", "GBP")
+    ))
+  )
+
+  expect_message(
+    out <- download_data_constituents("STOXX Europe 600"),
+    "2 symbols"
+  )
+
+  expect_equal(
+    out$symbol,
+    c("AZN.L", "NOVO-B.CO", "PKO.WA", "ASML", "MC", "BAD.L")
+  )
+  expect_equal(out$currency, c("GBP", "DKK", "PLN", "EUR", "EUR", "GBP"))
+  expect_equal(out$name[5], "LVMH MOET HENNESSY & LOUIS VUITTON")
+  expect_equal(out$name[6], "M&S PLC")
+  expect_true(all(is.na(out$exchange[4:5])))
+})
+
+test_that("workbooks with a type column keep only equities", {
+  header <- c(
+    "Emittententicker", "Name", "Art", "Sektor", "Anlageklasse",
+    "Marktwährung"
+  )
+  file <- withr::local_tempfile(fileext = ".xls")
+  writeLines(
+    ishares_workbook(
+      list(
+        c("RR.", "ROLLS-ROYCE HOLDINGS PLC", "EQUITY", "Ind", "Aktien", "GBP"),
+        c("ICSUSSD", "BLK CSH FND", "FUND", "Cash", "Aktien", "GBP")
+      ),
+      header = header
+    ),
+    file,
+    useBytes = TRUE
+  )
+
+  out <- download_data_constituents("FTSE 100", path = file)
+
+  expect_equal(out$symbol, "RR.L")
+  expect_equal(out$currency, "GBP")
+})
+
+test_that("workbooks without a holdings header fail", {
+  text <- sub("Emittententicker", "Ticker", ishares_workbook(list()))
+  text <- sub(">Emittententicker<", ">Ticker<", text)
+  file <- withr::local_tempfile(fileext = ".xls")
+  writeLines(text, file, useBytes = TRUE)
+
+  expect_error(
+    download_data_constituents(path = file),
+    "Unknown column format"
+  )
+
+  text <- sub("Positionen", "Holdings", ishares_workbook(list()))
+  writeLines(text, file, useBytes = TRUE)
+  expect_error(
+    download_data_constituents(path = file),
+    "Unknown column format"
+  )
 })

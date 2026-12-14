@@ -1,16 +1,17 @@
 #' List Supported Indexes
 #'
 #' Returns a tibble containing information about supported financial indexes.
-#' Each index is associated with a URL that points to a CSV file containing the
-#' holdings of the index. Additionally, each index has a corresponding `skip`
-#' value, which indicates the number of preamble lines in the CSV file. It is
-#' kept for compatibility; [download_data_constituents()] detects the header
-#' row automatically.
+#' Each index is associated with a URL that points to the holdings of an
+#' iShares ETF on the index: a CSV file for the US funds and TOPIX, and an
+#' Excel 2003 XML workbook for the European funds. Additionally, each index has
+#' a corresponding `skip` value, which indicates the number of preamble lines
+#' in the CSV file. It is kept for compatibility;
+#' [download_data_constituents()] detects the header row automatically.
 #'
 #' @returns A tibble with three columns:
 #' \describe{
 #'   \item{index}{The name of the financial index (e.g., "DAX", "S&P 500").}
-#'   \item{url}{The URL to the CSV file containing the holdings data for the
+#'   \item{url}{The URL to the file containing the holdings data for the
 #'   index.}
 #'   \item{skip}{The number of preamble lines in the CSV file. Kept for
 #'   compatibility; the header row is detected automatically.}
@@ -30,13 +31,13 @@ list_supported_indexes <- function() {
     ~url                                                                                                                                                                                               ,
     ~skip                                                                                                                                                                                              ,
     "DAX"                                                                                                                                                                                              ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=DAXEX_holdings&dataType=fund"                         ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251464&component=fundDownloadV2&userType=individual"                         ,
                                                                                                                                                                                                      2 ,
     "EURO STOXX 50"                                                                                                                                                                                    ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251783/ishares-euro-stoxx-50-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXW1_holdings&dataType=fund"                ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251783&component=fundDownloadV2&userType=individual"                ,
                                                                                                                                                                                                      2 ,
     "Dow Jones Industrial Average"                                                                                                                                                                     ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251770/ishares-dow-jones-industrial-average-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXI3_holdings&dataType=fund" ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251770&component=fundDownloadV2&userType=individual" ,
                                                                                                                                                                                                      2 ,
     "Russell 1000"                                                                                                                                                                                     ,
     "https://www.ishares.com/us/products/239707/ishares-russell-1000-etf/latest-holdings.csv"                                ,
@@ -54,34 +55,34 @@ list_supported_indexes <- function() {
     "https://www.ishares.com/us/products/239726/ishares-core-sp-500-etf/latest-holdings.csv"                    ,
                                                                                                                                                                                                      9 ,
     "Nasdaq 100"                                                                                                                                                                                       ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251896/ishares-nasdaq100-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXXT_holdings&dataType=fund"                    ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251896&component=fundDownloadV2&userType=individual"                    ,
                                                                                                                                                                                                      2 ,
     "FTSE 100"                                                                                                                                                                                         ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251795/ishares-ftse-100-ucits-etf-inc-fund/1495092304805.ajax?fileType=csv&fileName=IUSZ_holdings&dataType=fund"                    ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251795&component=fundDownloadV2&userType=individual"                    ,
                                                                                                                                                                                                      2 ,
     "MSCI World"                                                                                                                                                                                       ,
     "https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv"                  ,
                                                                                                                                                                                                      9 ,
     "Nikkei 225"                                                                                                                                                                                       ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/253742/ishares-nikkei-225-ucits-etf/1495092304805.ajax?fileType=csv&fileName=CSNKY_holdings&dataType=fund"                          ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=253742&component=fundDownloadV2&userType=individual"                          ,
                                                                                                                                                                                                      2 ,
     "TOPIX"                                                                                                                                                                                            ,
     "https://www.blackrock.com/jp/individual-en/en/products/279438/fund/1480664184455.ajax?fileType=csv&fileName=1475_holdings&dataType=fund"                                                          ,
                                                                                                                                                                                                      2 ,
     "STOXX Europe 600"                                                                                                                                                                                 ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251931/ishares-stoxx-europe-600-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXSA_holdings&dataType=fund"             ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251931&component=fundDownloadV2&userType=individual"             ,
                                                                                                                                                                                                      2 ,
     "MDAX"                                                                                                                                                                                             ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251845/ishares-mdax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXS3_holdings&dataType=fund"                         ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251845&component=fundDownloadV2&userType=individual"                         ,
                                                                                                                                                                                                      2 ,
     "TecDAX"                                                                                                                                                                                           ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251948/ishares-tecdax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=EXS2_holdings&dataType=fund"                       ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251975&component=fundDownloadV2&userType=individual"                       ,
                                                                                                                                                                                                      2 ,
     "MSCI Emerging Markets"                                                                                                                                                                            ,
     "https://www.ishares.com/us/products/239637/ishares-msci-emerging-markets-etf/latest-holdings.csv"       ,
                                                                                                                                                                                                      9 ,
     "MSCI Europe"                                                                                                                                                                                      ,
-    "https://www.ishares.com/ch/professionelle-anleger/de/produkte/251860/ishares-msci-europe-ucits-etf-inc-fund/1495092304805.ajax?fileType=csv&fileName=IQQY_holdings&dataType=fund"                 ,
+    "https://www.blackrock.com/varnish-api/uk-retail01-product-data/product-data/api/v1/get-fund-document?appType=PRODUCT_PAGE&appSubType=ISHARES&targetSite=de-ishares-v2&locale=de_DE&portfolioId=251860&component=fundDownloadV2&userType=individual"                 ,
                                                                                                                                                                                                      2 ,
     "MSCI ACWI"                                                                                                                                                                                        ,
     "https://www.ishares.com/us/products/239600/ishares-msci-acwi-etf/latest-holdings.csv"                                  ,
