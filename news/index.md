@@ -2,6 +2,11 @@
 
 ## tidyfinance (development version)
 
+- Downloads no longer send a random browser user agent
+  ([\#356](https://github.com/tidy-finance/r-tidyfinance/issues/356)).
+  This affects Fama-French, Open Source Asset Pricing, Damodaran,
+  Jensen-Kelly-Pedersen, Hugging Face and index constituent downloads.
+
 ## tidyfinance 1.0.0
 
 CRAN release: 2026-10-26

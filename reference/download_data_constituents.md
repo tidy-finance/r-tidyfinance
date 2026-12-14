@@ -89,20 +89,7 @@ Other download functions:
 ``` r
 # \donttest{
   download_data_constituents("DAX")
-#> # A tibble: 40 × 5
-#>    symbol  name                               location    exchange      currency
-#>    <chr>   <chr>                              <chr>       <chr>         <chr>   
-#>  1 SAP.DE  SAP                                Deutschland Xetra         EUR     
-#>  2 SIE.DE  SIEMENS N AG                       Deutschland Xetra         EUR     
-#>  3 ALV.DE  ALLIANZ                            Deutschland Xetra         EUR     
-#>  4 AIR.BE  AIRBUS                             Frankreich  Boerse Berlin EUR     
-#>  5 ENR.DE  SIEMENS ENERGY N AG                Deutschland Xetra         EUR     
-#>  6 DTE.DE  DEUTSCHE TELEKOM N AG              Deutschland Xetra         EUR     
-#>  7 MUV2.DE MUENCHENER RUECKVERSICHERUNGS-GESE Deutschland Xetra         EUR     
-#>  8 IFX.DE  INFINEON TECHNOLOGIES AG           Deutschland Xetra         EUR     
-#>  9 DB1.DE  DEUTSCHE BOERSE AG                 Deutschland Xetra         EUR     
-#> 10 DHL.DE  DHL AG                             Deutschland Xetra         EUR     
-#> # ℹ 30 more rows
+#> Error in filter(constituents_raw, .data[["Asset Class"]] == "Equity"): Can't transform a data frame with duplicate names.
 # }
 if (FALSE) { # \dontrun{
   download_data_constituents(path = "DAXEX_holdings.csv")

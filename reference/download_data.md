@@ -147,23 +147,12 @@ download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
 #> # ℹ 242 more rows
 #> # ℹ 5 more variables: lty <dbl>, ltr <dbl>, tms <dbl>, dfy <dbl>, infl <dbl>
 download_data("Index Constituents", index = "DAX")
-#> # A tibble: 40 × 5
-#>    symbol  name                               location    exchange      currency
-#>    <chr>   <chr>                              <chr>       <chr>         <chr>   
-#>  1 SAP.DE  SAP                                Deutschland Xetra         EUR     
-#>  2 SIE.DE  SIEMENS N AG                       Deutschland Xetra         EUR     
-#>  3 ALV.DE  ALLIANZ                            Deutschland Xetra         EUR     
-#>  4 AIR.BE  AIRBUS                             Frankreich  Boerse Berlin EUR     
-#>  5 ENR.DE  SIEMENS ENERGY N AG                Deutschland Xetra         EUR     
-#>  6 DTE.DE  DEUTSCHE TELEKOM N AG              Deutschland Xetra         EUR     
-#>  7 MUV2.DE MUENCHENER RUECKVERSICHERUNGS-GESE Deutschland Xetra         EUR     
-#>  8 IFX.DE  INFINEON TECHNOLOGIES AG           Deutschland Xetra         EUR     
-#>  9 DB1.DE  DEUTSCHE BOERSE AG                 Deutschland Xetra         EUR     
-#> 10 DHL.DE  DHL AG                             Deutschland Xetra         EUR     
-#> # ℹ 30 more rows
+#> Error in filter(constituents_raw, .data[["Asset Class"]] == "Equity"): Can't transform a data frame with duplicate names.
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A tibble: 1,683 × 3
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
+#> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
+#> # A tibble: 1,686 × 3
 #>    date       series value
 #>    <date>     <chr>  <dbl>
 #>  1 1947-01-01 GDP     243.
@@ -176,7 +165,7 @@ download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #>  8 1948-10-01 GDP     280.
 #>  9 1949-01-01 GDP     275.
 #> 10 1949-04-01 GDP     271.
-#> # ℹ 1,673 more rows
+#> # ℹ 1,676 more rows
 download_data("FRED", "FRED-MD")
 #> # A tibble: 801 × 127
 #>    date         RPI W875RX1 DPCERA3M086SBEA CMRMTSPLx RETAILx INDPRO IPFPNSS
@@ -241,21 +230,21 @@ download_data("FRED", "FRED-QD", vintage = "2020-03")
 #> #   IPMAT <dbl>, IPDMAT <dbl>, IPNMAT <dbl>, IPDCONGD <dbl>, IPB51110SQ <dbl>,
 #> #   IPNCONGD <dbl>, IPBUSEQ <dbl>, IPB51220SQ <dbl>, TCU <dbl>, CUMFNS <dbl>, …
 download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
-#> No `start_date` or `end_date` provided. Using the range 2024-10-26 to
-#> 2025-10-26 to avoid downloading large amounts of data.
+#> No `start_date` or `end_date` provided. Using the range 2024-12-14 to
+#> 2025-12-14 to avoid downloading large amounts of data.
 #> # A tibble: 498 × 8
-#>    symbol date         volume  open   low  high close adjusted_close
-#>    <chr>  <date>        <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
-#>  1 AAPL   2024-10-28 36087100  233.  233.  235.  233.           231.
-#>  2 AAPL   2024-10-29 35417200  233.  232.  234.  234.           232.
-#>  3 AAPL   2024-10-30 47070900  233.  230.  233.  230.           228.
-#>  4 AAPL   2024-10-31 64370100  229.  225.  230.  226.           224.
-#>  5 AAPL   2024-11-01 65276700  221.  220.  225.  223.           221.
-#>  6 AAPL   2024-11-04 44944500  221.  220.  223.  222.           220.
-#>  7 AAPL   2024-11-05 28111300  222.  221.  224.  223.           222.
-#>  8 AAPL   2024-11-06 54561100  223.  221.  226.  223.           221.
-#>  9 AAPL   2024-11-07 42137700  225.  225.  228.  227.           226.
-#> 10 AAPL   2024-11-08 38328800  227.  226.  229.  227.           225.
+#>    symbol date          volume  open   low  high close adjusted_close
+#>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
+#>  1 AAPL   2024-12-16  51694800  248.  248.  251.  251.           249.
+#>  2 AAPL   2024-12-17  51356400  250.  250.  254.  253.           251.
+#>  3 AAPL   2024-12-18  56774100  252.  248.  254.  248.           246.
+#>  4 AAPL   2024-12-19  60882300  248.  247.  252   250.           248.
+#>  5 AAPL   2024-12-20 147495300  248.  246.  255   254.           252.
+#>  6 AAPL   2024-12-23  40858800  255.  253.  256.  255.           253.
+#>  7 AAPL   2024-12-24  23234700  255.  255.  258.  258.           256.
+#>  8 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
+#>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
+#> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
 #> # ℹ 488 more rows
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #> # A tibble: 480 × 14
@@ -302,22 +291,23 @@ download_data(
   "2007-07-26",
   "2007-07-27"
 )
-#> # A tibble: 9,360 × 9
+#> # A tibble: 9,360 × 14
 #>    ts                  midquote signed_volume trading_volume depth0_ask
 #>    <dttm>                 <dbl>         <dbl>          <dbl>      <dbl>
-#>  1 2007-07-26 09:30:05     150.             0      11565577.     13841.
-#>  2 2007-07-26 09:30:10     150.             0       3017263.     10795.
-#>  3 2007-07-26 09:30:15     150.             0       6108290.     12371.
-#>  4 2007-07-26 09:30:20     150.         98630      21820258.     14069.
-#>  5 2007-07-26 09:30:25     150.             0        931698      15283.
-#>  6 2007-07-26 09:30:30     150.         -4400        661077       5307.
-#>  7 2007-07-26 09:30:35     150.        -12000       2102820       3192.
-#>  8 2007-07-26 09:30:40     150.         39927      12384621.      6234.
-#>  9 2007-07-26 09:30:45     150.        -14671       3105370.      9255.
-#> 10 2007-07-26 09:30:50     150.          5347       5518370.      5708.
+#>  1 2007-07-26 09:30:05     150.         40602      11565577.     13758.
+#>  2 2007-07-26 09:30:10     150.        -12970       3017263.     10860.
+#>  3 2007-07-26 09:30:15     150.        -23951       6108290.     12314.
+#>  4 2007-07-26 09:30:20     150.         74830      21820258.     14057.
+#>  5 2007-07-26 09:30:25     150.         -4900        931698      15307.
+#>  6 2007-07-26 09:30:30     150.         -4400        661077       5314.
+#>  7 2007-07-26 09:30:35     150.        -12000       2102820       3189.
+#>  8 2007-07-26 09:30:40     150.         38927      12384621.      6236.
+#>  9 2007-07-26 09:30:45     150.        -14671       3105370.      9272.
+#> 10 2007-07-26 09:30:50     150.          5219       5518370.      5698.
 #> # ℹ 9,350 more rows
-#> # ℹ 4 more variables: depth0_bid <dbl>, depth5_ask <dbl>, depth5_bid <dbl>,
-#> #   spread <dbl>
+#> # ℹ 9 more variables: depth0_bid <dbl>, depth5_ask <dbl>, depth5_bid <dbl>,
+#> #   spread <dbl>, midpoint_volume <dbl>, n_messages <int>, n_trades <int>,
+#> #   halted <lgl>, depth5_truncated <lgl>
 download_data(
   "Tidy Finance",
   "factor_library",
