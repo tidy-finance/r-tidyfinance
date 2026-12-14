@@ -333,7 +333,7 @@ name changes with each update. Reading the Excel files requires the
 
 ``` r
 download_data(
-  domain = "Jurado-Ludvigson-Ng",
+  domain = "Ludvigson",
   dataset = "uncertainty_monthly",
   start_date = "2020-01-01",
   end_date = "2020-12-31",
@@ -536,7 +536,7 @@ download_data(
 #> ✔ Connected to WRDS. [2.7s]
 #> 
 #> ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP monthly data from WRDS. [2.8s]
+#> ✔ Downloaded CRSP monthly data from WRDS. [2.2s]
 #> 
 #> # A tibble: 43,478 × 15
 #>    permno date       calculation_date      ret   shrout    prc primaryexch siccd
@@ -566,10 +566,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.8s]
+#> ✔ Connected to WRDS. [2.7s]
 #> 
 #> ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.
-#> ✔ Downloaded Compustat annual data from WRDS. [2s]
+#> ✔ Downloaded Compustat annual data from WRDS. [2.1s]
 #> 
 #> # A tibble: 11,993 × 25
 #>    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb
@@ -598,10 +598,10 @@ download_data(
   dataset = "ccm_links"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.7s]
+#> ✔ Connected to WRDS. [2.8s]
 #> 
 #> ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP-Compustat links from WRDS. [737ms]
+#> ✔ Downloaded CRSP-Compustat links from WRDS. [751ms]
 #> 
 #> # A tibble: 33,324 × 4
 #>    permno gvkey  linkdt     linkenddt 
@@ -630,10 +630,10 @@ download_data(
   end_date = "2021-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.9s]
+#> ✔ Connected to WRDS. [2.7s]
 #> 
 #> ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.
-#> ✔ Downloaded enhanced TRACE data from WRDS. [991ms]
+#> ✔ Downloaded enhanced TRACE data from WRDS. [723ms]
 #> 
 #> # A tibble: 7,694 × 8
 #>    cusip_id  trd_exctn_dt trd_exctn_tm rptd_pr entrd_vol_qt yld_pt rpt_side_cd

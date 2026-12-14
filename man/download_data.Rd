@@ -19,7 +19,7 @@ returned by \code{\link[=list_supported_datasets]{list_supported_datasets()}}: \
 \code{"Goyal-Welch"}, \code{"WRDS"}, \code{"Pseudo Data"}, \code{"Index Constituents"},
 \code{"FRED"}, \code{"Stock Prices"}, \code{"Open Source Asset Pricing"},
 \code{"Global Factor Data"}, \code{"Pastor-Stambaugh"}, \code{"Stambaugh-Yuan"},
-\code{"Baker-Wurgler"}, \code{"Jurado-Ludvigson-Ng"}, \code{"Damodaran"}, or
+\code{"Baker-Wurgler"}, \code{"Ludvigson"}, \code{"Damodaran"}, or
 \code{"Tidy Finance"}. Use
 \code{"Pseudo Data"} to obtain pseudo data with the same schema as \code{"WRDS"}
 for testing or rendering without a WRDS subscription. The previous
@@ -101,7 +101,7 @@ download_data(
   "2020-12-31"
 )
 download_data(
-  "Jurado-Ludvigson-Ng",
+  "Ludvigson",
   "uncertainty_monthly",
   "2020-01-01",
   "2020-12-31",

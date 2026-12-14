@@ -162,7 +162,7 @@ To download the monthly macro, financial, and real uncertainty indexes of Jurado
 
 ```{r}
 download_data(
-  domain = "Jurado-Ludvigson-Ng",
+  domain = "Ludvigson",
   dataset = "uncertainty_monthly",
   start_date = "2020-01-01",
   end_date = "2020-12-31",

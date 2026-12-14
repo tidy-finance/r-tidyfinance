@@ -105,7 +105,7 @@
        8 liquidity                  Liquidity Factors                           Pasto~
        9 mispricing                 Mispricing Factors                          Stamb~
       10 sentiment_monthly          Investor Sentiment Index (Monthly)          Baker~
-      11 uncertainty_monthly        Macro, Financial, and Real Uncertainty Ind~ Jurad~
+      11 uncertainty_monthly        Macro, Financial, and Real Uncertainty Ind~ Ludvi~
       12 wacc                       Cost of Capital by Industry                 Damod~
       13 risk_free                  Risk-Free Rate                              Tidy ~
       14 high_frequency_sp500       High Frequency S&P 500                      Tidy ~

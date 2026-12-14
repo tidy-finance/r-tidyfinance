@@ -34,7 +34,7 @@ test_that("download_data dispatches supported domains", {
     list("Pastor-Stambaugh", NULL),
     list("Stambaugh-Yuan", NULL),
     list("Baker-Wurgler", NULL),
-    list("Jurado-Ludvigson-Ng", NULL),
+    list("Ludvigson", NULL),
     list("Damodaran", NULL),
     list("Tidy Finance", "risk_free"),
     list("Tidy Finance", "factor_library")
@@ -108,7 +108,7 @@ test_that("download_data forwards the dataset to Baker-Wurgler", {
   expect_identical(captured, "sentiment_other")
 })
 
-test_that("download_data forwards the dataset to Jurado-Ludvigson-Ng", {
+test_that("download_data forwards the dataset to Ludvigson", {
   captured <- NULL
 
   local_mocked_bindings(
@@ -120,10 +120,10 @@ test_that("download_data forwards the dataset to Jurado-Ludvigson-Ng", {
   )
 
   # A NULL dataset defaults to "uncertainty_monthly".
-  download_data("Jurado-Ludvigson-Ng")
+  download_data("Ludvigson")
   expect_identical(captured, "uncertainty_monthly")
 
-  download_data("Jurado-Ludvigson-Ng", "uncertainty_other")
+  download_data("Ludvigson", "uncertainty_other")
   expect_identical(captured, "uncertainty_other")
 })
 

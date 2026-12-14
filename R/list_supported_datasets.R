@@ -549,7 +549,7 @@ list_supported_datasets_other <- function() {
       "Pastor-Stambaugh",
       "Stambaugh-Yuan",
       "Baker-Wurgler",
-      "Jurado-Ludvigson-Ng",
+      "Ludvigson",
       "Damodaran",
       "Tidy Finance",
       "Tidy Finance",

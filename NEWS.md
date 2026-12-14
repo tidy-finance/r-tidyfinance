@@ -35,7 +35,7 @@
 
 ## New features
 
-- New `download_data_jln()` and `download_data("Jurado-Ludvigson-Ng", ...)`
+- New `download_data_jln()` and `download_data("Ludvigson", ...)`
   download the monthly macro, financial, and real uncertainty indexes of
   Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021) from
   Sydney Ludvigson's website, for a forecast `horizon` of 1, 3, or 12 months.
