@@ -46,10 +46,10 @@ wrapper around other ETFs.
 }
 \examples{
 \donttest{
-  download_data_constituents("DAX")
+  download_data_constituents("S&P 500")
 }
 \dontrun{
-  download_data_constituents(path = "DAXEX_holdings.csv")
+  download_data_constituents(path = "IVV_holdings.csv")
 }
 
 }

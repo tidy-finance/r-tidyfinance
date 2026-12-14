@@ -443,6 +443,22 @@ test_that("exchange names of iShares' US files get suffixes and currencies", {
   )
 })
 
+test_that("swaps and warrants in iShares' US files are dropped", {
+  csv <- paste(
+    "Ticker,Name,Type,Sector,Asset Class,Market Value,Location,Exchange",
+    "ABC,ALPHA INC,EQUITY,Sector,Equity,1,United States,NYSE",
+    "ABC,ALPHA INC,SWAP,Sector,Equity,0,United States,NYSE",
+    "XYZ,OMEGA WARRANT,WARRANT,Sector,Equity,0,United States,NASDAQ",
+    sep = "\n"
+  )
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines(csv, path)
+
+  out <- download_data_constituents(path = path)
+
+  expect_equal(out$symbol, "ABC")
+})
+
 test_that("US indexes point to iShares' latest-holdings files", {
   urls <- list_supported_indexes()
   us <- c("S&P 500", "S&P 100", "Russell 1000", "Russell 2000",

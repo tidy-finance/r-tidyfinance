@@ -87,7 +87,7 @@ download_data(
   "2020-12-31"
 )
 download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
-download_data("Index Constituents", index = "DAX")
+download_data("Index Constituents", index = "S&P 500")
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 download_data("FRED", "FRED-MD")
 download_data("FRED", "FRED-MD", transform = TRUE)

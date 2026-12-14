@@ -25,6 +25,10 @@
   (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as these
   files spell them (e.g. "Hong Kong Exchanges And Clearing Ltd") get the
   same Yahoo suffix and currency as before.
+- `download_data_constituents()` no longer returns swaps and warrants for the
+  US indexes. iShares' `latest-holdings.csv` files list them with asset class
+  "Equity", so the S&P SmallCap 600 returned 63 duplicated symbols. Rows whose
+  `Type` is not "EQUITY" are now dropped.
 - The European indexes (DAX, MDAX, TecDAX, EURO STOXX 50, STOXX Europe 600,
   MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones, Nikkei 225) have no new
   address yet. A download that returns a web page now fails with a message

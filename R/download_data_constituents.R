@@ -39,10 +39,10 @@
 #'
 #' @examples
 #' \donttest{
-#'   download_data_constituents("DAX")
+#'   download_data_constituents("S&P 500")
 #' }
 #' \dontrun{
-#'   download_data_constituents(path = "DAXEX_holdings.csv")
+#'   download_data_constituents(path = "IVV_holdings.csv")
 #' }
 #'
 download_data_constituents <- function(index = NULL, path = NULL) {
@@ -160,6 +160,12 @@ download_data_constituents <- function(index = NULL, path = NULL) {
         exchange = "B\u00f6rse"
       )
   } else {
+    # iShares' US files also list swaps and warrants with asset class
+    # "Equity"; only their type tells them apart from the stocks.
+    if ("Type" %in% colnames(constituents_raw)) {
+      constituents_raw <- constituents_raw |>
+        filter(.data$Type == "EQUITY")
+    }
     constituents_processed <- constituents_raw |>
       filter(.data[["Asset Class"]] == "Equity") |>
       select(
