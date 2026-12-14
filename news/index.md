@@ -62,6 +62,12 @@
   and the firm-level predictors, e.g., `signals = "BM"` for the time
   series of a single factor
   ([\#352](https://github.com/tidy-finance/r-tidyfinance/issues/352)).
+- [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md)
+  and `download_data("Global Factor Data", ...)` accept several values
+  in `factors`, e.g., `factors = c("be_me", "ret_12_1")`, for the
+  `"factors"` and `"portfolios"` datasets. They download one file each
+  and combine them into one table. If any file fails, they return an
+  empty tibble.
 
 ## tidyfinance 1.0.0
 

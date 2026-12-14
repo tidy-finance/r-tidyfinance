@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9003</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9004</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,6 +74,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> and <code>download_data("Open Source Asset Pricing", ...)</code> gain the datasets <code>"signal_doc"</code>, the documentation of all predictors and placebos, and <code>"predictors"</code> and <code>"signed_predictors"</code>, the monthly firm-level predictors with columns <code>permno</code>, <code>date</code>, and one column per predictor. The predictor files are about 2 GB (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
 <li>
 <code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> gains <code>signals</code> to read selected predictors of the long-short returns and the firm-level predictors, e.g., <code>signals = "BM"</code> for the time series of a single factor (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
+<li>
+<code><a href="../reference/download_data_jkp.html">download_data_jkp()</a></code> and <code>download_data("Global Factor Data", ...)</code> accept several values in <code>factors</code>, e.g., <code>factors = c("be_me", "ret_12_1")</code>, for the <code>"factors"</code> and <code>"portfolios"</code> datasets. They download one file each and combine them into one table. If any file fails, they return an empty tibble.</li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -48,12 +48,15 @@ download_data_jkp(
 
 - factors:
 
-  A character string selecting the factor content for the `"factors"`
+  A character vector selecting the factor content for the `"factors"`
   and `"portfolios"` datasets. For `"factors"`: `"mkt"` (the market
   factor), `"all_factors"` (all 153 factors), `"all_themes"` (all 13
-  themes), a single theme (e.g., `"value"`, `"momentum"`), or a single
-  factor code (e.g., `"be_me"`, `"ret_12_1"`). For `"portfolios"`: a
-  single factor code. Defaults to `"all_factors"`. Call
+  themes), a theme (e.g., `"value"`, `"momentum"`), or a factor code
+  (e.g., `"be_me"`, `"ret_12_1"`). For `"portfolios"`: a factor code.
+  Several values download one file each and combine them into one table,
+  e.g., `c("be_me", "ret_12_1")`. If any of the files fails to download,
+  the function returns an empty tibble instead of a partial table.
+  Defaults to `"all_factors"`. Call
   `list_supported_jkp_factors(region, dataset)` to see the values
   available for a region.
 
@@ -153,6 +156,25 @@ Other download functions:
 #>  9 usa      mkt   monthly vw_cap    NA            7171 NA           2000-09-01
 #> 10 usa      mkt   monthly vw_cap    NA            7127 NA           2000-10-01
 #> # ℹ 242 more rows
+#> # ℹ 1 more variable: ret <dbl>
+  download_data_jkp(
+    region = "usa", factors = c("be_me", "ret_12_1"),
+    start_date = "2000-01-01", end_date = "2020-12-31"
+  )
+#> # A tibble: 504 × 9
+#>    location name  freq    weighting direction n_stocks n_stocks_min date      
+#>    <chr>    <chr> <chr>   <chr>         <int>    <int>        <int> <date>    
+#>  1 usa      be_me monthly vw_cap            1     4920         1451 2000-01-01
+#>  2 usa      be_me monthly vw_cap            1     4878         1495 2000-02-01
+#>  3 usa      be_me monthly vw_cap            1     4769         1452 2000-03-01
+#>  4 usa      be_me monthly vw_cap            1     4853         1436 2000-04-01
+#>  5 usa      be_me monthly vw_cap            1     5015         1476 2000-05-01
+#>  6 usa      be_me monthly vw_cap            1     5060         1453 2000-06-01
+#>  7 usa      be_me monthly vw_cap            1     4988         1424 2000-07-01
+#>  8 usa      be_me monthly vw_cap            1     5089         1443 2000-08-01
+#>  9 usa      be_me monthly vw_cap            1     5109         1447 2000-09-01
+#> 10 usa      be_me monthly vw_cap            1     5066         1436 2000-10-01
+#> # ℹ 494 more rows
 #> # ℹ 1 more variable: ret <dbl>
   download_data_jkp(
     dataset = "portfolios", region = "usa", factors = "be_me",
