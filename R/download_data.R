@@ -11,8 +11,8 @@
 #'   `"Goyal-Welch"`, `"WRDS"`, `"Pseudo Data"`, `"Index Constituents"`,
 #'   `"FRED"`, `"Stock Prices"`, `"Open Source Asset Pricing"`,
 #'   `"Global Factor Data"`, `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`,
-#'   `"Baker-Wurgler"`, `"Economic Policy Uncertainty"`, `"Damodaran"`, or
-#'   `"Tidy Finance"`. Use
+#'   `"Baker-Wurgler"`, `"Economic Policy Uncertainty"`, `"Ludvigson"`,
+#'   `"Damodaran"`, or `"Tidy Finance"`. Use
 #'   `"Pseudo Data"` to obtain pseudo data with the same schema as `"WRDS"`
 #'   for testing or rendering without a WRDS subscription. The previous
 #'   machine-readable names (e.g., `"famafrench"`, `"wrds"`, `"pseudo"`,
@@ -87,6 +87,13 @@
 #'   "epu_monthly",
 #'   "2020-01-01",
 #'   "2020-12-31"
+#' )
+#' download_data(
+#'   "Ludvigson",
+#'   "uncertainty_monthly",
+#'   "2020-01-01",
+#'   "2020-12-31",
+#'   horizon = 12
 #' )
 #' download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #' download_data(
@@ -253,6 +260,13 @@ download_data <- function(
   } else if (domain == "Economic Policy Uncertainty") {
     processed_data <- download_data_epu(
       dataset = if (is.null(dataset)) "epu_monthly" else dataset,
+      start_date = start_date,
+      end_date = end_date,
+      ...
+    )
+  } else if (domain == "Ludvigson") {
+    processed_data <- download_data_ludvigson(
+      dataset = if (is.null(dataset)) "uncertainty_monthly" else dataset,
       start_date = start_date,
       end_date = end_date,
       ...
@@ -467,6 +481,7 @@ check_supported_domain <- function(domain) {
     "Stambaugh-Yuan",
     "Baker-Wurgler",
     "Economic Policy Uncertainty",
+    "Ludvigson",
     "Damodaran",
     "Tidy Finance"
   )

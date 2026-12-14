@@ -67,6 +67,7 @@ Other download functions:
 \code{\link[=download_data_fred_md]{download_data_fred_md()}},
 \code{\link[=download_data_huggingface]{download_data_huggingface()}},
 \code{\link[=download_data_jkp]{download_data_jkp()}},
+\code{\link[=download_data_ludvigson]{download_data_ludvigson()}},
 \code{\link[=download_data_osap]{download_data_osap()}},
 \code{\link[=download_data_pastor_stambaugh]{download_data_pastor_stambaugh()}},
 \code{\link[=download_data_risk_free]{download_data_risk_free()}},

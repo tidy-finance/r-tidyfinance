@@ -354,6 +354,40 @@ download_data(
 #> 12 2020-12-01  327.
 ```
 
+To download the monthly macro, financial, and real uncertainty indexes
+of Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021)
+from [Sydney Ludvigson’s
+website](https://www.sydneyludvigson.com/macro-and-financial-uncertainty-indexes),
+optionally selecting the forecast `horizon` in months (`1`, the default,
+`3`, or `12`). The function finds the current file on the website, whose
+name changes with each update. Reading the Excel files requires the
+`readxl` package:
+
+``` r
+download_data(
+  domain = "Ludvigson",
+  dataset = "uncertainty_monthly",
+  start_date = "2020-01-01",
+  end_date = "2020-12-31",
+  horizon = 1
+)
+#> # A tibble: 12 × 4
+#>    date       unc_macro unc_fin unc_real
+#>    <date>         <dbl>   <dbl>    <dbl>
+#>  1 2020-01-01     0.848    1.19    0.894
+#>  2 2020-02-01     0.955    1.32    1.01 
+#>  3 2020-03-01     1.15     1.45    1.24 
+#>  4 2020-04-01     1.20     1.35    1.32 
+#>  5 2020-05-01     1.23     1.23    1.42 
+#>  6 2020-06-01     1.18     1.15    1.36 
+#>  7 2020-07-01     1.11     1.11    1.25 
+#>  8 2020-08-01     1.03     1.10    1.17 
+#>  9 2020-09-01     0.950    1.10    1.08 
+#> 10 2020-10-01     0.894    1.11    1.02 
+#> 11 2020-11-01     0.865    1.15    0.983
+#> 12 2020-12-01     0.856    1.09    0.977
+```
+
 To download the cost of capital (WACC) by industry from [Aswath
 Damodaran’s data
 library](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html),
@@ -531,10 +565,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [3s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP monthly data from WRDS. [2.4s]
+#> ✔ Downloaded CRSP monthly data from WRDS. [2.1s]
 #> 
 #> # A tibble: 43,478 × 15
 #>    permno date       calculation_date      ret   shrout    prc primaryexch siccd
@@ -564,10 +598,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.9s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.
-#> ✔ Downloaded Compustat annual data from WRDS. [1.1s]
+#> ✔ Downloaded Compustat annual data from WRDS. [1s]
 #> 
 #> # A tibble: 11,993 × 25
 #>    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb
@@ -596,10 +630,10 @@ download_data(
   dataset = "ccm_links"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [3s]
+#> ✔ Connected to WRDS. [2.8s]
 #> 
 #> ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP-Compustat links from WRDS. [1.1s]
+#> ✔ Downloaded CRSP-Compustat links from WRDS. [1s]
 #> 
 #> # A tibble: 33,324 × 4
 #>    permno gvkey  linkdt     linkenddt 
@@ -628,10 +662,10 @@ download_data(
   end_date = "2021-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [3.2s]
+#> ✔ Connected to WRDS. [2.6s]
 #> 
 #> ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.
-#> ✔ Downloaded enhanced TRACE data from WRDS. [812ms]
+#> ✔ Downloaded enhanced TRACE data from WRDS. [818ms]
 #> 
 #> # A tibble: 7,694 × 8
 #>    cusip_id  trd_exctn_dt trd_exctn_tm rptd_pr entrd_vol_qt yld_pt rpt_side_cd

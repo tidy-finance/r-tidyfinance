@@ -16,6 +16,7 @@ test_that("download_data dispatches supported domains", {
     download_data_stambaugh_yuan = function(...) out,
     download_data_baker_wurgler = function(...) out,
     download_data_epu = function(...) out,
+    download_data_ludvigson = function(...) out,
     download_data_damodaran = function(...) out,
     download_data_risk_free = function(...) out,
     download_data_huggingface = function(...) out
@@ -35,6 +36,7 @@ test_that("download_data dispatches supported domains", {
     list("Stambaugh-Yuan", NULL),
     list("Baker-Wurgler", NULL),
     list("Economic Policy Uncertainty", NULL),
+    list("Ludvigson", NULL),
     list("Damodaran", NULL),
     list("Tidy Finance", "risk_free"),
     list("Tidy Finance", "factor_library")
@@ -125,6 +127,25 @@ test_that("download_data forwards the dataset to Economic Policy Uncertainty", {
 
   download_data("Economic Policy Uncertainty", "epu_three_component_monthly")
   expect_identical(captured, "epu_three_component_monthly")
+})
+
+test_that("download_data forwards the dataset to Ludvigson", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_ludvigson = function(dataset, ...) {
+      captured <<- dataset
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  # A NULL dataset defaults to "uncertainty_monthly".
+  download_data("Ludvigson")
+  expect_identical(captured, "uncertainty_monthly")
+
+  download_data("Ludvigson", "uncertainty_other")
+  expect_identical(captured, "uncertainty_other")
 })
 
 test_that("download_data handles argument errors and legacy inputs", {

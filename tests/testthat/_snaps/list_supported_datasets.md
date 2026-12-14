@@ -92,7 +92,7 @@
     Code
       result
     Output
-      # A tibble: 19 x 3
+      # A tibble: 20 x 3
          type                        dataset_name                               domain
          <chr>                       <chr>                                      <chr> 
        1 stock_prices                YahooFinance                               Stock~
@@ -107,11 +107,12 @@
       10 sentiment_monthly           Investor Sentiment Index (Monthly)         Baker~
       11 epu_monthly                 Economic Policy Uncertainty Index (Monthl~ Econo~
       12 epu_three_component_monthly Economic Policy Uncertainty Three-Compone~ Econo~
-      13 wacc                        Cost of Capital by Industry                Damod~
-      14 risk_free                   Risk-Free Rate                             Tidy ~
-      15 high_frequency_sp500        High Frequency S&P 500                     Tidy ~
-      16 factor_library              Factor Library                             Tidy ~
-      17 factor_library_costs        Factor Library Costs                       Tidy ~
-      18 factor_library_grid         Factor Library Grid                        Tidy ~
-      19 factor_library_persistence  Factor Library Persistence                 Tidy ~
+      13 uncertainty_monthly         Macro, Financial, and Real Uncertainty In~ Ludvi~
+      14 wacc                        Cost of Capital by Industry                Damod~
+      15 risk_free                   Risk-Free Rate                             Tidy ~
+      16 high_frequency_sp500        High Frequency S&P 500                     Tidy ~
+      17 factor_library              Factor Library                             Tidy ~
+      18 factor_library_costs        Factor Library Costs                       Tidy ~
+      19 factor_library_grid         Factor Library Grid                        Tidy ~
+      20 factor_library_persistence  Factor Library Persistence                 Tidy ~
 
