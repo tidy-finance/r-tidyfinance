@@ -5,6 +5,9 @@
   Baker and Wurgler (2006, 2007), together with its sentiment proxies and
   macroeconomic indicators, from Jeffrey Wurgler's website. Reading the Excel
   file requires the `readxl` package.
+* Downloads no longer send a random browser user agent (#356). This affects 
+  Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
+  Hugging Face and index constituent downloads.
 
 # tidyfinance 1.0.0
 
