@@ -1,10 +1,11 @@
 # List Supported Indexes
 
 Returns a tibble containing information about supported financial
-indexes. Each index is associated with a URL that points to a CSV file
-containing the holdings of the index. Additionally, each index has a
-corresponding `skip` value, which indicates the number of preamble lines
-in the CSV file. It is kept for compatibility;
+indexes. Each index is associated with a URL that points to the holdings
+of an iShares ETF on the index: a CSV file for the US funds and TOPIX,
+and an Excel 2003 XML workbook for the European funds. Additionally,
+each index has a corresponding `skip` value, which indicates the number
+of preamble lines in the CSV file. It is kept for compatibility;
 [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
 detects the header row automatically.
 
@@ -24,7 +25,7 @@ A tibble with three columns:
 
 - url:
 
-  The URL to the CSV file containing the holdings data for the index.
+  The URL to the file containing the holdings data for the index.
 
 - skip:
 
@@ -58,24 +59,24 @@ print(supported_indexes)
 #> # A tibble: 20 × 3
 #>    index                        url                                         skip
 #>    <chr>                        <chr>                                      <dbl>
-#>  1 DAX                          https://www.ishares.com/ch/professionelle…     2
-#>  2 EURO STOXX 50                https://www.ishares.com/ch/professionelle…     2
-#>  3 Dow Jones Industrial Average https://www.ishares.com/ch/professionelle…     2
+#>  1 DAX                          https://www.blackrock.com/varnish-api/uk-…     2
+#>  2 EURO STOXX 50                https://www.blackrock.com/varnish-api/uk-…     2
+#>  3 Dow Jones Industrial Average https://www.blackrock.com/varnish-api/uk-…     2
 #>  4 Russell 1000                 https://www.ishares.com/us/products/23970…     9
 #>  5 Russell 2000                 https://www.ishares.com/us/products/23971…     9
 #>  6 Russell 3000                 https://www.ishares.com/us/products/23971…     9
 #>  7 S&P 100                      https://www.ishares.com/us/products/23972…     9
 #>  8 S&P 500                      https://www.ishares.com/us/products/23972…     9
-#>  9 Nasdaq 100                   https://www.ishares.com/ch/professionelle…     2
-#> 10 FTSE 100                     https://www.ishares.com/ch/professionelle…     2
+#>  9 Nasdaq 100                   https://www.blackrock.com/varnish-api/uk-…     2
+#> 10 FTSE 100                     https://www.blackrock.com/varnish-api/uk-…     2
 #> 11 MSCI World                   https://www.ishares.com/us/products/23969…     9
-#> 12 Nikkei 225                   https://www.ishares.com/ch/professionelle…     2
+#> 12 Nikkei 225                   https://www.blackrock.com/varnish-api/uk-…     2
 #> 13 TOPIX                        https://www.blackrock.com/jp/individual-e…     2
-#> 14 STOXX Europe 600             https://www.ishares.com/ch/professionelle…     2
-#> 15 MDAX                         https://www.ishares.com/ch/professionelle…     2
-#> 16 TecDAX                       https://www.ishares.com/ch/professionelle…     2
+#> 14 STOXX Europe 600             https://www.blackrock.com/varnish-api/uk-…     2
+#> 15 MDAX                         https://www.blackrock.com/varnish-api/uk-…     2
+#> 16 TecDAX                       https://www.blackrock.com/varnish-api/uk-…     2
 #> 17 MSCI Emerging Markets        https://www.ishares.com/us/products/23963…     9
-#> 18 MSCI Europe                  https://www.ishares.com/ch/professionelle…     2
+#> 18 MSCI Europe                  https://www.blackrock.com/varnish-api/uk-…     2
 #> 19 MSCI ACWI                    https://www.ishares.com/us/products/23960…     9
 #> 20 S&P SmallCap 600             https://www.ishares.com/us/products/23977…     9
 ```

@@ -154,16 +154,24 @@ download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
 #> 10 2000-10-01 -0.0876 -4.47 -4.48 -3.30 -1.17 0.00557 0.149 0.00374 0.0611
 #> # ℹ 242 more rows
 #> # ℹ 5 more variables: lty <dbl>, ltr <dbl>, tms <dbl>, dfy <dbl>, infl <dbl>
-download_data("Index Constituents", index = "DAX")
-#> Error in download_data_constituents(...): Got a web page instead of the holdings CSV for index "DAX" from
-#> <https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=DAXEX_holdings&dataType=fund>.
-#> ℹ iShares changed its website in December 2026 and no longer serves this file
-#>   at that address. Download the holdings CSV from the fund's web page in your
-#>   browser and pass it via `path`, e.g. `download_data("Index Constituents",
-#>   path = "holdings.csv")`.
+download_data("Index Constituents", index = "S&P 500")
+#> # A tibble: 504 × 5
+#>    symbol name                           location      exchange currency
+#>    <chr>  <chr>                          <chr>         <chr>    <chr>   
+#>  1 AAPL   APPLE                          United States NASDAQ   USD     
+#>  2 MSFT   MICROSOFT                      United States NASDAQ   USD     
+#>  3 NVDA   NVIDIA                         United States NASDAQ   USD     
+#>  4 AMZN   AMAZON.COM INC                 United States NASDAQ   USD     
+#>  5 AVGO   BROADCOM INC                   United States NASDAQ   USD     
+#>  6 GOOGL  ALPHABET CLASS A               United States NASDAQ   USD     
+#>  7 META   META PLATFORMS CLASS A         United States NASDAQ   USD     
+#>  8 GOOG   ALPHABET CLASS C               United States NASDAQ   USD     
+#>  9 LLY    ELI LILLY                      United States NYSE     USD     
+#> 10 BRK-B  BERKSHIRE HATHAWAY INC CLASS B United States NYSE     USD     
+#> # ℹ 494 more rows
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value

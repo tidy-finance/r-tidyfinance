@@ -22,10 +22,11 @@ download_data_constituents(index = NULL, path = NULL)
 
 - path:
 
-  Optional. Path to a local iShares or BlackRock holdings CSV, as saved
-  from the fund's web page, to read instead of downloading. Use it as a
-  fallback when the download fails. `index` is optional in this case;
-  when given, entries whose name contains the index name are dropped.
+  Optional. Path to a local iShares or BlackRock holdings CSV or iShares
+  fund document (an Excel 2003 XML workbook), as saved from the fund's
+  web page, to read instead of downloading. Use it as a fallback when
+  the download fails. `index` is optional in this case; when given,
+  entries whose name contains the index name are dropped.
 
 ## Value
 
@@ -41,15 +42,20 @@ A tibble with five columns:
 
 - location:
 
-  The location where the company is based.
+  The location where the company is based. `NA` for the European iShares
+  funds, whose fund documents do not state it.
 
 - exchange:
 
-  The exchange where the equity is traded.
+  The exchange where the equity is traded. For the European iShares
+  funds, it is set from the index for indexes listed on one exchange and
+  otherwise derived from the currency; it is `NA` where the currency,
+  such as EUR, does not point to one exchange.
 
 - currency:
 
-  The currency in which the equity is traded, derived from the exchange.
+  The currency in which the equity is traded, derived from the exchange
+  or, for the European iShares funds, as stated in the fund document.
 
 The tibble is filtered to exclude non-equity entries, blacklisted
 symbols, empty names, entries containing "CASH", and, when `index` is
@@ -90,15 +96,23 @@ Other download functions:
 
 ``` r
 # \donttest{
-  download_data_constituents("DAX")
-#> Error in download_data_constituents("DAX"): Got a web page instead of the holdings CSV for index "DAX" from
-#> <https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=DAXEX_holdings&dataType=fund>.
-#> ℹ iShares changed its website in December 2026 and no longer serves this file
-#>   at that address. Download the holdings CSV from the fund's web page in your
-#>   browser and pass it via `path`, e.g. `download_data("Index Constituents",
-#>   path = "holdings.csv")`.
+  download_data_constituents("S&P 500")
+#> # A tibble: 504 × 5
+#>    symbol name                           location      exchange currency
+#>    <chr>  <chr>                          <chr>         <chr>    <chr>   
+#>  1 AAPL   APPLE                          United States NASDAQ   USD     
+#>  2 MSFT   MICROSOFT                      United States NASDAQ   USD     
+#>  3 NVDA   NVIDIA                         United States NASDAQ   USD     
+#>  4 AMZN   AMAZON.COM INC                 United States NASDAQ   USD     
+#>  5 AVGO   BROADCOM INC                   United States NASDAQ   USD     
+#>  6 GOOGL  ALPHABET CLASS A               United States NASDAQ   USD     
+#>  7 META   META PLATFORMS CLASS A         United States NASDAQ   USD     
+#>  8 GOOG   ALPHABET CLASS C               United States NASDAQ   USD     
+#>  9 LLY    ELI LILLY                      United States NYSE     USD     
+#> 10 BRK-B  BERKSHIRE HATHAWAY INC CLASS B United States NYSE     USD     
+#> # ℹ 494 more rows
 # }
 if (FALSE) { # \dontrun{
-  download_data_constituents(path = "DAXEX_holdings.csv")
+  download_data_constituents(path = "IVV_holdings.csv")
 } # }
 ```

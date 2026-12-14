@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9005</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9006</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,8 +79,9 @@ supported indexes listed by <code><a href="list_supported_indexes.html">list_sup
 
 
 <dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
-<dd><p>Optional. Path to a local iShares or BlackRock holdings CSV, as
-saved from the fund's web page, to read instead of downloading. Use it as
+<dd><p>Optional. Path to a local iShares or BlackRock holdings CSV or
+iShares fund document (an Excel 2003 XML workbook), as saved from the
+fund's web page, to read instead of downloading. Use it as
 a fallback when the download fails. <code>index</code> is optional in this case; when
 given, entries whose name contains the index name are dropped.</p></dd>
 
@@ -94,14 +95,19 @@ given, entries whose name contains the index name are dropped.</p></dd>
 <dd><p>The name of the equity constituent.</p></dd>
 
 <dt>location</dt>
-<dd><p>The location where the company is based.</p></dd>
+<dd><p>The location where the company is based. <code>NA</code> for
+the European iShares funds, whose fund documents do not state it.</p></dd>
 
 <dt>exchange</dt>
-<dd><p>The exchange where the equity is traded.</p></dd>
+<dd><p>The exchange where the equity is traded. For the
+European iShares funds, it is set from the index for indexes listed on
+one exchange and otherwise derived from the currency; it is <code>NA</code> where
+the currency, such as EUR, does not point to one exchange.</p></dd>
 
 <dt>currency</dt>
 <dd><p>The currency in which the equity is traded, derived
-from the exchange.</p></dd>
+from the exchange or, for the European iShares funds, as stated in the
+fund document.</p></dd>
 
 
 </dl><p>The tibble is filtered to exclude non-equity entries, blacklisted symbols,
@@ -142,16 +148,24 @@ wrapper around other ETFs.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span>  <span class="fu">download_data_constituents</span><span class="op">(</span><span class="st">"DAX"</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in download_data_constituents("DAX"):</span> Got a web page instead of the holdings CSV for index <span style="color: #0000BB;">"DAX"</span> from</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #0000BB; font-style: italic;">&lt;https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&amp;fileName=DAXEX_holdings&amp;dataType=fund&gt;</span>.</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> iShares changed its website in December 2026 and no longer serves this file</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span>   at that address. Download the holdings CSV from the fund's web page in your</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span>   browser and pass it via `path`, e.g. `download_data("Index Constituents",</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span>   path = "holdings.csv")`.</span>
+<span class="r-in"><span>  <span class="fu">download_data_constituents</span><span class="op">(</span><span class="st">"S&amp;P 500"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 504 × 5</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    symbol name                           location      exchange currency</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> AAPL   APPLE                          United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> MSFT   MICROSOFT                      United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> NVDA   NVIDIA                         United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> AMZN   AMAZON.COM INC                 United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> AVGO   BROADCOM INC                   United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> GOOGL  ALPHABET CLASS A               United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> META   META PLATFORMS CLASS A         United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> GOOG   ALPHABET CLASS C               United States NASDAQ   USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> LLY    ELI LILLY                      United States NYSE     USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> BRK-B  BERKSHIRE HATHAWAY INC CLASS B United States NYSE     USD     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 494 more rows</span></span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span>  <span class="fu">download_data_constituents</span><span class="op">(</span>path <span class="op">=</span> <span class="st">"DAXEX_holdings.csv"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">download_data_constituents</span><span class="op">(</span>path <span class="op">=</span> <span class="st">"IVV_holdings.csv"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
