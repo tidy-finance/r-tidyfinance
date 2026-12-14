@@ -204,16 +204,20 @@ get_available_huggingface_files <- function(organization, dataset) {
 #'   date range. For `"factor_library"`, contains the columns `id`, `date`, and
 #'   `ret` joined with the full grid metadata for the matched portfolio IDs.
 #'   For `"factor_library_costs"`, contains the columns `id`, `date`,
-#'   `turnover`, one cost column per spread measure (`cost_quoted`,
-#'   `cost_gibbs`, `cost_high_low`, `cost_close_high_low`, `cost_edge`,
-#'   `cost_vov`, and `cost_composite_spread`, in units of `ret`), `impact`
+#'   `turnover`, one column `cost_<measure>` per spread measure of the
+#'   release, in units of `ret`, `impact`
 #'   (the price impact per dollar of the size of each leg, so `ret - W *
 #'   impact` is the return of legs worth `W` dollars each), and
 #'   `microcap_share`, joined with the grid metadata in the same way. The
-#'   costs are `0` in months without trades; `cost_quoted` and `cost_edge` are
-#'   `NA` before February 1993 and August 1992. `microcap_share` is `NA` in
-#'   months without holdings. Releases before November 2026 have a single
-#'   `cost` column from January 1994 instead. For `"factor_library_persistence"`, contains the columns
+#'   costs are `0` in months without trades and `NA` before a measure
+#'   starts, e.g. `cost_quoted` before February 1993. `microcap_share` is `NA`
+#'   in months without holdings. The November 2026 release has `cost_quoted`,
+#'   `cost_gibbs`, `cost_high_low`, `cost_close_high_low`, `cost_edge`,
+#'   `cost_vov`, and `cost_composite_spread`; later releases add measures, such
+#'   as `cost_hierarchy_spread`, and the package passes every column through,
+#'   so code that selects the costs with `starts_with("cost_")` keeps working.
+#'   Releases before November 2026 have a single `cost` column from January
+#'   1994 instead. For `"factor_library_persistence"`, contains the columns
 #'   `sorting_variable`, `sorting_variable_lag`, `rebalancing`, `date`, and
 #'   `persistence`, the Spearman correlation across stocks between the value
 #'   of the sorting variable under the lag and rebalancing and its up-to-date
@@ -462,21 +466,6 @@ filter_factor_library_grid <- function(
     breakpoints_min_size_threshold = NA_real_,
     weighting_scheme = "VW"
   )
-  # The flags mark single specifications, so they take no default
-  path_flags <- c("is_osap_path", "is_jkp_path", "is_hxz_path")
-
-  supported_names <- c("sorting_variable", names(defaults), path_flags)
-  unsupported <- setdiff(names(filters), supported_names)
-  if (length(unsupported) > 0) {
-    cli::cli_abort(c(
-      paste0(
-        "{length(unsupported)} unsupported filter ",
-        "name{?s}: {.val {unsupported}}"
-      ),
-      "i" = "Supported filters: {.val {supported_names}}"
-    ))
-  }
-
   # Capture the names the user actually supplied before filling defaults.
   # `list(x = NULL)` keeps `x` in `names()`, so this distinguishes a column
   # the user omitted from one they explicitly set to `NULL`.
@@ -514,9 +503,10 @@ filter_factor_library_grid <- function(
 
   filters <- purrr::compact(filters)
 
-  # Grids of earlier releases lack some columns. A default on such a column
-  # selects what the release has anyway, so it is dropped; a filter that the
-  # user asked for cannot be applied.
+  # Every column of the grid can be filtered on, so the columns of a later
+  # release need no change to the package. A default on a column that the grid
+  # lacks selects what the release has anyway, so it is dropped; a filter that
+  # the user asked for cannot be applied.
   missing_columns <- setdiff(names(filters), names(result))
   requested_missing <- intersect(missing_columns, user_supplied)
   if (length(requested_missing) > 0) {
@@ -525,7 +515,7 @@ filter_factor_library_grid <- function(
         "The grid of revision {.val {grid_revision}} has no column",
         "{.val {requested_missing}}."
       ),
-      "i" = "Drop the filter or choose a later {.arg grid_revision}."
+      "i" = "Columns of this grid: {.val {setdiff(names(result), 'id')}}."
     ))
   }
   filters <- filters[setdiff(names(filters), missing_columns)]
@@ -709,20 +699,9 @@ download_factor_library_table <- function(ids, table, revision, grid_revision) {
         ret = double()
       )
     } else {
-      tibble::tibble(
-        id = integer(),
-        date = as.Date(character()),
-        turnover = double(),
-        cost_quoted = double(),
-        cost_gibbs = double(),
-        cost_high_low = double(),
-        cost_close_high_low = double(),
-        cost_edge = double(),
-        cost_vov = double(),
-        cost_composite_spread = double(),
-        impact = double(),
-        microcap_share = double()
-      )
+      # The cost columns differ between releases, which add spread measures,
+      # so a result without any file has only the keys
+      tibble::tibble(id = integer(), date = as.Date(character()))
     }
   }
 

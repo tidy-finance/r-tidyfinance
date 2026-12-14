@@ -55,15 +55,19 @@ contains 5-second aggregated orderbook snapshots filtered to the requested
 date range. For \code{"factor_library"}, contains the columns \code{id}, \code{date}, and
 \code{ret} joined with the full grid metadata for the matched portfolio IDs.
 For \code{"factor_library_costs"}, contains the columns \code{id}, \code{date},
-\code{turnover}, one cost column per spread measure (\code{cost_quoted},
-\code{cost_gibbs}, \code{cost_high_low}, \code{cost_close_high_low}, \code{cost_edge},
-\code{cost_vov}, and \code{cost_composite_spread}, in units of \code{ret}), \code{impact}
+\code{turnover}, one column \verb{cost_<measure>} per spread measure of the
+release, in units of \code{ret}, \code{impact}
 (the price impact per dollar of the size of each leg, so \code{ret - W * impact} is the return of legs worth \code{W} dollars each), and
 \code{microcap_share}, joined with the grid metadata in the same way. The
-costs are \code{0} in months without trades; \code{cost_quoted} and \code{cost_edge} are
-\code{NA} before February 1993 and August 1992. \code{microcap_share} is \code{NA} in
-months without holdings. Releases before November 2026 have a single
-\code{cost} column from January 1994 instead. For \code{"factor_library_persistence"}, contains the columns
+costs are \code{0} in months without trades and \code{NA} before a measure
+starts, e.g. \code{cost_quoted} before February 1993. \code{microcap_share} is \code{NA}
+in months without holdings. The November 2026 release has \code{cost_quoted},
+\code{cost_gibbs}, \code{cost_high_low}, \code{cost_close_high_low}, \code{cost_edge},
+\code{cost_vov}, and \code{cost_composite_spread}; later releases add measures, such
+as \code{cost_hierarchy_spread}, and the package passes every column through,
+so code that selects the costs with \code{starts_with("cost_")} keeps working.
+Releases before November 2026 have a single \code{cost} column from January
+1994 instead. For \code{"factor_library_persistence"}, contains the columns
 \code{sorting_variable}, \code{sorting_variable_lag}, \code{rebalancing}, \code{date}, and
 \code{persistence}, the Spearman correlation across stocks between the value
 of the sorting variable under the lag and rebalancing and its up-to-date

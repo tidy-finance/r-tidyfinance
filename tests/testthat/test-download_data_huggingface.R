@@ -399,11 +399,27 @@ test_that("high_frequency_sp500: uses sample window when no dates", {
 
 # ── filter_factor_library_grid ───────────────────────
 
-test_that("aborts for unsupported filter name", {
+test_that("aborts for a filter on a column that the grid lacks", {
+  testthat::local_mocked_bindings(
+    download_factor_library_grid = function(...) make_grid()
+  )
+
   expect_error(
     filter_factor_library_grid(bad_col = "x"),
-    class = "rlang_error"
+    "has no column"
   )
+})
+
+test_that("filters on a grid column that the package does not know", {
+  grid <- dplyr::bind_rows(make_grid(1L), make_grid(2L)) |>
+    dplyr::mutate(is_new_flag = c(TRUE, FALSE))
+  testthat::local_mocked_bindings(
+    download_factor_library_grid = function(...) grid
+  )
+
+  ids <- filter_factor_library_grid(sorting_variable = "me", is_new_flag = TRUE)
+
+  expect_equal(ids, 1L)
 })
 
 test_that("aborts: non-univariate sort without secondary n", {
@@ -922,7 +938,28 @@ test_that("costs: warns about ids without costs", {
   expect_equal(result$id, 1L)
 })
 
-test_that("costs: returns no rows but all columns when no id has costs", {
+test_that("costs: passes cost columns of later releases through", {
+  testthat::local_mocked_bindings(
+    download_factor_library_grid = function(...) make_grid(1L),
+    read_factor_library_files = serve_files(list(
+      "costs/id_0000001-0001000.parquet" = make_costs(1L) |>
+        dplyr::mutate(
+          cost_hierarchy_spread = 0.002,
+          cost_effective_spread = 0.0005,
+          .before = "impact"
+        )
+    ))
+  )
+
+  result <- download_factor_library_table(1L, "costs", "a", "b")
+
+  expect_true(all(
+    c("cost_hierarchy_spread", "cost_effective_spread") %in% names(result)
+  ))
+  expect_equal(result$cost_effective_spread, 0.0005)
+})
+
+test_that("costs: returns no rows but the keys when no id has costs", {
   testthat::local_mocked_bindings(
     download_factor_library_grid = function(...) make_grid(1L),
     read_factor_library_files = serve_files(list())
@@ -933,13 +970,9 @@ test_that("costs: returns no rows but all columns when no id has costs", {
     "without costs"
   )
   expect_equal(nrow(result), 0L)
-  expect_named(
-    result,
-    c(cost_columns, names(make_grid())[-1])
-  )
+  expect_named(result, c("id", "date", names(make_grid())[-1]))
   expect_type(result$id, "integer")
   expect_s3_class(result$date, "Date")
-  expect_type(result$microcap_share, "double")
 })
 
 # ── download_data_hugging_face_factor_library ────────
