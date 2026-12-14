@@ -30,6 +30,8 @@
   : Download Constituent Data
 - [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md)
   : Download and Process Damodaran Industry Data
+- [`download_data_epu()`](https://r.tidy-finance.org/reference/download_data_epu.md)
+  : Download and Process the Economic Policy Uncertainty Index
 - [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md)
   : Download and Process Fama-French Factor Data
 - [`download_data_factors_q()`](https://r.tidy-finance.org/reference/download_data_factors_q.md)

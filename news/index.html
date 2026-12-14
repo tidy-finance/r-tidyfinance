@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
-<ul><li>New <code><a href="../reference/download_data_baker_wurgler.html">download_data_baker_wurgler()</a></code> and <code>download_data("Baker-Wurgler", "sentiment_monthly")</code> download the monthly investor sentiment index of Baker and Wurgler (2006, 2007), together with its sentiment proxies and macroeconomic indicators, from Jeffrey Wurgler’s website. Reading the Excel file requires the <code>readxl</code> package.</li>
+<ul><li>New <code><a href="../reference/download_data_epu.html">download_data_epu()</a></code> and <code>download_data("Economic Policy Uncertainty", ...)</code> download the monthly US Economic Policy Uncertainty index of Baker, Bloom, and Davis (2016) from policyuncertainty.com: <code>"epu_monthly"</code>, the news-based index from 1900, and <code>"epu_three_component_monthly"</code>, the legacy three-component index from 1985 with its components. Reading the Excel file requires the <code>readxl</code> package.</li>
+<li>New <code><a href="../reference/download_data_baker_wurgler.html">download_data_baker_wurgler()</a></code> and <code>download_data("Baker-Wurgler", "sentiment_monthly")</code> download the monthly investor sentiment index of Baker and Wurgler (2006, 2007), together with its sentiment proxies and macroeconomic indicators, from Jeffrey Wurgler’s website. Reading the Excel file requires the <code>readxl</code> package.</li>
 <li>
 <code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> and <code>download_data("Open Source Asset Pricing", ...)</code> gain the datasets <code>"signal_doc"</code>, the documentation of all predictors and placebos, and <code>"predictors"</code> and <code>"signed_predictors"</code>, the monthly firm-level predictors with columns <code>permno</code>, <code>date</code>, and one column per predictor. The predictor files are about 2 GB (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
 <li>

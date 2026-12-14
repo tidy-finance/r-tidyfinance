@@ -59,7 +59,7 @@ Other utility functions:
 ``` r
 # List all supported datasets as a data frame
 list_supported_datasets()
-#> # A tibble: 335 × 3
+#> # A tibble: 337 × 3
 #>    type                     dataset_name                   domain     
 #>    <chr>                    <chr>                          <chr>      
 #>  1 factors_q5_daily         q5_factors_daily_2024          Global Q   
@@ -72,7 +72,7 @@ list_supported_datasets()
 #>  8 factors_ff_3_weekly      Fama/French 3 Factors [Weekly] Fama-French
 #>  9 factors_ff_3_daily       Fama/French 3 Factors [Daily]  Fama-French
 #> 10 factors_ff_5_2x3_monthly Fama/French 5 Factors (2x3)    Fama-French
-#> # ℹ 325 more rows
+#> # ℹ 327 more rows
 
 # Filter by domain
 list_supported_datasets(domain = "WRDS")
@@ -417,11 +417,13 @@ list_supported_datasets(as_vector = TRUE)
 #> [326] "liquidity"                                                            
 #> [327] "mispricing"                                                           
 #> [328] "sentiment_monthly"                                                    
-#> [329] "wacc"                                                                 
-#> [330] "risk_free"                                                            
-#> [331] "high_frequency_sp500"                                                 
-#> [332] "factor_library"                                                       
-#> [333] "factor_library_costs"                                                 
-#> [334] "factor_library_grid"                                                  
-#> [335] "factor_library_persistence"                                           
+#> [329] "epu_monthly"                                                          
+#> [330] "epu_three_component_monthly"                                          
+#> [331] "wacc"                                                                 
+#> [332] "risk_free"                                                            
+#> [333] "high_frequency_sp500"                                                 
+#> [334] "factor_library"                                                       
+#> [335] "factor_library_costs"                                                 
+#> [336] "factor_library_grid"                                                  
+#> [337] "factor_library_persistence"                                           
 ```

@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -90,7 +90,8 @@ returned by <code><a href="list_supported_datasets.html">list_supported_datasets
 <code>"Goyal-Welch"</code>, <code>"WRDS"</code>, <code>"Pseudo Data"</code>, <code>"Index Constituents"</code>,
 <code>"FRED"</code>, <code>"Stock Prices"</code>, <code>"Open Source Asset Pricing"</code>,
 <code>"Global Factor Data"</code>, <code>"Pastor-Stambaugh"</code>, <code>"Stambaugh-Yuan"</code>,
-<code>"Baker-Wurgler"</code>, <code>"Damodaran"</code>, or <code>"Tidy Finance"</code>. Use
+<code>"Baker-Wurgler"</code>, <code>"Economic Policy Uncertainty"</code>, <code>"Damodaran"</code>, or
+<code>"Tidy Finance"</code>. Use
 <code>"Pseudo Data"</code> to obtain pseudo data with the same schema as <code>"WRDS"</code>
 for testing or rendering without a WRDS subscription. The previous
 machine-readable names (e.g., <code>"famafrench"</code>, <code>"wrds"</code>, <code>"pseudo"</code>,
@@ -160,6 +161,7 @@ financial metrics, filtered by the specified date range.</p>
 <code><a href="download_data_baker_wurgler.html">download_data_baker_wurgler()</a></code>,
 <code><a href="download_data_constituents.html">download_data_constituents()</a></code>,
 <code><a href="download_data_damodaran.html">download_data_damodaran()</a></code>,
+<code><a href="download_data_epu.html">download_data_epu()</a></code>,
 <code><a href="download_data_factors_ff.html">download_data_factors_ff()</a></code>,
 <code><a href="download_data_factors_q.html">download_data_factors_q()</a></code>,
 <code><a href="download_data_fred.html">download_data_fred()</a></code>,
@@ -224,7 +226,7 @@ financial metrics, filtered by the specified date range.</p>
 <span class="r-err co"><span class="r-pr">#&gt;</span>   path = "holdings.csv")`.</span>
 <span class="r-in"><span><span class="fu">download_data</span><span class="op">(</span><span class="st">"FRED"</span>, series <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GDP"</span>, <span class="st">"CPIAUCNS"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> No `start_date` or `end_date` provided. Returning the full data set.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  9s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  8s</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1,686 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    date       series value</span>
@@ -343,6 +345,27 @@ financial metrics, filtered by the specified date range.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> 2020-12-01   0.452           0.261  -<span style="color: #BB0000;">26.5</span>   84.7    73  8.73 0.128    98.4</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: consdur &lt;dbl&gt;, consnon &lt;dbl&gt;, consserv &lt;dbl&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   recess &lt;dbl&gt;, employ &lt;dbl&gt;, cpi &lt;dbl&gt;</span></span>
+<span class="r-in"><span><span class="fu">download_data</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"Economic Policy Uncertainty"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"epu_monthly"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"2020-01-01"</span>,</span></span>
+<span class="r-in"><span>  <span class="st">"2020-12-31"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 12 × 2</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    date         epu</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;date&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> 2020-01-01  165.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> 2020-02-01  216.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> 2020-03-01  426.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> 2020-04-01  401.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> 2020-05-01  504.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> 2020-06-01  300.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> 2020-07-01  428.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> 2020-08-01  263.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> 2020-09-01  253.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> 2020-10-01  306.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> 2020-11-01  328.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> 2020-12-01  327.</span>
 <span class="r-in"><span><span class="fu">download_data</span><span class="op">(</span><span class="st">"Damodaran"</span>, <span class="st">"wacc"</span>, region <span class="op">=</span> <span class="st">"europe"</span>, year <span class="op">=</span> <span class="fl">2020</span><span class="op">:</span><span class="fl">2024</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 480 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    region  year industry  number_of_firms  beta cost_of_equity equity_to_capital</span>

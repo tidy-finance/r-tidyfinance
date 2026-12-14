@@ -29,11 +29,11 @@ download_data(
   `"Pseudo Data"`, `"Index Constituents"`, `"FRED"`, `"Stock Prices"`,
   `"Open Source Asset Pricing"`, `"Global Factor Data"`,
   `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`, `"Baker-Wurgler"`,
-  `"Damodaran"`, or `"Tidy Finance"`. Use `"Pseudo Data"` to obtain
-  pseudo data with the same schema as `"WRDS"` for testing or rendering
-  without a WRDS subscription. The previous machine-readable names
-  (e.g., `"famafrench"`, `"wrds"`, `"pseudo"`, `"tidyfinance"`) are
-  deprecated but still accepted.
+  `"Economic Policy Uncertainty"`, `"Damodaran"`, or `"Tidy Finance"`.
+  Use `"Pseudo Data"` to obtain pseudo data with the same schema as
+  `"WRDS"` for testing or rendering without a WRDS subscription. The
+  previous machine-readable names (e.g., `"famafrench"`, `"wrds"`,
+  `"pseudo"`, `"tidyfinance"`) are deprecated but still accepted.
 
 - dataset:
 
@@ -98,6 +98,7 @@ Other download functions:
 [`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md),
 [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md),
 [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
+[`download_data_epu()`](https://r.tidy-finance.org/reference/download_data_epu.md),
 [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md),
 [`download_data_factors_q()`](https://r.tidy-finance.org/reference/download_data_factors_q.md),
 [`download_data_fred()`](https://r.tidy-finance.org/reference/download_data_fred.md),
@@ -162,7 +163,7 @@ download_data("Index Constituents", index = "DAX")
 #>   path = "holdings.csv")`.
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
@@ -281,6 +282,27 @@ download_data(
 #> 12 2020-12-01   0.452           0.261  -26.5   84.7    73  8.73 0.128    98.4
 #> # ℹ 6 more variables: consdur <dbl>, consnon <dbl>, consserv <dbl>,
 #> #   recess <dbl>, employ <dbl>, cpi <dbl>
+download_data(
+  "Economic Policy Uncertainty",
+  "epu_monthly",
+  "2020-01-01",
+  "2020-12-31"
+)
+#> # A tibble: 12 × 2
+#>    date         epu
+#>    <date>     <dbl>
+#>  1 2020-01-01  165.
+#>  2 2020-02-01  216.
+#>  3 2020-03-01  426.
+#>  4 2020-04-01  401.
+#>  5 2020-05-01  504.
+#>  6 2020-06-01  300.
+#>  7 2020-07-01  428.
+#>  8 2020-08-01  263.
+#>  9 2020-09-01  253.
+#> 10 2020-10-01  306.
+#> 11 2020-11-01  328.
+#> 12 2020-12-01  327.
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #> # A tibble: 480 × 14
 #>    region  year industry  number_of_firms  beta cost_of_equity equity_to_capital
