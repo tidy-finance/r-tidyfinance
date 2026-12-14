@@ -90,7 +90,12 @@ Other download functions:
 ``` r
 # \donttest{
   download_data_constituents("DAX")
-#> Error in filter(constituents_raw, .data[["Asset Class"]] == "Equity"): Can't transform a data frame with duplicate names.
+#> Error in download_data_constituents("DAX"): Got a web page instead of the holdings CSV for index "DAX" from
+#> <https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=DAXEX_holdings&dataType=fund>.
+#> ℹ iShares changed its website in December 2026 and no longer serves this file
+#>   at that address. Download the holdings CSV from the fund's web page in your
+#>   browser and pass it via `path`, e.g. `download_data("Index Constituents",
+#>   path = "holdings.csv")`.
 # }
 if (FALSE) { # \dontrun{
   download_data_constituents(path = "DAXEX_holdings.csv")

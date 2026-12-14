@@ -148,10 +148,15 @@ download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
 #> # ℹ 242 more rows
 #> # ℹ 5 more variables: lty <dbl>, ltr <dbl>, tms <dbl>, dfy <dbl>, infl <dbl>
 download_data("Index Constituents", index = "DAX")
-#> Error in filter(constituents_raw, .data[["Asset Class"]] == "Equity"): Can't transform a data frame with duplicate names.
+#> Error in download_data_constituents(...): Got a web page instead of the holdings CSV for index "DAX" from
+#> <https://www.ishares.com/ch/professionelle-anleger/de/produkte/251464/ishares-dax-ucits-etf-de-fund/1495092304805.ajax?fileType=csv&fileName=DAXEX_holdings&dataType=fund>.
+#> ℹ iShares changed its website in December 2026 and no longer serves this file
+#>   at that address. Download the holdings CSV from the fund's web page in your
+#>   browser and pass it via `path`, e.g. `download_data("Index Constituents",
+#>   path = "holdings.csv")`.
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
