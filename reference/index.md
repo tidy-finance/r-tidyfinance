@@ -24,6 +24,8 @@
   : Disconnect Database Connection
 - [`download_data()`](https://r.tidy-finance.org/reference/download_data.md)
   : Download and Process Data Based on Domain and Dataset
+- [`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md)
+  : Download and Process the Baker-Wurgler Investor Sentiment Index
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   : Download Constituent Data
 - [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md)

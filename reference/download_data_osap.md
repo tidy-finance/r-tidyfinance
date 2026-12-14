@@ -61,6 +61,7 @@ numeric (decimal) returns.
 
 Other download functions:
 [`download_data()`](https://r.tidy-finance.org/reference/download_data.md),
+[`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md),
 [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md),
 [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
 [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md),

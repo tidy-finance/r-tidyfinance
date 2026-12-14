@@ -59,6 +59,7 @@ to systematically download FRED data via API, please consider using the
 
 Other download functions:
 [`download_data()`](https://r.tidy-finance.org/reference/download_data.md),
+[`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md),
 [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md),
 [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
 [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md),
@@ -96,7 +97,7 @@ Other download functions:
 #> 10 1913-10-01 CPIAUCNS  10  
 #> # ℹ 1,357 more rows
   download_data_fred(c("GDP", "CPIAUCNS"), "2010-01-01", "2010-12-31")
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 16 × 3
 #>    date       series    value

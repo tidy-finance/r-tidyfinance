@@ -28,12 +28,12 @@ download_data(
   `"Fama-French"`, `"Global Q"`, `"Goyal-Welch"`, `"WRDS"`,
   `"Pseudo Data"`, `"Index Constituents"`, `"FRED"`, `"Stock Prices"`,
   `"Open Source Asset Pricing"`, `"Global Factor Data"`,
-  `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`, `"Damodaran"`, or
-  `"Tidy Finance"`. Use `"Pseudo Data"` to obtain pseudo data with the
-  same schema as `"WRDS"` for testing or rendering without a WRDS
-  subscription. The previous machine-readable names (e.g.,
-  `"famafrench"`, `"wrds"`, `"pseudo"`, `"tidyfinance"`) are deprecated
-  but still accepted.
+  `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`, `"Baker-Wurgler"`,
+  `"Damodaran"`, or `"Tidy Finance"`. Use `"Pseudo Data"` to obtain
+  pseudo data with the same schema as `"WRDS"` for testing or rendering
+  without a WRDS subscription. The previous machine-readable names
+  (e.g., `"famafrench"`, `"wrds"`, `"pseudo"`, `"tidyfinance"`) are
+  deprecated but still accepted.
 
 - dataset:
 
@@ -89,6 +89,7 @@ metrics, filtered by the specified date range.
 ## See also
 
 Other download functions:
+[`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md),
 [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md),
 [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
 [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md),
@@ -246,6 +247,29 @@ download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
 #>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
 #> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
 #> # ℹ 488 more rows
+download_data(
+  "Baker-Wurgler",
+  "sentiment_monthly",
+  "2020-01-01",
+  "2020-12-31"
+)
+#> # A tibble: 12 × 15
+#>    date       sentiment sentiment_orth   pdnd  ripo  nipo  cefd      s indpro
+#>    <date>         <dbl>          <dbl>  <dbl> <dbl> <dbl> <dbl>  <dbl>  <dbl>
+#>  1 2020-01-01   0.149           0.299  -14.1   45      13  7.17 0.102   101. 
+#>  2 2020-02-01   0.0275          0.196  -16.8   24.9    20  9.52 0.107   101. 
+#>  3 2020-03-01  -0.0673          0.709  -16.3   -8.9     5 11.5  0.0960   97.4
+#>  4 2020-04-01  -0.0806          0.978   -8.15  38.5     9 11.3  0.0875   84.6
+#>  5 2020-05-01  -0.0781          0.341  -12.3   35.4    17 11.4  0.0877   86.0
+#>  6 2020-06-01   0.00818         0.206  -13.9   36.7    36 10.5  0.0987   91.6
+#>  7 2020-07-01   0.0384          0.0360 -16.9   44.5    46 10.7  0.102    95.0
+#>  8 2020-08-01   0.0785          0.0518 -19.2   61.9    46 10.4  0.107    96.0
+#>  9 2020-09-01   0.0717         -0.0560 -18.4   33.4    65 10.3  0.111    96.0
+#> 10 2020-10-01   0.203           0.0600 -21.0   18.2    92  9.91 0.118    96.7
+#> 11 2020-11-01   0.294           0.176  -24.2   38.5    42  9.22 0.120    97.1
+#> 12 2020-12-01   0.452           0.261  -26.5   84.7    73  8.73 0.128    98.4
+#> # ℹ 6 more variables: consdur <dbl>, consnon <dbl>, consserv <dbl>,
+#> #   recess <dbl>, employ <dbl>, cpi <dbl>
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #> # A tibble: 480 × 14
 #>    region  year industry  number_of_firms  beta cost_of_equity equity_to_capital

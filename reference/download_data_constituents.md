@@ -68,6 +68,7 @@ different wrapper around other ETFs.
 
 Other download functions:
 [`download_data()`](https://r.tidy-finance.org/reference/download_data.md),
+[`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md),
 [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
 [`download_data_factors_ff()`](https://r.tidy-finance.org/reference/download_data_factors_ff.md),
 [`download_data_factors_q()`](https://r.tidy-finance.org/reference/download_data_factors_q.md),
