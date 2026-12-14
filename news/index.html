@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9003</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -54,6 +54,13 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tidyfinance-development-version">tidyfinance (development version)<a class="anchor" aria-label="anchor" href="#tidyfinance-development-version"></a></h2>
 <div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>
+<code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> and <code>download_data("Open Source Asset Pricing")</code> now download the long-short returns from the <a href="https://huggingface.co/datasets/OpenSourceAP/CrossSection" class="external-link">Open Source Asset Pricing dataset on Hugging Face</a> instead of Google Drive, which OSAP no longer updates. The default is the October 2026 release (v2.1.0) instead of the October 2025 release (v2.0.0). It runs through December 2025, uses CRSP v2 (CIZ), and revises 26 predictors, so results change slightly (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
+<li>
+<code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> gains <code>release</code> to download an earlier release from Hugging Face, e.g., <code>release = "2025.10"</code>. <code>sheet_id</code> now defaults to <code>NULL</code>. Pass a Google Drive file ID to download a release from Google Drive as before (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/download_data_constituents.html">download_data_constituents()</a></code> works again for the S&amp;P 500, S&amp;P 100, S&amp;P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging Markets and MSCI ACWI. iShares changed its website in December 2026, and the old <code>.ajax?fileType=csv</code> holdings links now return a web page, which failed with “Can’t transform a data frame with duplicate names”. These indexes now read the <code>latest-holdings.csv</code> files of iShares’ US funds (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as these files spell them (e.g. “Hong Kong Exchanges And Clearing Ltd”) get the same Yahoo suffix and currency as before.</li>
@@ -63,6 +70,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>New <code><a href="../reference/download_data_baker_wurgler.html">download_data_baker_wurgler()</a></code> and <code>download_data("Baker-Wurgler", "sentiment_monthly")</code> download the monthly investor sentiment index of Baker and Wurgler (2006, 2007), together with its sentiment proxies and macroeconomic indicators, from Jeffrey Wurgler’s website. Reading the Excel file requires the <code>readxl</code> package.</li>
+<li>
+<code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> and <code>download_data("Open Source Asset Pricing", ...)</code> gain the datasets <code>"signal_doc"</code>, the documentation of all predictors and placebos, and <code>"predictors"</code> and <code>"signed_predictors"</code>, the monthly firm-level predictors with columns <code>permno</code>, <code>date</code>, and one column per predictor. The predictor files are about 2 GB (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
+<li>
+<code><a href="../reference/download_data_osap.html">download_data_osap()</a></code> gains <code>signals</code> to read selected predictors of the long-short returns and the firm-level predictors, e.g., <code>signals = "BM"</code> for the time series of a single factor (<a href="https://github.com/tidy-finance/r-tidyfinance/issues/352" class="external-link">#352</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

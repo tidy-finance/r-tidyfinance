@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9003</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -138,7 +138,13 @@ and downloads the specified portfolios directly. <code>revision</code> and
 see <code><a href="download_data_huggingface.html">download_data_huggingface()</a></code> for details. If <code>domain</code> is
 <code>"Damodaran"</code>, arguments such as <code>region</code> and <code>year</code> are passed to
 <code><a href="download_data_damodaran.html">download_data_damodaran()</a></code>, which selects years via <code>year</code> instead of
-<code>start_date</code> and <code>end_date</code>. If <code>domain</code> is <code>"WRDS"</code> or <code>"Pseudo Data"</code>,
+<code>start_date</code> and <code>end_date</code>. If <code>domain</code> is
+<code>"Open Source Asset Pricing"</code>, <code>dataset</code> is one of
+<code>"long_short_returns"</code> (the default), <code>"signal_doc"</code>, <code>"predictors"</code>,
+or <code>"signed_predictors"</code>, <code>release</code> selects the data release on
+Hugging Face, <code>signals</code> selects factors or predictors, and <code>sheet_id</code>
+downloads long-short returns from Google Drive instead; see
+<code><a href="download_data_osap.html">download_data_osap()</a></code>. If <code>domain</code> is <code>"WRDS"</code> or <code>"Pseudo Data"</code>,
 <code>quiet = TRUE</code> suppresses the messages about the WRDS connection and
 the download progress, or the pseudo-data notice.</p></dd>
 
@@ -218,7 +224,7 @@ financial metrics, filtered by the specified date range.</p>
 <span class="r-err co"><span class="r-pr">#&gt;</span>   path = "holdings.csv")`.</span>
 <span class="r-in"><span><span class="fu">download_data</span><span class="op">(</span><span class="st">"FRED"</span>, series <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GDP"</span>, <span class="st">"CPIAUCNS"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> No `start_date` or `end_date` provided. Returning the full data set.</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  9s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span>  50% | ETA:  8s</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Downloading series <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> 100% | ETA:  0s</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 1,686 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    date       series value</span>

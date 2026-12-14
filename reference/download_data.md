@@ -77,6 +77,12 @@ download_data(
   and `year` are passed to
   [`download_data_damodaran()`](https://r.tidy-finance.org/reference/download_data_damodaran.md),
   which selects years via `year` instead of `start_date` and `end_date`.
+  If `domain` is `"Open Source Asset Pricing"`, `dataset` is one of
+  `"long_short_returns"` (the default), `"signal_doc"`, `"predictors"`,
+  or `"signed_predictors"`, `release` selects the data release on
+  Hugging Face, `signals` selects factors or predictors, and `sheet_id`
+  downloads long-short returns from Google Drive instead; see
+  [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md).
   If `domain` is `"WRDS"` or `"Pseudo Data"`, `quiet = TRUE` suppresses
   the messages about the WRDS connection and the download progress, or
   the pseudo-data notice.
@@ -156,7 +162,7 @@ download_data("Index Constituents", index = "DAX")
 #>   path = "holdings.csv")`.
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
