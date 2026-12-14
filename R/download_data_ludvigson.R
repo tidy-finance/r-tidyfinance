@@ -52,10 +52,10 @@
 #'
 #' @examples
 #' \donttest{
-#'   download_data_jln(start_date = "2020-01-01", end_date = "2020-12-31")
-#'   download_data_jln(horizon = 12)
+#'   download_data_ludvigson(start_date = "2020-01-01", end_date = "2020-12-31")
+#'   download_data_ludvigson(horizon = 12)
 #' }
-download_data_jln <- function(
+download_data_ludvigson <- function(
   dataset = "uncertainty_monthly",
   horizon = 1,
   start_date = NULL,
@@ -89,15 +89,19 @@ download_data_jln <- function(
   end_date <- dates$end_date
 
   if (is.null(url)) {
-    page <- handle_download_error(read_jln_page, page_url, fallback = NULL)
+    page <- handle_download_error(
+      read_ludvigson_page,
+      page_url,
+      fallback = NULL
+    )
     if (is.null(page)) {
       cli::cli_inform("Returning an empty data set due to download failure.")
       return(tibble())
     }
-    url <- find_jln_zip_url(page, page_url)
+    url <- find_ludvigson_zip_url(page, page_url)
   }
 
-  raw_data <- handle_download_error(read_jln_files, url, fallback = NULL)
+  raw_data <- handle_download_error(read_ludvigson_files, url, fallback = NULL)
 
   if (is.null(raw_data)) {
     cli::cli_inform("Returning an empty data set due to download failure.")
@@ -166,7 +170,7 @@ download_data_jln <- function(
 #'
 #' @keywords internal
 #' @noRd
-read_jln_page <- function(page_url) {
+read_ludvigson_page <- function(page_url) {
   httr2::request(page_url) |>
     httr2::req_timeout(seconds = 60) |>
     httr2::req_retry(max_tries = 3) |>
@@ -183,7 +187,7 @@ read_jln_page <- function(page_url) {
 #'
 #' @keywords internal
 #' @noRd
-find_jln_zip_url <- function(page, page_url) {
+find_ludvigson_zip_url <- function(page, page_url) {
   href <- regmatches(
     page,
     regexpr("href=\"[^\"]*MacroFinanceUncertainty[^\"]*\\.zip\"", page)
@@ -216,7 +220,7 @@ find_jln_zip_url <- function(page, page_url) {
 #'
 #' @keywords internal
 #' @noRd
-read_jln_files <- function(url) {
+read_ludvigson_files <- function(url) {
   tmp <- tempfile(fileext = ".zip")
   dir <- tempfile()
   on.exit(unlink(c(tmp, dir), recursive = TRUE), add = TRUE)

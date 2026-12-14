@@ -265,7 +265,7 @@ download_data <- function(
       ...
     )
   } else if (domain == "Ludvigson") {
-    processed_data <- download_data_jln(
+    processed_data <- download_data_ludvigson(
       dataset = if (is.null(dataset)) "uncertainty_monthly" else dataset,
       start_date = start_date,
       end_date = end_date,

@@ -16,7 +16,7 @@ test_that("download_data dispatches supported domains", {
     download_data_stambaugh_yuan = function(...) out,
     download_data_baker_wurgler = function(...) out,
     download_data_epu = function(...) out,
-    download_data_jln = function(...) out,
+    download_data_ludvigson = function(...) out,
     download_data_damodaran = function(...) out,
     download_data_risk_free = function(...) out,
     download_data_huggingface = function(...) out
@@ -134,7 +134,7 @@ test_that("download_data forwards the dataset to Ludvigson", {
 
   local_mocked_bindings(
     check_supported_domain = function(domain) NULL,
-    download_data_jln = function(dataset, ...) {
+    download_data_ludvigson = function(dataset, ...) {
       captured <<- dataset
       tibble::tibble(ok = TRUE)
     }

@@ -1,4 +1,7 @@
-mock_jln_sheet <- function(offset = 0, dates = c("1960-07-01", "1960-08-01")) {
+mock_ludvigson_sheet <- function(
+  offset = 0,
+  dates = c("1960-07-01", "1960-08-01")
+) {
   n <- length(dates)
   tibble(
     Date = as.POSIXct(dates, tz = "UTC"),
@@ -8,11 +11,11 @@ mock_jln_sheet <- function(offset = 0, dates = c("1960-07-01", "1960-08-01")) {
   )
 }
 
-mock_jln_files <- function(...) {
+mock_ludvigson_files <- function(...) {
   list(
-    Macro = mock_jln_sheet(0, ...),
-    Financial = mock_jln_sheet(1, ...),
-    Real = mock_jln_sheet(2, ...)
+    Macro = mock_ludvigson_sheet(0, ...),
+    Financial = mock_ludvigson_sheet(1, ...),
+    Real = mock_ludvigson_sheet(2, ...)
   )
 }
 
@@ -29,14 +32,14 @@ test_that("downloads and processes the uncertainty indexes", {
   captured <- NULL
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_page = function(page_url) mock_page,
-    read_jln_files = function(url) {
+    read_ludvigson_page = function(page_url) mock_page,
+    read_ludvigson_files = function(url) {
       captured <<- url
-      mock_jln_files()
+      mock_ludvigson_files()
     }
   )
 
-  result <- download_data_jln()
+  result <- download_data_ludvigson()
 
   expect_identical(
     captured,
@@ -56,10 +59,13 @@ test_that("downloads and processes the uncertainty indexes", {
 test_that("selects the forecast horizon", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_files = function(url) mock_jln_files()
+    read_ludvigson_files = function(url) mock_ludvigson_files()
   )
 
-  result <- download_data_jln(horizon = 12, url = "https://example.com/x.zip")
+  result <- download_data_ludvigson(
+    horizon = 12,
+    url = "https://example.com/x.zip"
+  )
 
   expect_equal(result$unc_macro, c(0.3, 0.4))
   expect_equal(result$unc_real, c(2.3, 2.4))
@@ -68,11 +74,11 @@ test_that("selects the forecast horizon", {
 test_that("a given url skips the website", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_page = function(page_url) stop("no request expected"),
-    read_jln_files = function(url) mock_jln_files()
+    read_ludvigson_page = function(page_url) stop("no request expected"),
+    read_ludvigson_files = function(url) mock_ludvigson_files()
   )
 
-  expect_no_error(download_data_jln(url = "https://example.com/x.zip"))
+  expect_no_error(download_data_ludvigson(url = "https://example.com/x.zip"))
 })
 
 test_that("filters rows when both dates are supplied", {
@@ -80,10 +86,10 @@ test_that("filters rows when both dates are supplied", {
     validate_dates = function(start_date, end_date) {
       list(start_date = ymd("1960-08-01"), end_date = ymd("1960-08-31"))
     },
-    read_jln_files = function(url) mock_jln_files()
+    read_ludvigson_files = function(url) mock_ludvigson_files()
   )
 
-  result <- download_data_jln(
+  result <- download_data_ludvigson(
     start_date = "1960-08-01",
     end_date = "1960-08-31",
     url = "https://example.com/x.zip"
@@ -97,11 +103,11 @@ test_that("warns when the requested range is outside the available data", {
     validate_dates = function(start_date, end_date) {
       list(start_date = ymd("2100-01-01"), end_date = ymd("2100-12-31"))
     },
-    read_jln_files = function(url) mock_jln_files()
+    read_ludvigson_files = function(url) mock_ludvigson_files()
   )
 
   expect_warning(
-    result <- download_data_jln(
+    result <- download_data_ludvigson(
       start_date = "2100-01-01",
       end_date = "2100-12-31",
       url = "https://example.com/x.zip"
@@ -115,14 +121,14 @@ test_that("warns when the requested range is outside the available data", {
 test_that("drops rows without a date", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_files = function(url) {
-      files <- mock_jln_files()
+    read_ludvigson_files = function(url) {
+      files <- mock_ludvigson_files()
       files$Macro$Date[2] <- NA
       files
     }
   )
 
-  result <- download_data_jln(url = "https://example.com/x.zip")
+  result <- download_data_ludvigson(url = "https://example.com/x.zip")
 
   # The other indexes still have the second month.
   expect_equal(result$unc_macro, c(0.1, NA))
@@ -132,72 +138,77 @@ test_that("drops rows without a date", {
 test_that("aborts when the source layout changes", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_files = function(url) mock_jln_files()[c("Macro", "Real")]
+    read_ludvigson_files = function(url) {
+      mock_ludvigson_files()[c("Macro", "Real")]
+    }
   )
   expect_error(
-    download_data_jln(url = "https://example.com/x.zip"),
+    download_data_ludvigson(url = "https://example.com/x.zip"),
     "unexpected layout"
   )
 
   local_mocked_bindings(
-    read_jln_files = function(url) {
-      files <- mock_jln_files()
+    read_ludvigson_files = function(url) {
+      files <- mock_ludvigson_files()
       files$Real <- dplyr::select(files$Real, -"h=1")
       files
     }
   )
   expect_error(
-    download_data_jln(url = "https://example.com/x.zip"),
+    download_data_ludvigson(url = "https://example.com/x.zip"),
     "unexpected layout"
   )
 })
 
 test_that("aborts on unsupported arguments", {
-  expect_error(download_data_jln(dataset = "uncertainty_daily"), "dataset")
-  expect_error(download_data_jln(horizon = 6), "horizon")
-  expect_error(download_data_jln(horizon = "1"), "horizon")
-  expect_error(download_data_jln(horizon = c(1, 3)), "horizon")
+  expect_error(
+    download_data_ludvigson(dataset = "uncertainty_daily"),
+    "dataset"
+  )
+  expect_error(download_data_ludvigson(horizon = 6), "horizon")
+  expect_error(download_data_ludvigson(horizon = "1"), "horizon")
+  expect_error(download_data_ludvigson(horizon = c(1, 3)), "horizon")
 })
 
 test_that("aborts when the website has no link to the data", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_page = function(page_url) "<p>No data</p>"
+    read_ludvigson_page = function(page_url) "<p>No data</p>"
   )
 
-  expect_error(download_data_jln(), "Can't find the link")
+  expect_error(download_data_ludvigson(), "Can't find the link")
 })
 
 test_that("returns empty tibble after download failure", {
   local_mocked_bindings(
     validate_dates = no_dates,
-    read_jln_page = function(page_url) stop("HTTP 404")
+    read_ludvigson_page = function(page_url) stop("HTTP 404")
   )
   expect_message(
-    result <- download_data_jln(),
+    result <- download_data_ludvigson(),
     "Returning an empty data set due to download failure."
   )
   expect_equal(nrow(result), 0)
 
   local_mocked_bindings(
-    read_jln_files = function(url) stop("HTTP 404")
+    read_ludvigson_files = function(url) stop("HTTP 404")
   )
   expect_message(
-    result <- download_data_jln(url = "https://example.com/x.zip"),
+    result <- download_data_ludvigson(url = "https://example.com/x.zip"),
     "Returning an empty data set due to download failure."
   )
   expect_equal(nrow(result), 0)
 })
 
-test_that("find_jln_zip_url resolves relative and absolute links", {
+test_that("find_ludvigson_zip_url resolves relative and absolute links", {
   page_url <- "https://example.com/uncertainty"
 
   expect_identical(
-    find_jln_zip_url(mock_page, page_url),
+    find_ludvigson_zip_url(mock_page, page_url),
     "https://example.com/s/MacroFinanceUncertainty_202608Update-3.zip"
   )
   expect_identical(
-    find_jln_zip_url(
+    find_ludvigson_zip_url(
       "<a href=\"https://cdn.example.com/MacroFinanceUncertainty_1.zip\">",
       page_url
     ),
@@ -205,7 +216,7 @@ test_that("find_jln_zip_url resolves relative and absolute links", {
   )
 })
 
-test_that("read_jln_page returns the website", {
+test_that("read_ludvigson_page returns the website", {
   local_mocked_bindings(
     req_perform = function(req, ...) {
       expect_identical(req$url, "https://example.com/uncertainty")
@@ -216,12 +227,12 @@ test_that("read_jln_page returns the website", {
   )
 
   expect_identical(
-    read_jln_page("https://example.com/uncertainty"),
+    read_ludvigson_page("https://example.com/uncertainty"),
     "<html></html>"
   )
 })
 
-test_that("read_jln_files reads the Excel files in the ZIP file", {
+test_that("read_ludvigson_files reads the Excel files in the ZIP file", {
   source_dir <- withr::local_tempdir()
   for (name in c("Macro", "Financial", "Real")) {
     file <- paste0(name, "UncertaintyToCirculate.xlsx")
@@ -249,7 +260,7 @@ test_that("read_jln_files reads the Excel files in the ZIP file", {
     .package = "readxl"
   )
 
-  result <- read_jln_files("https://example.com/x.zip")
+  result <- read_ludvigson_files("https://example.com/x.zip")
 
   expect_setequal(names(result), c("Macro", "Financial", "Real"))
   expect_identical(result$Real$file, "RealUncertaintyToCirculate.xlsx")

@@ -41,7 +41,7 @@
   news-based index from 1900, and `"epu_three_component_monthly"`, the legacy
   three-component index from 1985 with its components. Reading the Excel
   file requires the `readxl` package.
-- New `download_data_jln()` and `download_data("Ludvigson", ...)`
+- New `download_data_ludvigson()` and `download_data("Ludvigson", ...)`
   download the monthly macro, financial, and real uncertainty indexes of
   Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021) from
   Sydney Ludvigson's website, for a forecast `horizon` of 1, 3, or 12 months.
