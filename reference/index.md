@@ -44,6 +44,9 @@
   : Download data from a Hugging Face dataset
 - [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md)
   : Download and Process Global Factor Data
+- [`download_data_ludvigson()`](https://r.tidy-finance.org/reference/download_data_ludvigson.md)
+  : Download and Process the Macro, Financial, and Real Uncertainty
+  Indexes
 - [`download_data_macro_predictors()`](https://r.tidy-finance.org/reference/download_data_macro_predictors.md)
   : Download and Process Macro Predictor Data
 - [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md)

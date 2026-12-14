@@ -29,11 +29,12 @@ download_data(
   `"Pseudo Data"`, `"Index Constituents"`, `"FRED"`, `"Stock Prices"`,
   `"Open Source Asset Pricing"`, `"Global Factor Data"`,
   `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`, `"Baker-Wurgler"`,
-  `"Economic Policy Uncertainty"`, `"Damodaran"`, or `"Tidy Finance"`.
-  Use `"Pseudo Data"` to obtain pseudo data with the same schema as
-  `"WRDS"` for testing or rendering without a WRDS subscription. The
-  previous machine-readable names (e.g., `"famafrench"`, `"wrds"`,
-  `"pseudo"`, `"tidyfinance"`) are deprecated but still accepted.
+  `"Economic Policy Uncertainty"`, `"Ludvigson"`, `"Damodaran"`, or
+  `"Tidy Finance"`. Use `"Pseudo Data"` to obtain pseudo data with the
+  same schema as `"WRDS"` for testing or rendering without a WRDS
+  subscription. The previous machine-readable names (e.g.,
+  `"famafrench"`, `"wrds"`, `"pseudo"`, `"tidyfinance"`) are deprecated
+  but still accepted.
 
 - dataset:
 
@@ -105,6 +106,7 @@ Other download functions:
 [`download_data_fred_md()`](https://r.tidy-finance.org/reference/download_data_fred_md.md),
 [`download_data_huggingface()`](https://r.tidy-finance.org/reference/download_data_huggingface.md),
 [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md),
+[`download_data_ludvigson()`](https://r.tidy-finance.org/reference/download_data_ludvigson.md),
 [`download_data_macro_predictors()`](https://r.tidy-finance.org/reference/download_data_macro_predictors.md),
 [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md),
 [`download_data_pastor_stambaugh()`](https://r.tidy-finance.org/reference/download_data_pastor_stambaugh.md),
@@ -171,7 +173,7 @@ download_data("Index Constituents", index = "S&P 500")
 #> # ℹ 494 more rows
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
@@ -311,6 +313,28 @@ download_data(
 #> 10 2020-10-01  306.
 #> 11 2020-11-01  328.
 #> 12 2020-12-01  327.
+download_data(
+  "Ludvigson",
+  "uncertainty_monthly",
+  "2020-01-01",
+  "2020-12-31",
+  horizon = 12
+)
+#> # A tibble: 12 × 4
+#>    date       unc_macro unc_fin unc_real
+#>    <date>         <dbl>   <dbl>    <dbl>
+#>  1 2020-01-01      1.02    1.06    0.997
+#>  2 2020-02-01      1.07    1.09    1.04 
+#>  3 2020-03-01      1.14    1.11    1.11 
+#>  4 2020-04-01      1.16    1.10    1.12 
+#>  5 2020-05-01      1.16    1.08    1.14 
+#>  6 2020-06-01      1.14    1.06    1.11 
+#>  7 2020-07-01      1.10    1.05    1.08 
+#>  8 2020-08-01      1.07    1.05    1.06 
+#>  9 2020-09-01      1.05    1.05    1.04 
+#> 10 2020-10-01      1.02    1.05    1.03 
+#> 11 2020-11-01      1.01    1.05    1.02 
+#> 12 2020-12-01      1.01    1.04    1.02 
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #> # A tibble: 480 × 14
 #>    region  year industry  number_of_firms  beta cost_of_equity equity_to_capital

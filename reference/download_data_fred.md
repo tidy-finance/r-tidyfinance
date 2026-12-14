@@ -68,6 +68,7 @@ Other download functions:
 [`download_data_fred_md()`](https://r.tidy-finance.org/reference/download_data_fred_md.md),
 [`download_data_huggingface()`](https://r.tidy-finance.org/reference/download_data_huggingface.md),
 [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md),
+[`download_data_ludvigson()`](https://r.tidy-finance.org/reference/download_data_ludvigson.md),
 [`download_data_macro_predictors()`](https://r.tidy-finance.org/reference/download_data_macro_predictors.md),
 [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md),
 [`download_data_pastor_stambaugh()`](https://r.tidy-finance.org/reference/download_data_pastor_stambaugh.md),
@@ -98,7 +99,7 @@ Other download functions:
 #> 10 1913-10-01 CPIAUCNS  10  
 #> # ℹ 1,357 more rows
   download_data_fred(c("GDP", "CPIAUCNS"), "2010-01-01", "2010-12-31")
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 16 × 3
 #>    date       series    value

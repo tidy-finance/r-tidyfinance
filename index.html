@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9006</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9007</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -336,8 +336,32 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; 10 2020-10-01  306.</span></span>
 <span><span class="co">#&gt; 11 2020-11-01  328.</span></span>
 <span><span class="co">#&gt; 12 2020-12-01  327.</span></span></code></pre></div>
-<p>To download the cost of capital (WACC) by industry from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html" class="external-link">Aswath Damodaran’s data library</a>, optionally selecting a <code>region</code> (e.g., <code>"us"</code>, the default, or <code>"europe"</code>) and archived years via <code>year</code>. Reading the Excel files requires the <code>readxl</code> package:</p>
+<p>To download the monthly macro, financial, and real uncertainty indexes of Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021) from <a href="https://www.sydneyludvigson.com/macro-and-financial-uncertainty-indexes" class="external-link">Sydney Ludvigson’s website</a>, optionally selecting the forecast <code>horizon</code> in months (<code>1</code>, the default, <code>3</code>, or <code>12</code>). The function finds the current file on the website, whose name changes with each update. Reading the Excel files requires the <code>readxl</code> package:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
+<span>  domain <span class="op">=</span> <span class="st">"Ludvigson"</span>,</span>
+<span>  dataset <span class="op">=</span> <span class="st">"uncertainty_monthly"</span>,</span>
+<span>  start_date <span class="op">=</span> <span class="st">"2020-01-01"</span>,</span>
+<span>  end_date <span class="op">=</span> <span class="st">"2020-12-31"</span>,</span>
+<span>  horizon <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 12 × 4</span></span>
+<span><span class="co">#&gt;    date       unc_macro unc_fin unc_real</span></span>
+<span><span class="co">#&gt;    &lt;date&gt;         &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt;  1 2020-01-01     0.848    1.19    0.894</span></span>
+<span><span class="co">#&gt;  2 2020-02-01     0.955    1.32    1.01 </span></span>
+<span><span class="co">#&gt;  3 2020-03-01     1.15     1.45    1.24 </span></span>
+<span><span class="co">#&gt;  4 2020-04-01     1.20     1.35    1.32 </span></span>
+<span><span class="co">#&gt;  5 2020-05-01     1.23     1.23    1.42 </span></span>
+<span><span class="co">#&gt;  6 2020-06-01     1.18     1.15    1.36 </span></span>
+<span><span class="co">#&gt;  7 2020-07-01     1.11     1.11    1.25 </span></span>
+<span><span class="co">#&gt;  8 2020-08-01     1.03     1.10    1.17 </span></span>
+<span><span class="co">#&gt;  9 2020-09-01     0.950    1.10    1.08 </span></span>
+<span><span class="co">#&gt; 10 2020-10-01     0.894    1.11    1.02 </span></span>
+<span><span class="co">#&gt; 11 2020-11-01     0.865    1.15    0.983</span></span>
+<span><span class="co">#&gt; 12 2020-12-01     0.856    1.09    0.977</span></span></code></pre></div>
+<p>To download the cost of capital (WACC) by industry from <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html" class="external-link">Aswath Damodaran’s data library</a>, optionally selecting a <code>region</code> (e.g., <code>"us"</code>, the default, or <code>"europe"</code>) and archived years via <code>year</code>. Reading the Excel files requires the <code>readxl</code> package:</p>
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"Damodaran"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"wacc"</span>,</span>
@@ -362,7 +386,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; #   after_tax_cost_of_debt &lt;dbl&gt;, debt_to_capital &lt;dbl&gt;, wacc &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   wacc_local &lt;dbl&gt;</span></span></code></pre></div>
 <p>To download multiple series from the Federal Reserve Economic Data (FRED):</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"FRED"</span>,</span>
 <span>  series <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"GDP"</span>, <span class="st">"CPIAUCNS"</span><span class="op">)</span>,</span>
@@ -389,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; 15 2020-11-01 CPIAUCNS   260.</span></span>
 <span><span class="co">#&gt; 16 2020-12-01 CPIAUCNS   260.</span></span></code></pre></div>
 <p>To download the FRED-MD / FRED-QD (McCracken-Ng) macroeconomic databases, a curated, balanced panel of monthly or quarterly macro series with McCracken-Ng stationarity transform codes. Set <code>transform = TRUE</code> to apply the transforms, and <code>vintage</code> to a <code>"YYYY-MM"</code> label or <code>"all"</code> to access historical (real-time) releases:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"FRED"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"FRED-MD"</span>,</span>
@@ -416,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; #   UNRATE &lt;dbl&gt;, UEMPMEAN &lt;dbl&gt;, UEMPLT5 &lt;dbl&gt;, UEMP5TO14 &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   UEMP15OV &lt;dbl&gt;, UEMP15T26 &lt;dbl&gt;, UEMP27OV &lt;dbl&gt;, CLAIMSx &lt;dbl&gt;, …</span></span></code></pre></div>
 <p>To download stock prices from Yahoo Finance:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"Stock Prices"</span>,</span>
 <span>  symbols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"AAPL"</span>, <span class="st">"MSFT"</span><span class="op">)</span>,</span>
@@ -438,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; 10 AAPL   2020-01-15 121923600  78.0  77.4  78.9  77.8           74.9</span></span>
 <span><span class="co">#&gt; # ℹ 496 more rows</span></span></code></pre></div>
 <p>You can also download high-frequency data for the S&amp;P 500 that we host on Hugging Face:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"Tidy Finance"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"high_frequency_sp500"</span>,</span>
@@ -470,7 +494,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>A WRDS account alone is not enough to connect: you also need to enroll in two-factor authentication (Duo) and accept the WRDS terms of use on the WRDS website. When you connect, approve the Duo push notification on your device. See <code><a href="reference/get_wrds_connection.html">?get_wrds_connection</a></code> for the full setup checklist.</p>
 <p>The WRDS downloads tell you when they connect and how long the download took. Pass <code>quiet = TRUE</code> to suppress these messages.</p>
 <p>To download monthly CRSP data:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"WRDS"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"crsp_monthly"</span>,</span>
@@ -478,10 +502,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span>  end_date <span class="op">=</span> <span class="st">"2020-12-31"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Connecting to WRDS. Approve the Duo request if prompted.</span></span>
-<span><span class="co">#&gt; ✔ Connected to WRDS. [3s]</span></span>
+<span><span class="co">#&gt; ✔ Connected to WRDS. [2.6s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.</span></span>
-<span><span class="co">#&gt; ✔ Downloaded CRSP monthly data from WRDS. [2.4s]</span></span>
+<span><span class="co">#&gt; ✔ Downloaded CRSP monthly data from WRDS. [2.1s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; # A tibble: 43,478 × 15</span></span>
 <span><span class="co">#&gt;    permno date       calculation_date      ret   shrout    prc primaryexch siccd</span></span>
@@ -500,7 +524,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; # ℹ 7 more variables: listing_age &lt;int&gt;, mktcap &lt;dbl&gt;, mktcap_lag &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   prc_lag &lt;dbl&gt;, exchange &lt;chr&gt;, industry &lt;chr&gt;, ret_excess &lt;dbl&gt;</span></span></code></pre></div>
 <p>To download annual (or quaterly) Compustat data:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"WRDS"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"compustat_annual"</span>,</span>
@@ -508,10 +532,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span>  end_date <span class="op">=</span> <span class="st">"2020-12-31"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Connecting to WRDS. Approve the Duo request if prompted.</span></span>
-<span><span class="co">#&gt; ✔ Connected to WRDS. [2.9s]</span></span>
+<span><span class="co">#&gt; ✔ Connected to WRDS. [2.6s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.</span></span>
-<span><span class="co">#&gt; ✔ Downloaded Compustat annual data from WRDS. [1.1s]</span></span>
+<span><span class="co">#&gt; ✔ Downloaded Compustat annual data from WRDS. [1s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; # A tibble: 11,993 × 25</span></span>
 <span><span class="co">#&gt;    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb</span></span>
@@ -531,16 +555,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; #   capx &lt;dbl&gt;, oancf &lt;dbl&gt;, sale &lt;dbl&gt;, cogs &lt;dbl&gt;, xint &lt;dbl&gt;, xsga &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   ib &lt;dbl&gt;, curcd &lt;chr&gt;, be &lt;dbl&gt;, op &lt;dbl&gt;, at_lag &lt;dbl&gt;, inv &lt;dbl&gt;</span></span></code></pre></div>
 <p>To download the CRSP-Compustat linking table:</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"WRDS"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"ccm_links"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Connecting to WRDS. Approve the Duo request if prompted.</span></span>
-<span><span class="co">#&gt; ✔ Connected to WRDS. [3s]</span></span>
+<span><span class="co">#&gt; ✔ Connected to WRDS. [2.8s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.</span></span>
-<span><span class="co">#&gt; ✔ Downloaded CRSP-Compustat links from WRDS. [1.1s]</span></span>
+<span><span class="co">#&gt; ✔ Downloaded CRSP-Compustat links from WRDS. [1s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; # A tibble: 33,324 × 4</span></span>
 <span><span class="co">#&gt;    permno gvkey  linkdt     linkenddt </span></span>
@@ -557,7 +581,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; 10  10074 001009 1982-01-18 1996-03-13</span></span>
 <span><span class="co">#&gt; # ℹ 33,314 more rows</span></span></code></pre></div>
 <p>To download Enhanced TRACE data for selected bonds:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"WRDS"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"trace_enhanced"</span>,</span>
@@ -566,10 +590,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span>  end_date <span class="op">=</span> <span class="st">"2021-12-31"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; ℹ Connecting to WRDS. Approve the Duo request if prompted.</span></span>
-<span><span class="co">#&gt; ✔ Connected to WRDS. [3.2s]</span></span>
+<span><span class="co">#&gt; ✔ Connected to WRDS. [2.6s]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.</span></span>
-<span><span class="co">#&gt; ✔ Downloaded enhanced TRACE data from WRDS. [812ms]</span></span>
+<span><span class="co">#&gt; ✔ Downloaded enhanced TRACE data from WRDS. [818ms]</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; # A tibble: 7,694 × 8</span></span>
 <span><span class="co">#&gt;    cusip_id  trd_exctn_dt trd_exctn_tm rptd_pr entrd_vol_qt yld_pt rpt_side_cd</span></span>
@@ -590,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h3 id="factor-library-tools">Factor Library Tools<a class="anchor" aria-label="anchor" href="#factor-library-tools"></a>
 </h3>
 <p>You can download pre-computed portfolio returns from the <a href="https://factors.tidy-finance.org" class="external-link">Tidy Finance Factor Library</a> hosted on Hugging Face:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/download_data.html">download_data</a></span><span class="op">(</span></span>
 <span>  domain <span class="op">=</span> <span class="st">"Tidy Finance"</span>,</span>
 <span>  dataset <span class="op">=</span> <span class="st">"factor_library"</span>,</span>
@@ -618,7 +642,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span><span class="co">#&gt; #   breakpoints_min_size_threshold &lt;dbl&gt;, n_portfolios_secondary &lt;dbl&gt;,</span></span>
 <span><span class="co">#&gt; #   breakpoints_exchanges &lt;chr&gt;, weighting_scheme &lt;chr&gt;</span></span></code></pre></div>
 <p>The package also provides functions to construct your own factor portfolios:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Portfolio sorts and long-short returns</span></span>
 <span><span class="fu"><a href="reference/compute_portfolio_returns.html">compute_portfolio_returns</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/compute_long_short_returns.html">compute_long_short_returns</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -641,11 +665,11 @@ document.addEventListener('DOMContentLoaded', function () {
 <h3 id="other-helpers">Other Helpers<a class="anchor" aria-label="anchor" href="#other-helpers"></a>
 </h3>
 <p>We include functions to check out content from <a href="https://www.tidy-finance.org/index.html" class="external-link">tidy-finance.org</a>:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/list_tidy_finance_chapters.html">list_tidy_finance_chapters</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/open_tidy_finance_website.html">open_tidy_finance_website</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>There are also some simple helpers for regression analyses:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/winsorize.html">winsorize</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/trim.html">trim</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/create_summary_statistics.html">create_summary_statistics</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>

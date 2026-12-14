@@ -68,6 +68,15 @@
   legacy three-component index from 1985 with its components. Reading
   the Excel file requires the `readxl` package.
 - New
+  [`download_data_ludvigson()`](https://r.tidy-finance.org/reference/download_data_ludvigson.md)
+  and `download_data("Ludvigson", ...)` download the monthly macro,
+  financial, and real uncertainty indexes of Jurado, Ludvigson, and
+  Ng (2015) and Ludvigson, Ma, and Ng (2021) from Sydney Ludvigson’s
+  website, for a forecast `horizon` of 1, 3, or 12 months. The file name
+  changes with each update, so the function reads the current link from
+  the website; pass `url` if the website changes. Reading the Excel
+  files requires the `readxl` package.
+- New
   [`download_data_baker_wurgler()`](https://r.tidy-finance.org/reference/download_data_baker_wurgler.md)
   and `download_data("Baker-Wurgler", "sentiment_monthly")` download the
   monthly investor sentiment index of Baker and Wurgler (2006, 2007),

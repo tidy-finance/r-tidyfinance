@@ -187,6 +187,7 @@ Other download functions:
 [`download_data_fred()`](https://r.tidy-finance.org/reference/download_data_fred.md),
 [`download_data_fred_md()`](https://r.tidy-finance.org/reference/download_data_fred_md.md),
 [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md),
+[`download_data_ludvigson()`](https://r.tidy-finance.org/reference/download_data_ludvigson.md),
 [`download_data_macro_predictors()`](https://r.tidy-finance.org/reference/download_data_macro_predictors.md),
 [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md),
 [`download_data_pastor_stambaugh()`](https://r.tidy-finance.org/reference/download_data_pastor_stambaugh.md),
