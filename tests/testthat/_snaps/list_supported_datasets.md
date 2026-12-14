@@ -92,24 +92,26 @@
     Code
       result
     Output
-      # A tibble: 17 x 3
-         type                       dataset_name                       domain         
-         <chr>                      <chr>                              <chr>          
-       1 stock_prices               YahooFinance                       Stock Prices   
-       2 constituents               various                            Index Constitu~
-       3 fred                       various                            FRED           
-       4 FRED-MD                    FRED-MD (McCracken-Ng, monthly)    FRED           
-       5 FRED-QD                    FRED-QD (McCracken-Ng, quarterly)  FRED           
-       6 osap                       Open Source Asset Pricing          Open Source As~
-       7 jkp                        Global Factor Data                 Global Factor ~
-       8 liquidity                  Liquidity Factors                  Pastor-Stambau~
-       9 mispricing                 Mispricing Factors                 Stambaugh-Yuan 
-      10 sentiment_monthly          Investor Sentiment Index (Monthly) Baker-Wurgler  
-      11 wacc                       Cost of Capital by Industry        Damodaran      
-      12 risk_free                  Risk-Free Rate                     Tidy Finance   
-      13 high_frequency_sp500       High Frequency S&P 500             Tidy Finance   
-      14 factor_library             Factor Library                     Tidy Finance   
-      15 factor_library_costs       Factor Library Costs               Tidy Finance   
-      16 factor_library_grid        Factor Library Grid                Tidy Finance   
-      17 factor_library_persistence Factor Library Persistence         Tidy Finance   
+      # A tibble: 19 x 3
+         type                        dataset_name                               domain
+         <chr>                       <chr>                                      <chr> 
+       1 stock_prices                YahooFinance                               Stock~
+       2 constituents                various                                    Index~
+       3 fred                        various                                    FRED  
+       4 FRED-MD                     FRED-MD (McCracken-Ng, monthly)            FRED  
+       5 FRED-QD                     FRED-QD (McCracken-Ng, quarterly)          FRED  
+       6 osap                        Open Source Asset Pricing                  Open ~
+       7 jkp                         Global Factor Data                         Globa~
+       8 liquidity                   Liquidity Factors                          Pasto~
+       9 mispricing                  Mispricing Factors                         Stamb~
+      10 sentiment_monthly           Investor Sentiment Index (Monthly)         Baker~
+      11 epu_monthly                 Economic Policy Uncertainty Index (Monthl~ Econo~
+      12 epu_three_component_monthly Economic Policy Uncertainty Three-Compone~ Econo~
+      13 wacc                        Cost of Capital by Industry                Damod~
+      14 risk_free                   Risk-Free Rate                             Tidy ~
+      15 high_frequency_sp500        High Frequency S&P 500                     Tidy ~
+      16 factor_library              Factor Library                             Tidy ~
+      17 factor_library_costs        Factor Library Costs                       Tidy ~
+      18 factor_library_grid         Factor Library Grid                        Tidy ~
+      19 factor_library_persistence  Factor Library Persistence                 Tidy ~
 

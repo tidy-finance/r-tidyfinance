@@ -19,7 +19,8 @@ returned by \code{\link[=list_supported_datasets]{list_supported_datasets()}}: \
 \code{"Goyal-Welch"}, \code{"WRDS"}, \code{"Pseudo Data"}, \code{"Index Constituents"},
 \code{"FRED"}, \code{"Stock Prices"}, \code{"Open Source Asset Pricing"},
 \code{"Global Factor Data"}, \code{"Pastor-Stambaugh"}, \code{"Stambaugh-Yuan"},
-\code{"Baker-Wurgler"}, \code{"Damodaran"}, or \code{"Tidy Finance"}. Use
+\code{"Baker-Wurgler"}, \code{"Economic Policy Uncertainty"}, \code{"Damodaran"}, or
+\code{"Tidy Finance"}. Use
 \code{"Pseudo Data"} to obtain pseudo data with the same schema as \code{"WRDS"}
 for testing or rendering without a WRDS subscription. The previous
 machine-readable names (e.g., \code{"famafrench"}, \code{"wrds"}, \code{"pseudo"},
@@ -99,6 +100,12 @@ download_data(
   "2020-01-01",
   "2020-12-31"
 )
+download_data(
+  "Economic Policy Uncertainty",
+  "epu_monthly",
+  "2020-01-01",
+  "2020-12-31"
+)
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 download_data(
   "Tidy Finance",
@@ -137,6 +144,7 @@ Other download functions:
 \code{\link[=download_data_baker_wurgler]{download_data_baker_wurgler()}},
 \code{\link[=download_data_constituents]{download_data_constituents()}},
 \code{\link[=download_data_damodaran]{download_data_damodaran()}},
+\code{\link[=download_data_epu]{download_data_epu()}},
 \code{\link[=download_data_factors_ff]{download_data_factors_ff()}},
 \code{\link[=download_data_factors_q]{download_data_factors_q()}},
 \code{\link[=download_data_fred]{download_data_fred()}},
