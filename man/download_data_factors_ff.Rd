@@ -75,6 +75,7 @@ Other download functions:
 \code{\link[=download_data_baker_wurgler]{download_data_baker_wurgler()}},
 \code{\link[=download_data_constituents]{download_data_constituents()}},
 \code{\link[=download_data_damodaran]{download_data_damodaran()}},
+\code{\link[=download_data_epu]{download_data_epu()}},
 \code{\link[=download_data_factors_q]{download_data_factors_q()}},
 \code{\link[=download_data_fred]{download_data_fred()}},
 \code{\link[=download_data_fred_md]{download_data_fred_md()}},
