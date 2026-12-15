@@ -25,6 +25,11 @@
   is gone too: it pushed a value of exactly zero on a breakpoint into the
   portfolio below (#364).
 
+- `compute_breakpoints()` with `smooth_bunching = TRUE` no longer puts the
+  largest value outside a cluster at the upper edge into the edge portfolio.
+  The `1e-15` added to separate it from the cluster was lost in rounding for
+  values above about 8 (#364).
+
 - `download_data_constituents()` works again for the S&P 500, S&P 100,
   S&P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging
   Markets and MSCI ACWI. iShares changed its website in December 2026, and

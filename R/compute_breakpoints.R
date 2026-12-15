@@ -204,8 +204,9 @@ compute_breakpoints <- function(
         na.rm = TRUE,
         names = FALSE
       )
-      breakpoints_new[n_portfolios - 1L] <- breakpoints_new[n_portfolios - 1L] +
-        1e-15
+      breakpoints_new[n_portfolios - 1L] <- next_double_up(
+        breakpoints_new[n_portfolios - 1L]
+      )
       breakpoints <- c(
         breakpoints[1],
         breakpoints_new,
@@ -249,7 +250,9 @@ compute_breakpoints <- function(
         na.rm = TRUE,
         names = FALSE
       )
-      breakpoints_new[n_portfolios] <- breakpoints_new[n_portfolios] + 1e-15
+      breakpoints_new[n_portfolios] <- next_double_up(
+        breakpoints_new[n_portfolios]
+      )
       breakpoints <- c(breakpoints_new, breakpoints[n_portfolios + 1])
     }
   }
@@ -304,4 +307,19 @@ compute_min_mktcap <- function(
     na.rm = TRUE,
     names = FALSE
   )
+}
+
+#' Smallest step above a value that survives rounding
+#'
+#' Returns a value strictly above `x` and close to it. A fixed epsilon such as
+#' `1e-15` is lost in rounding once `abs(x)` exceeds about 8, so the step
+#' scales with `x`.
+#'
+#' @param x A finite numeric value.
+#'
+#' @returns A numeric value strictly greater than `x`.
+#'
+#' @noRd
+next_double_up <- function(x) {
+  x + max(abs(x) * .Machine$double.eps, .Machine$double.xmin)
 }

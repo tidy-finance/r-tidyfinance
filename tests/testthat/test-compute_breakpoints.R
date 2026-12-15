@@ -404,6 +404,33 @@ test_that("upper edge bunching with percentiles emits warning", {
   )
 })
 
+test_that("smooth_bunching keeps only clustered values in upper edge", {
+  # The fixed 1e-15 step was lost in rounding above about 8, so the largest
+  # non-clustered value joined the upper edge portfolio.
+  options <- breakpoint_options(n_portfolios = 5, smooth_bunching = TRUE)
+  for (scale in c(1, 100, 1e6)) {
+    both_edges <- data.frame(
+      value = scale *
+        c(rep(0, 200), seq(0.01, 0.99, length.out = 100), rep(1, 200))
+    )
+    portfolios <- assign_portfolio(both_edges, "value", options)
+    expect_true(all(both_edges$value[portfolios == 5L] == scale))
+    expect_true(all(portfolios[both_edges$value == scale] == 5L))
+
+    upper_edge <- data.frame(
+      value = scale * c(seq(0, 0.99, length.out = 300), rep(1, 200))
+    )
+    portfolios <- assign_portfolio(upper_edge, "value", options)
+    expect_true(all(upper_edge$value[portfolios == 5L] == scale))
+    expect_true(all(portfolios[upper_edge$value == scale] == 5L))
+  }
+})
+
+test_that("next_double_up returns a strictly larger value", {
+  x <- c(-1e6, -8, -1, 0, 1e-300, 1, 8, 99, 1e6, 2^53)
+  expect_true(all(vapply(x, next_double_up, numeric(1)) > x))
+})
+
 test_that("smooth_bunching = FALSE does not alter clustered breakpoints", {
   data <- data.frame(
     id = 1:500,
