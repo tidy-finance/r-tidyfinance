@@ -166,7 +166,7 @@ compute_breakpoints <- function(
     if (n_portfolios <= 1L) {
       cli::cli_abort("{.arg n_portfolios} must be larger than 1.")
     }
-    probs <- seq(0, 1, length.out = n_portfolios + 1L)
+    probs <- seq.int(0L, n_portfolios) / n_portfolios
   } else {
     probs <- c(0, percentiles, 1)
     n_portfolios <- length(probs) - 1L
@@ -197,7 +197,7 @@ compute_breakpoints <- function(
       mask <- sorting_values > breakpoints[1] &
         sorting_values < breakpoints[n_portfolios + 1]
       sorting_values_new <- sorting_values[mask]
-      probs_new <- seq(0, 1, length.out = n_portfolios - 1L)
+      probs_new <- seq.int(0L, n_portfolios - 2L) / max(n_portfolios - 2L, 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
@@ -222,7 +222,7 @@ compute_breakpoints <- function(
       }
 
       sorting_values_new <- sorting_values[sorting_values > breakpoints[1]]
-      probs_new <- seq(0, 1, length.out = n_portfolios)
+      probs_new <- seq.int(0L, n_portfolios - 1L) / (n_portfolios - 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
@@ -242,7 +242,7 @@ compute_breakpoints <- function(
       sorting_values_new <- sorting_values[
         sorting_values < breakpoints[n_portfolios]
       ]
-      probs_new <- seq(0, 1, length.out = n_portfolios)
+      probs_new <- seq.int(0L, n_portfolios - 1L) / (n_portfolios - 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
@@ -254,8 +254,6 @@ compute_breakpoints <- function(
     }
   }
 
-  breakpoints[2:(n_portfolios + 1L)] <- breakpoints[2:(n_portfolios + 1L)] +
-    1e-20
   breakpoints
 }
 

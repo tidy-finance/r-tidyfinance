@@ -16,6 +16,15 @@
 
 ## Bug fixes
 
+- `compute_breakpoints()` and `assign_portfolio()` now put a stock whose
+  sorting value sits exactly on an interior breakpoint into the portfolio
+  above it, as documented. Breakpoint probabilities built with `seq()` could
+  round slightly up (e.g., 0.6000000000000001), which placed such a stock in
+  the portfolio below, left a portfolio empty, and triggered a misleading
+  warning about clusters. The `1e-20` added to all breakpoints but the first
+  is gone too: it pushed a value of exactly zero on a breakpoint into the
+  portfolio below (#364).
+
 - `download_data_constituents()` works again for the S&P 500, S&P 100,
   S&P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging
   Markets and MSCI ACWI. iShares changed its website in December 2026, and
