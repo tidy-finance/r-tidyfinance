@@ -253,9 +253,9 @@ download_data("FRED", "FRED-QD", vintage = "2020-03")
 #> #   IPMAT <dbl>, IPDMAT <dbl>, IPNMAT <dbl>, IPDCONGD <dbl>, IPB51110SQ <dbl>,
 #> #   IPNCONGD <dbl>, IPBUSEQ <dbl>, IPB51220SQ <dbl>, TCU <dbl>, CUMFNS <dbl>, …
 download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
-#> No `start_date` or `end_date` provided. Using the range 2024-12-14 to
-#> 2025-12-14 to avoid downloading large amounts of data.
-#> # A tibble: 498 × 8
+#> No `start_date` or `end_date` provided. Using the range 2024-12-15 to
+#> 2025-12-15 to avoid downloading large amounts of data.
+#> # A tibble: 500 × 8
 #>    symbol date          volume  open   low  high close adjusted_close
 #>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
 #>  1 AAPL   2024-12-16  51694800  248.  248.  251.  251.           249.
@@ -268,7 +268,7 @@ download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
 #>  8 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
 #>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
 #> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
-#> # ℹ 488 more rows
+#> # ℹ 490 more rows
 download_data(
   "Baker-Wurgler",
   "sentiment_monthly",
@@ -404,29 +404,29 @@ download_data(
   rebalancing = "annual"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 774 × 19
+#> # A data frame: 1,572 × 22
 #>        id date            ret sorting_variable min_size_quantile min_stock_price
 #>     <int> <date>        <dbl> <chr>                        <dbl>           <dbl>
-#>  1 2.53e6 1960-07-01 -1.98e-2 high52                         0.2              NA
-#>  2 2.53e6 1960-08-01 -7.72e-3 high52                         0.2              NA
-#>  3 2.53e6 1960-09-01  3.77e-4 high52                         0.2              NA
-#>  4 2.53e6 1960-10-01 -6.84e-3 high52                         0.2              NA
-#>  5 2.53e6 1960-11-01 -7.89e-3 high52                         0.2              NA
-#>  6 2.53e6 1960-12-01 -4.65e-2 high52                         0.2              NA
-#>  7 2.53e6 1961-01-01 -3.12e-2 high52                         0.2              NA
-#>  8 2.53e6 1961-02-01  1.12e-3 high52                         0.2              NA
-#>  9 2.53e6 1961-03-01 -9.88e-3 high52                         0.2              NA
-#> 10 2.53e6 1961-04-01  1.57e-2 high52                         0.2              NA
-#> # ℹ 764 more rows
-#> # ℹ 13 more variables: min_listing_age <int>, exclude_financials <lgl>,
+#>  1 2.53e6 1960-07-01 -0.0149  high52                         0.2              NA
+#>  2 2.53e6 1960-08-01  0.00224 high52                         0.2              NA
+#>  3 2.53e6 1960-09-01  0.00446 high52                         0.2              NA
+#>  4 2.53e6 1960-10-01  0.0252  high52                         0.2              NA
+#>  5 2.53e6 1960-11-01 -0.0109  high52                         0.2              NA
+#>  6 2.53e6 1960-12-01  0.0203  high52                         0.2              NA
+#>  7 2.53e6 1961-01-01 -0.0512  high52                         0.2              NA
+#>  8 2.53e6 1961-02-01  0.0205  high52                         0.2              NA
+#>  9 2.53e6 1961-03-01  0.00732 high52                         0.2              NA
+#> 10 2.53e6 1961-04-01 -0.00829 high52                         0.2              NA
+#> # ℹ 1,562 more rows
+#> # ℹ 16 more variables: min_listing_age <int>, exclude_financials <lgl>,
 #> #   exclude_utilities <lgl>, exclude_negative_book_equity <lgl>,
 #> #   exclude_negative_earnings <lgl>, sorting_variable_lag <chr>,
 #> #   rebalancing <chr>, n_portfolios_main <dbl>, sorting_method <chr>,
 #> #   breakpoints_min_size_threshold <dbl>, n_portfolios_secondary <dbl>,
-#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>
+#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>, is_osap_path <lgl>, …
 download_data("Tidy Finance", "factor_library", ids = c(1L, 2L, 3L))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 2,340 × 19
+#> # A data frame: 2,376 × 22
 #>       id date         ret sorting_variable min_size_quantile min_stock_price
 #>    <int> <date>     <dbl> <chr>                        <dbl>           <dbl>
 #>  1     1 1960-01-01     0 abnormalaccruals                NA              NA
@@ -439,67 +439,67 @@ download_data("Tidy Finance", "factor_library", ids = c(1L, 2L, 3L))
 #>  8     1 1960-08-01     0 abnormalaccruals                NA              NA
 #>  9     1 1960-09-01     0 abnormalaccruals                NA              NA
 #> 10     1 1960-10-01     0 abnormalaccruals                NA              NA
-#> # ℹ 2,330 more rows
-#> # ℹ 13 more variables: min_listing_age <int>, exclude_financials <lgl>,
+#> # ℹ 2,366 more rows
+#> # ℹ 16 more variables: min_listing_age <int>, exclude_financials <lgl>,
 #> #   exclude_utilities <lgl>, exclude_negative_book_equity <lgl>,
 #> #   exclude_negative_earnings <lgl>, sorting_variable_lag <chr>,
 #> #   rebalancing <chr>, n_portfolios_main <dbl>, sorting_method <chr>,
 #> #   breakpoints_min_size_threshold <dbl>, n_portfolios_secondary <dbl>,
-#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>
+#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>, is_osap_path <lgl>, …
 download_data(
   "Tidy Finance",
   "factor_library_costs",
   sorting_variable = "bm"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 372 × 21
-#>         id date       turnover     cost microcap_share sorting_variable
-#>      <int> <date>        <dbl>    <dbl>          <dbl> <chr>           
-#>  1 2162066 1994-01-01   0.0612 0.000920              0 bm              
-#>  2 2162066 1994-02-01   0.0207 0.000432              0 bm              
-#>  3 2162066 1994-03-01   0.0276 0.000562              0 bm              
-#>  4 2162066 1994-04-01   0.0257 0.000494              0 bm              
-#>  5 2162066 1994-05-01   0.0429 0.000667              0 bm              
-#>  6 2162066 1994-06-01   0.0941 0.00120               0 bm              
-#>  7 2162066 1994-07-01   0.0460 0.000787              0 bm              
-#>  8 2162066 1994-08-01   0.0634 0.000974              0 bm              
-#>  9 2162066 1994-09-01   0.0684 0.000967              0 bm              
-#> 10 2162066 1994-10-01   0.0341 0.000584              0 bm              
-#> # ℹ 362 more rows
-#> # ℹ 15 more variables: min_size_quantile <dbl>, min_stock_price <dbl>,
-#> #   min_listing_age <int>, exclude_financials <lgl>, exclude_utilities <lgl>,
-#> #   exclude_negative_book_equity <lgl>, exclude_negative_earnings <lgl>,
-#> #   sorting_variable_lag <chr>, rebalancing <chr>, n_portfolios_main <dbl>,
-#> #   sorting_method <chr>, breakpoints_min_size_threshold <dbl>,
-#> #   n_portfolios_secondary <dbl>, breakpoints_exchanges <chr>, …
+#> # A data frame: 1,584 × 32
+#>         id date       turnover cost_quoted cost_gibbs cost_high_low
+#>      <int> <date>        <dbl>       <dbl>      <dbl>         <dbl>
+#>  1 2160626 1960-01-01  1                NA  0.00390       0.00343  
+#>  2 2160626 1960-02-01  0.0474           NA  0.000389      0.000279 
+#>  3 2160626 1960-03-01  0.00973          NA  0.0000648     0.0000661
+#>  4 2160626 1960-04-01  0.0319           NA  0.000163      0.0000839
+#>  5 2160626 1960-05-01  0.0783           NA  0.000313      0.000227 
+#>  6 2160626 1960-06-01  0.176            NA  0.00104       0.000901 
+#>  7 2160626 1960-07-01  0.0204           NA  0.000158      0.000130 
+#>  8 2160626 1960-08-01  0.0338           NA  0.000234      0.000195 
+#>  9 2160626 1960-09-01  0.0190           NA  0.000127      0.0000810
+#> 10 2160626 1960-10-01  0.0206           NA  0.000139      0.0000946
+#> # ℹ 1,574 more rows
+#> # ℹ 26 more variables: cost_close_high_low <dbl>, cost_edge <dbl>,
+#> #   cost_vov <dbl>, cost_composite_spread <dbl>, cost_hierarchy_spread <dbl>,
+#> #   impact <dbl>, microcap_share <dbl>, sorting_variable <chr>,
+#> #   min_size_quantile <dbl>, min_stock_price <dbl>, min_listing_age <int>,
+#> #   exclude_financials <lgl>, exclude_utilities <lgl>,
+#> #   exclude_negative_book_equity <lgl>, exclude_negative_earnings <lgl>, …
 download_data("Tidy Finance", "factor_library_grid")
-#> # A data frame: 4,105,728 × 17
+#> # A data frame: 4,105,728 × 20
 #>       id sorting_variable min_size_quantile min_stock_price min_listing_age
 #>    <int> <chr>                        <dbl>           <dbl>           <int>
-#>  1     1 abnormalaccruals                NA              NA              24
-#>  2     2 abnormalaccruals                NA              NA              24
-#>  3     3 abnormalaccruals                NA              NA              24
-#>  4     4 abnormalaccruals                NA              NA              24
-#>  5     5 abnormalaccruals                NA              NA              24
-#>  6     6 abnormalaccruals                NA              NA              24
-#>  7     7 abnormalaccruals                NA              NA              24
-#>  8     8 abnormalaccruals                NA              NA              24
-#>  9     9 abnormalaccruals                NA              NA              24
-#> 10    10 abnormalaccruals                NA              NA              24
+#>  1     1 abnormalaccruals                NA              NA              NA
+#>  2     2 abnormalaccruals                NA              NA              NA
+#>  3     3 abnormalaccruals                NA              NA              NA
+#>  4     4 abnormalaccruals                NA              NA              NA
+#>  5     5 abnormalaccruals                NA              NA              NA
+#>  6     6 abnormalaccruals                NA              NA              NA
+#>  7     7 abnormalaccruals                NA              NA              NA
+#>  8     8 abnormalaccruals                NA              NA              NA
+#>  9     9 abnormalaccruals                NA              NA              NA
+#> 10    10 abnormalaccruals                NA              NA              NA
 #> # ℹ 4,105,718 more rows
-#> # ℹ 12 more variables: exclude_financials <lgl>, exclude_utilities <lgl>,
+#> # ℹ 15 more variables: exclude_financials <lgl>, exclude_utilities <lgl>,
 #> #   exclude_negative_book_equity <lgl>, exclude_negative_earnings <lgl>,
 #> #   sorting_variable_lag <chr>, rebalancing <chr>, n_portfolios_main <dbl>,
 #> #   sorting_method <chr>, breakpoints_min_size_threshold <dbl>,
 #> #   n_portfolios_secondary <dbl>, breakpoints_exchanges <chr>,
-#> #   weighting_scheme <chr>
+#> #   weighting_scheme <chr>, is_osap_path <lgl>, is_jkp_path <lgl>, …
 download_data(
   "Tidy Finance",
   "factor_library_persistence",
   sorting_variable = "bm"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 6,240 × 5
+#> # A data frame: 6,336 × 5
 #>    sorting_variable sorting_variable_lag rebalancing date       persistence
 #>    <chr>            <chr>                <chr>       <date>           <dbl>
 #>  1 bm               1m                   annual      1960-01-01      NA    
@@ -512,6 +512,6 @@ download_data(
 #>  8 bm               1m                   annual      1960-08-01       0.999
 #>  9 bm               1m                   annual      1960-09-01       0.999
 #> 10 bm               1m                   annual      1960-10-01       0.998
-#> # ℹ 6,230 more rows
+#> # ℹ 6,326 more rows
 # }
 ```

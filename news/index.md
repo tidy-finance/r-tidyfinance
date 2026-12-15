@@ -22,6 +22,26 @@
 
 ### Bug fixes
 
+- [`compute_breakpoints()`](https://r.tidy-finance.org/reference/compute_breakpoints.md)
+  and
+  [`assign_portfolio()`](https://r.tidy-finance.org/reference/assign_portfolio.md)
+  now put a stock whose sorting value sits exactly on an interior
+  breakpoint into the portfolio above it, as documented. Breakpoint
+  probabilities built with [`seq()`](https://rdrr.io/r/base/seq.html)
+  could round slightly up (e.g., 0.6000000000000001), which placed such
+  a stock in the portfolio below, left a portfolio empty, and triggered
+  a misleading warning about clusters. The `1e-20` added to all
+  breakpoints but the first is gone too: it pushed a value of exactly
+  zero on a breakpoint into the portfolio below
+  ([\#364](https://github.com/tidy-finance/r-tidyfinance/issues/364)).
+
+- [`compute_breakpoints()`](https://r.tidy-finance.org/reference/compute_breakpoints.md)
+  with `smooth_bunching = TRUE` no longer puts the largest value outside
+  a cluster at the upper edge into the edge portfolio. The `1e-15` added
+  to separate it from the cluster was lost in rounding for values above
+  about 8
+  ([\#364](https://github.com/tidy-finance/r-tidyfinance/issues/364)).
+
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   works again for the S&P 500, S&P 100, S&P SmallCap 600, Russell 1000,
   2000 and 3000, MSCI World, MSCI Emerging Markets and MSCI ACWI.
@@ -32,11 +52,13 @@
   (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as
   these files spell them (e.g. “Hong Kong Exchanges And Clearing Ltd”)
   get the same Yahoo suffix and currency as before.
+
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   no longer returns swaps and warrants for the US indexes. iShares’
   `latest-holdings.csv` files list them with asset class “Equity”, so
   the S&P SmallCap 600 returned 63 duplicated symbols. Rows whose `Type`
   is not “EQUITY” are now dropped.
+
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   works again for the DAX, MDAX, TecDAX, EURO STOXX 50, STOXX Europe
   600, MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones and Nikkei 225.
@@ -50,8 +72,10 @@
   and no Yahoo suffix, so two of them can share a symbol (e.g. `SAN` for
   Banco Santander and Sanofi). TecDAX now points to the right fund
   (portfolio ID 251975 instead of 251948).
+
 - A download that returns a web page now fails with a message that says
   so and points to `path`, instead of a parsing error.
+
 - Downloads no longer send a random browser user agent
   ([\#356](https://github.com/tidy-finance/r-tidyfinance/issues/356)).
   This affects Fama-French, Open Source Asset Pricing, Damodaran,
