@@ -76,8 +76,8 @@ test_that("first breakpoint equals min, last approximately equals max", {
   data <- data.frame(id = 1:1000, value = seq_len(1000))
   bp <- compute_breakpoints(data, "value", breakpoint_options(n_portfolios = 5))
   expect_equal(bp[1], min(data$value))
-  # Last breakpoint = max + tiny epsilon (1e-20)
-  expect_equal(bp[6], max(data$value) + 1e-20, tolerance = 1e-15)
+  # Last breakpoint equals max
+  expect_identical(bp[6], as.double(max(data$value)))
 })
 
 test_that("n_portfolios = 2 gives 3 breakpoints (min, median-ish, max)", {
@@ -241,8 +241,7 @@ test_that("a value on an interior breakpoint joins the portfolio above", {
   # assign_portfolio() uses findInterval(), which counts breakpoints <= value,
   # so a value lying exactly on an interior breakpoint joins the upper
   # portfolio. This pins down the tie behaviour that the previous test (which
-  # compared a quantile to itself plus 1e-20) could not detect. The treatment
-  # of a breakpoint exactly at zero is a separate, known edge case.
+  # compared a quantile to itself plus 1e-20) could not detect.
   data <- data.frame(id = 1:5, value = c(1, 2, 3, 4, 5))
   options <- breakpoint_options(n_portfolios = 2)
 
@@ -252,6 +251,51 @@ test_that("a value on an interior breakpoint joins the portfolio above", {
   portfolios <- assign_portfolio(data, "value", options)
   expect_identical(portfolios, c(1L, 1L, 2L, 2L, 2L))
   expect_identical(portfolios[data$value == 3], 2L)
+})
+
+test_that("breakpoints are not shifted by rounding in the probabilities", {
+  # seq(0, 1, length.out = 11)[7] is 0.6000000000000001, which put the
+  # breakpoint for x = 1:11 just above 7 and value 7 into portfolio 6 (#364).
+  data <- data.frame(value = 1:11)
+  options <- breakpoint_options(n_portfolios = 10)
+
+  breakpoints <- compute_breakpoints(data, "value", options)
+  expect_identical(breakpoints, as.double(1:11))
+
+  expect_no_warning(
+    portfolios <- assign_portfolio(data, "value", options)
+  )
+  expect_identical(portfolios, c(1:10, 10L))
+})
+
+test_that("a value of zero on a breakpoint joins the portfolio above", {
+  data <- data.frame(value = -5:5)
+  options <- breakpoint_options(n_portfolios = 10)
+
+  expect_identical(
+    assign_portfolio(data, "value", options),
+    c(1:10, 10L)
+  )
+})
+
+test_that("ties go up for common numbers of portfolios", {
+  # For x = 1:n, the j-th interior breakpoint lies on the value
+  # 1 + (n - 1) * j / k whenever that is an integer. That value must join
+  # portfolio j + 1. These sizes failed with seq() probabilities (#364).
+  for (n_portfolios in c(5L, 10L)) {
+    for (n in c(1001L, 1006L, 1011L, 4991L)) {
+      data <- data.frame(value = seq_len(n))
+      options <- breakpoint_options(n_portfolios = n_portfolios)
+      portfolios <- assign_portfolio(data, "value", options)
+      j <- seq_len(n_portfolios - 1L)
+      position <- 1 + (n - 1) * j / n_portfolios
+      on_breakpoint <- position == round(position)
+      expect_identical(
+        portfolios[position[on_breakpoint]],
+        j[on_breakpoint] + 1L
+      )
+    }
+  }
 })
 
 test_that("smooth_bunching handles clustering on both edges", {
@@ -360,6 +404,33 @@ test_that("upper edge bunching with percentiles emits warning", {
   )
 })
 
+test_that("smooth_bunching keeps only clustered values in upper edge", {
+  # The fixed 1e-15 step was lost in rounding above about 8, so the largest
+  # non-clustered value joined the upper edge portfolio.
+  options <- breakpoint_options(n_portfolios = 5, smooth_bunching = TRUE)
+  for (scale in c(1, 100, 1e6)) {
+    both_edges <- data.frame(
+      value = scale *
+        c(rep(0, 200), seq(0.01, 0.99, length.out = 100), rep(1, 200))
+    )
+    portfolios <- assign_portfolio(both_edges, "value", options)
+    expect_true(all(both_edges$value[portfolios == 5L] == scale))
+    expect_true(all(portfolios[both_edges$value == scale] == 5L))
+
+    upper_edge <- data.frame(
+      value = scale * c(seq(0, 0.99, length.out = 300), rep(1, 200))
+    )
+    portfolios <- assign_portfolio(upper_edge, "value", options)
+    expect_true(all(upper_edge$value[portfolios == 5L] == scale))
+    expect_true(all(portfolios[upper_edge$value == scale] == 5L))
+  }
+})
+
+test_that("next_double_up returns a strictly larger value", {
+  x <- c(-1e6, -8, -1, 0, 1e-300, 1, 8, 99, 1e6, 2^53)
+  expect_true(all(vapply(x, next_double_up, numeric(1)) > x))
+})
+
 test_that("smooth_bunching = FALSE does not alter clustered breakpoints", {
   data <- data.frame(
     id = 1:500,
@@ -372,14 +443,14 @@ test_that("smooth_bunching = FALSE does not alter clustered breakpoints", {
   )
   raw_q <- quantile(
     data$value,
-    probs = seq(0, 1, length.out = 6),
+    probs = (0:5) / 5,
     na.rm = TRUE,
     names = FALSE
   )
-  # Without smoothing, breakpoints should just be raw quantiles + epsilon
+  # Without smoothing, breakpoints should just be raw quantiles
   expect_equal(bp_no_smooth[1], raw_q[1])
   for (i in 2:6) {
-    expect_equal(bp_no_smooth[i], raw_q[i] + 1e-20, tolerance = 1e-25)
+    expect_identical(bp_no_smooth[i], raw_q[i])
   }
 })
 
