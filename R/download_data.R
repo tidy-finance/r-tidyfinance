@@ -11,12 +11,12 @@
 #'   `"Goyal-Welch"`, `"WRDS"`, `"Pseudo Data"`, `"Index Constituents"`,
 #'   `"FRED"`, `"Stock Prices"`, `"Open Source Asset Pricing"`,
 #'   `"Global Factor Data"`, `"Pastor-Stambaugh"`, `"Stambaugh-Yuan"`,
-#'   `"Damodaran"`, or `"Tidy Finance"`. Use `"Pseudo Data"` to obtain
-#'   pseudo data with the
-#'   same schema as `"WRDS"` for testing or rendering without a WRDS
-#'   subscription. The previous machine-readable names (e.g., `"famafrench"`,
-#'   `"wrds"`, `"pseudo"`, `"tidyfinance"`) are deprecated but still
-#'   accepted.
+#'   `"Baker-Wurgler"`, `"Economic Policy Uncertainty"`, `"Ludvigson"`,
+#'   `"Damodaran"`, or `"Tidy Finance"`. Use
+#'   `"Pseudo Data"` to obtain pseudo data with the same schema as `"WRDS"`
+#'   for testing or rendering without a WRDS subscription. The previous
+#'   machine-readable names (e.g., `"famafrench"`, `"wrds"`, `"pseudo"`,
+#'   `"tidyfinance"`) are deprecated but still accepted.
 #' @param dataset Optional. The specific dataset to download within the
 #'   domain.
 #' @param start_date Optional. A character string or Date object in
@@ -45,7 +45,13 @@
 #'   see `download_data_huggingface()` for details. If `domain` is
 #'   `"Damodaran"`, arguments such as `region` and `year` are passed to
 #'   `download_data_damodaran()`, which selects years via `year` instead of
-#'   `start_date` and `end_date`. If `domain` is `"WRDS"` or `"Pseudo Data"`,
+#'   `start_date` and `end_date`. If `domain` is
+#'   `"Open Source Asset Pricing"`, `dataset` is one of
+#'   `"long_short_returns"` (the default), `"signal_doc"`, `"predictors"`,
+#'   or `"signed_predictors"`, `release` selects the data release on
+#'   Hugging Face, `signals` selects factors or predictors, and `sheet_id`
+#'   downloads long-short returns from Google Drive instead; see
+#'   `download_data_osap()`. If `domain` is `"WRDS"` or `"Pseudo Data"`,
 #'   `quiet = TRUE` suppresses the messages about the WRDS connection and
 #'   the download progress, or the pseudo-data notice.
 #'
@@ -64,12 +70,31 @@
 #'   "2020-12-31"
 #' )
 #' download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
-#' download_data("Index Constituents", index = "DAX")
+#' download_data("Index Constituents", index = "S&P 500")
 #' download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #' download_data("FRED", "FRED-MD")
 #' download_data("FRED", "FRED-MD", transform = TRUE)
 #' download_data("FRED", "FRED-QD", vintage = "2020-03")
 #' download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
+#' download_data(
+#'   "Baker-Wurgler",
+#'   "sentiment_monthly",
+#'   "2020-01-01",
+#'   "2020-12-31"
+#' )
+#' download_data(
+#'   "Economic Policy Uncertainty",
+#'   "epu_monthly",
+#'   "2020-01-01",
+#'   "2020-12-31"
+#' )
+#' download_data(
+#'   "Ludvigson",
+#'   "uncertainty_monthly",
+#'   "2020-01-01",
+#'   "2020-12-31",
+#'   horizon = 12
+#' )
 #' download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 #' download_data(
 #'   "Tidy Finance",
@@ -200,6 +225,7 @@ download_data <- function(
     )
   } else if (domain == "Open Source Asset Pricing") {
     processed_data <- download_data_osap(
+      dataset = if (is.null(dataset)) "long_short_returns" else dataset,
       start_date = start_date,
       end_date = end_date,
       ...
@@ -220,6 +246,27 @@ download_data <- function(
   } else if (domain == "Stambaugh-Yuan") {
     processed_data <- download_data_stambaugh_yuan(
       dataset = if (is.null(dataset)) "monthly" else dataset,
+      start_date = start_date,
+      end_date = end_date,
+      ...
+    )
+  } else if (domain == "Baker-Wurgler") {
+    processed_data <- download_data_baker_wurgler(
+      dataset = if (is.null(dataset)) "sentiment_monthly" else dataset,
+      start_date = start_date,
+      end_date = end_date,
+      ...
+    )
+  } else if (domain == "Economic Policy Uncertainty") {
+    processed_data <- download_data_epu(
+      dataset = if (is.null(dataset)) "epu_monthly" else dataset,
+      start_date = start_date,
+      end_date = end_date,
+      ...
+    )
+  } else if (domain == "Ludvigson") {
+    processed_data <- download_data_ludvigson(
+      dataset = if (is.null(dataset)) "uncertainty_monthly" else dataset,
       start_date = start_date,
       end_date = end_date,
       ...
@@ -432,6 +479,9 @@ check_supported_domain <- function(domain) {
     "Global Factor Data",
     "Pastor-Stambaugh",
     "Stambaugh-Yuan",
+    "Baker-Wurgler",
+    "Economic Policy Uncertainty",
+    "Ludvigson",
     "Damodaran",
     "Tidy Finance"
   )

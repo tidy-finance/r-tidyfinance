@@ -1,7 +1,65 @@
 # tidyfinance (development version)
 
+## Breaking changes
+
+- `download_data_osap()` and `download_data("Open Source Asset Pricing")` now
+  download the long-short returns from the
+  [Open Source Asset Pricing dataset on Hugging Face](https://huggingface.co/datasets/OpenSourceAP/CrossSection)
+  instead of Google Drive, which OSAP no longer updates. The default is the
+  October 2026 release (v2.1.0) instead of the October 2025 release (v2.0.0).
+  It runs through December 2025, uses CRSP v2 (CIZ), and revises 26
+  predictors, so results change slightly (#352).
+- `download_data_osap()` gains `release` to download an earlier release from
+  Hugging Face, e.g., `release = "2025.10"`. `sheet_id` now defaults to
+  `NULL`. Pass a Google Drive file ID to download a release from Google Drive
+  as before (#352).
+
 ## Bug fixes
 
+- `compute_breakpoints()` and `assign_portfolio()` now put a stock whose
+  sorting value sits exactly on an interior breakpoint into the portfolio
+  above it, as documented. Breakpoint probabilities built with `seq()` could
+  round slightly up (e.g., 0.6000000000000001), which placed such a stock in
+  the portfolio below, left a portfolio empty, and triggered a misleading
+  warning about clusters. The `1e-20` added to all breakpoints but the first
+  is gone too: it pushed a value of exactly zero on a breakpoint into the
+  portfolio below (#364).
+
+- `compute_breakpoints()` with `smooth_bunching = TRUE` no longer puts the
+  largest value outside a cluster at the upper edge into the edge portfolio.
+  The `1e-15` added to separate it from the cluster was lost in rounding for
+  values above about 8 (#364).
+
+- `download_data_constituents()` works again for the S&P 500, S&P 100,
+  S&P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging
+  Markets and MSCI ACWI. iShares changed its website in December 2026, and
+  the old `.ajax?fileType=csv` holdings links now return a web page, which
+  failed with "Can't transform a data frame with duplicate names". These
+  indexes now read the `latest-holdings.csv` files of iShares' US funds
+  (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as these
+  files spell them (e.g. "Hong Kong Exchanges And Clearing Ltd") get the
+  same Yahoo suffix and currency as before.
+- `download_data_constituents()` no longer returns swaps and warrants for the
+  US indexes. iShares' `latest-holdings.csv` files list them with asset class
+  "Equity", so the S&P SmallCap 600 returned 63 duplicated symbols. Rows whose
+  `Type` is not "EQUITY" are now dropped.
+- `download_data_constituents()` works again for the DAX, MDAX, TecDAX,
+  EURO STOXX 50, STOXX Europe 600, MSCI Europe, FTSE 100, Nasdaq 100, Dow
+  Jones and Nikkei 225. These indexes now read the fund documents of
+  iShares' European funds, Excel 2003 XML workbooks, which `path` also
+  accepts. The workbooks state no location and no exchange of the holdings:
+  `location` is now `NA`, and `exchange` is set from the index for indexes
+  listed on one exchange (e.g. Xetra for the DAX) and otherwise from the
+  currency where that points to one exchange (e.g. GBP, CHF, SEK). Euro
+  stocks of the EURO STOXX 50, STOXX Europe 600 and MSCI Europe have no
+  exchange and no Yahoo suffix, so two of them can share a symbol (e.g. `SAN`
+  for Banco Santander and Sanofi). TecDAX now points to the right fund
+  (portfolio ID 251975 instead of 251948).
+- A download that returns a web page now fails with a message that says so
+  and points to `path`, instead of a parsing error.
+- Downloads no longer send a random browser user agent (#356). This affects 
+  Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
+  Hugging Face and index constituent downloads.
 - `download_data("Tidy Finance", "factor_library", ...)` and
   `"factor_library_costs"` filter on the grid columns of the November 2026
   release: `min_stock_price`, which defaults to `NA` (no price filter),
@@ -18,6 +76,39 @@
   and `"factor_library_costs"` passes every cost column through, such as
   `cost_hierarchy_spread` or a later measure from intraday data. A result
   without any cost file has only the columns `id` and `date`.
+
+## New features
+
+- New `download_data_epu()` and `download_data("Economic Policy Uncertainty",
+  ...)` download the monthly US Economic Policy Uncertainty index of Baker,
+  Bloom, and Davis (2016) from policyuncertainty.com: `"epu_monthly"`, the
+  news-based index from 1900, and `"epu_three_component_monthly"`, the legacy
+  three-component index from 1985 with its components. Reading the Excel
+  file requires the `readxl` package.
+- New `download_data_ludvigson()` and `download_data("Ludvigson", ...)`
+  download the monthly macro, financial, and real uncertainty indexes of
+  Jurado, Ludvigson, and Ng (2015) and Ludvigson, Ma, and Ng (2021) from
+  Sydney Ludvigson's website, for a forecast `horizon` of 1, 3, or 12 months.
+  The file name changes with each update, so the function reads the current
+  link from the website; pass `url` if the website changes. Reading the Excel
+  files requires the `readxl` package.
+- New `download_data_baker_wurgler()` and `download_data("Baker-Wurgler",
+  "sentiment_monthly")` download the monthly investor sentiment index of
+  Baker and Wurgler (2006, 2007), together with its sentiment proxies and
+  macroeconomic indicators, from Jeffrey Wurgler's website. Reading the Excel
+  file requires the `readxl` package.
+- `download_data_osap()` and `download_data("Open Source Asset Pricing", ...)`
+  gain the datasets `"signal_doc"`, the documentation of all predictors and
+  placebos, and `"predictors"` and `"signed_predictors"`, the monthly
+  firm-level predictors with columns `permno`, `date`, and one column per
+  predictor. The predictor files are about 2 GB (#352).
+- `download_data_osap()` gains `signals` to read selected predictors of the
+  long-short returns and the firm-level predictors, e.g., `signals = "BM"` for
+  the time series of a single factor (#352).
+- `download_data_jkp()` and `download_data("Global Factor Data", ...)` accept
+  several values in `factors`, e.g., `factors = c("be_me", "ret_12_1")`, for
+  the `"factors"` and `"portfolios"` datasets. They download one file each and
+  combine them into one table. If any file fails, they return an empty tibble.
 
 # tidyfinance 1.0.0
 

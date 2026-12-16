@@ -166,7 +166,7 @@ compute_breakpoints <- function(
     if (n_portfolios <= 1L) {
       cli::cli_abort("{.arg n_portfolios} must be larger than 1.")
     }
-    probs <- seq(0, 1, length.out = n_portfolios + 1L)
+    probs <- seq.int(0L, n_portfolios) / n_portfolios
   } else {
     probs <- c(0, percentiles, 1)
     n_portfolios <- length(probs) - 1L
@@ -197,15 +197,16 @@ compute_breakpoints <- function(
       mask <- sorting_values > breakpoints[1] &
         sorting_values < breakpoints[n_portfolios + 1]
       sorting_values_new <- sorting_values[mask]
-      probs_new <- seq(0, 1, length.out = n_portfolios - 1L)
+      probs_new <- seq.int(0L, n_portfolios - 2L) / max(n_portfolios - 2L, 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
         na.rm = TRUE,
         names = FALSE
       )
-      breakpoints_new[n_portfolios - 1L] <- breakpoints_new[n_portfolios - 1L] +
-        1e-15
+      breakpoints_new[n_portfolios - 1L] <- next_double_up(
+        breakpoints_new[n_portfolios - 1L]
+      )
       breakpoints <- c(
         breakpoints[1],
         breakpoints_new,
@@ -222,7 +223,7 @@ compute_breakpoints <- function(
       }
 
       sorting_values_new <- sorting_values[sorting_values > breakpoints[1]]
-      probs_new <- seq(0, 1, length.out = n_portfolios)
+      probs_new <- seq.int(0L, n_portfolios - 1L) / (n_portfolios - 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
@@ -242,20 +243,20 @@ compute_breakpoints <- function(
       sorting_values_new <- sorting_values[
         sorting_values < breakpoints[n_portfolios]
       ]
-      probs_new <- seq(0, 1, length.out = n_portfolios)
+      probs_new <- seq.int(0L, n_portfolios - 1L) / (n_portfolios - 1L)
       breakpoints_new <- quantile(
         sorting_values_new,
         probs = probs_new,
         na.rm = TRUE,
         names = FALSE
       )
-      breakpoints_new[n_portfolios] <- breakpoints_new[n_portfolios] + 1e-15
+      breakpoints_new[n_portfolios] <- next_double_up(
+        breakpoints_new[n_portfolios]
+      )
       breakpoints <- c(breakpoints_new, breakpoints[n_portfolios + 1])
     }
   }
 
-  breakpoints[2:(n_portfolios + 1L)] <- breakpoints[2:(n_portfolios + 1L)] +
-    1e-20
   breakpoints
 }
 
@@ -306,4 +307,19 @@ compute_min_mktcap <- function(
     na.rm = TRUE,
     names = FALSE
   )
+}
+
+#' Smallest step above a value that survives rounding
+#'
+#' Returns a value strictly above `x` and close to it. A fixed epsilon such as
+#' `1e-15` is lost in rounding once `abs(x)` exceeds about 8, so the step
+#' scales with `x`.
+#'
+#' @param x A finite numeric value.
+#'
+#' @returns A numeric value strictly greater than `x`.
+#'
+#' @noRd
+next_double_up <- function(x) {
+  x + max(abs(x) * .Machine$double.eps, .Machine$double.xmin)
 }

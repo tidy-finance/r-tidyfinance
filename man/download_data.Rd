@@ -19,12 +19,12 @@ returned by \code{\link[=list_supported_datasets]{list_supported_datasets()}}: \
 \code{"Goyal-Welch"}, \code{"WRDS"}, \code{"Pseudo Data"}, \code{"Index Constituents"},
 \code{"FRED"}, \code{"Stock Prices"}, \code{"Open Source Asset Pricing"},
 \code{"Global Factor Data"}, \code{"Pastor-Stambaugh"}, \code{"Stambaugh-Yuan"},
-\code{"Damodaran"}, or \code{"Tidy Finance"}. Use \code{"Pseudo Data"} to obtain
-pseudo data with the
-same schema as \code{"WRDS"} for testing or rendering without a WRDS
-subscription. The previous machine-readable names (e.g., \code{"famafrench"},
-\code{"wrds"}, \code{"pseudo"}, \code{"tidyfinance"}) are deprecated but still
-accepted.}
+\code{"Baker-Wurgler"}, \code{"Economic Policy Uncertainty"}, \code{"Ludvigson"},
+\code{"Damodaran"}, or \code{"Tidy Finance"}. Use
+\code{"Pseudo Data"} to obtain pseudo data with the same schema as \code{"WRDS"}
+for testing or rendering without a WRDS subscription. The previous
+machine-readable names (e.g., \code{"famafrench"}, \code{"wrds"}, \code{"pseudo"},
+\code{"tidyfinance"}) are deprecated but still accepted.}
 
 \item{dataset}{Optional. The specific dataset to download within the
 domain.}
@@ -58,7 +58,13 @@ and downloads the specified portfolios directly. \code{revision} and
 see \code{download_data_huggingface()} for details. If \code{domain} is
 \code{"Damodaran"}, arguments such as \code{region} and \code{year} are passed to
 \code{download_data_damodaran()}, which selects years via \code{year} instead of
-\code{start_date} and \code{end_date}. If \code{domain} is \code{"WRDS"} or \code{"Pseudo Data"},
+\code{start_date} and \code{end_date}. If \code{domain} is
+\code{"Open Source Asset Pricing"}, \code{dataset} is one of
+\code{"long_short_returns"} (the default), \code{"signal_doc"}, \code{"predictors"},
+or \code{"signed_predictors"}, \code{release} selects the data release on
+Hugging Face, \code{signals} selects factors or predictors, and \code{sheet_id}
+downloads long-short returns from Google Drive instead; see
+\code{download_data_osap()}. If \code{domain} is \code{"WRDS"} or \code{"Pseudo Data"},
 \code{quiet = TRUE} suppresses the messages about the WRDS connection and
 the download progress, or the pseudo-data notice.}
 }
@@ -82,12 +88,31 @@ download_data(
   "2020-12-31"
 )
 download_data("Goyal-Welch", "monthly", "2000-01-01", "2020-12-31")
-download_data("Index Constituents", index = "DAX")
+download_data("Index Constituents", index = "S&P 500")
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 download_data("FRED", "FRED-MD")
 download_data("FRED", "FRED-MD", transform = TRUE)
 download_data("FRED", "FRED-QD", vintage = "2020-03")
 download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
+download_data(
+  "Baker-Wurgler",
+  "sentiment_monthly",
+  "2020-01-01",
+  "2020-12-31"
+)
+download_data(
+  "Economic Policy Uncertainty",
+  "epu_monthly",
+  "2020-01-01",
+  "2020-12-31"
+)
+download_data(
+  "Ludvigson",
+  "uncertainty_monthly",
+  "2020-01-01",
+  "2020-12-31",
+  horizon = 12
+)
 download_data("Damodaran", "wacc", region = "europe", year = 2020:2024)
 download_data(
   "Tidy Finance",
@@ -123,14 +148,17 @@ download_data(
 }
 \seealso{
 Other download functions:
+\code{\link[=download_data_baker_wurgler]{download_data_baker_wurgler()}},
 \code{\link[=download_data_constituents]{download_data_constituents()}},
 \code{\link[=download_data_damodaran]{download_data_damodaran()}},
+\code{\link[=download_data_epu]{download_data_epu()}},
 \code{\link[=download_data_factors_ff]{download_data_factors_ff()}},
 \code{\link[=download_data_factors_q]{download_data_factors_q()}},
 \code{\link[=download_data_fred]{download_data_fred()}},
 \code{\link[=download_data_fred_md]{download_data_fred_md()}},
 \code{\link[=download_data_huggingface]{download_data_huggingface()}},
 \code{\link[=download_data_jkp]{download_data_jkp()}},
+\code{\link[=download_data_ludvigson]{download_data_ludvigson()}},
 \code{\link[=download_data_macro_predictors]{download_data_macro_predictors()}},
 \code{\link[=download_data_osap]{download_data_osap()}},
 \code{\link[=download_data_pastor_stambaugh]{download_data_pastor_stambaugh()}},

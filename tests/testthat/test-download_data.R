@@ -14,6 +14,9 @@ test_that("download_data dispatches supported domains", {
     download_data_jkp = function(...) out,
     download_data_pastor_stambaugh = function(...) out,
     download_data_stambaugh_yuan = function(...) out,
+    download_data_baker_wurgler = function(...) out,
+    download_data_epu = function(...) out,
+    download_data_ludvigson = function(...) out,
     download_data_damodaran = function(...) out,
     download_data_risk_free = function(...) out,
     download_data_huggingface = function(...) out
@@ -31,6 +34,9 @@ test_that("download_data dispatches supported domains", {
     list("Global Factor Data", NULL),
     list("Pastor-Stambaugh", NULL),
     list("Stambaugh-Yuan", NULL),
+    list("Baker-Wurgler", NULL),
+    list("Economic Policy Uncertainty", NULL),
+    list("Ludvigson", NULL),
     list("Damodaran", NULL),
     list("Tidy Finance", "risk_free"),
     list("Tidy Finance", "factor_library")
@@ -82,6 +88,64 @@ test_that("download_data forwards the dataset to Stambaugh-Yuan", {
   # An explicit dataset is forwarded unchanged.
   download_data("Stambaugh-Yuan", "daily")
   expect_identical(captured, "daily")
+})
+
+test_that("download_data forwards the dataset to Baker-Wurgler", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_baker_wurgler = function(dataset, ...) {
+      captured <<- dataset
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  # A NULL dataset defaults to "sentiment_monthly".
+  download_data("Baker-Wurgler")
+  expect_identical(captured, "sentiment_monthly")
+
+  # An explicit dataset is forwarded unchanged.
+  download_data("Baker-Wurgler", "sentiment_other")
+  expect_identical(captured, "sentiment_other")
+})
+
+test_that("download_data forwards the dataset to Economic Policy Uncertainty", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_epu = function(dataset, ...) {
+      captured <<- dataset
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  # A NULL dataset defaults to "epu_monthly".
+  download_data("Economic Policy Uncertainty")
+  expect_identical(captured, "epu_monthly")
+
+  download_data("Economic Policy Uncertainty", "epu_three_component_monthly")
+  expect_identical(captured, "epu_three_component_monthly")
+})
+
+test_that("download_data forwards the dataset to Ludvigson", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_ludvigson = function(dataset, ...) {
+      captured <<- dataset
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  # A NULL dataset defaults to "uncertainty_monthly".
+  download_data("Ludvigson")
+  expect_identical(captured, "uncertainty_monthly")
+
+  download_data("Ludvigson", "uncertainty_other")
+  expect_identical(captured, "uncertainty_other")
 })
 
 test_that("download_data handles argument errors and legacy inputs", {
@@ -256,4 +320,39 @@ test_that("quiet suppresses the pseudo data notice", {
     "pseudo data"
   )
   expect_no_message(download_data("Pseudo Data", "ccm_links", quiet = TRUE))
+})
+
+test_that("download_data forwards arguments to Open Source Asset Pricing", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_osap = function(...) {
+      captured <<- list(...)
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  download_data("Open Source Asset Pricing", release = "2025.10")
+  expect_identical(captured$release, "2025.10")
+  # A NULL dataset defaults to "long_short_returns".
+  expect_identical(captured$dataset, "long_short_returns")
+
+  download_data("Open Source Asset Pricing", "signal_doc")
+  expect_identical(captured$dataset, "signal_doc")
+})
+
+test_that("download_data forwards several factors to Global Factor Data", {
+  captured <- NULL
+
+  local_mocked_bindings(
+    check_supported_domain = function(domain) NULL,
+    download_data_jkp = function(...) {
+      captured <<- list(...)
+      tibble::tibble(ok = TRUE)
+    }
+  )
+
+  download_data("Global Factor Data", factors = c("be_me", "ret_12_1"))
+  expect_identical(captured$factors, c("be_me", "ret_12_1"))
 })
