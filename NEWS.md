@@ -13,6 +13,11 @@
 - The documentation of `"factor_library_costs"` describes the cost columns of
   the November 2026 release, one per spread measure plus `impact`, which
   replace the single `cost` column of earlier releases.
+- New columns of a factor library release need no change to the package:
+  `filter_factor_library_grid()` accepts a filter on every column of the grid,
+  and `"factor_library_costs"` passes every cost column through, such as
+  `cost_hierarchy_spread` or a later measure from intraday data. A result
+  without any cost file has only the columns `id` and `date`.
 
 # tidyfinance 1.0.0
 
