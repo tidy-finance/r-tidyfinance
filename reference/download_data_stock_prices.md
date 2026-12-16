@@ -69,9 +69,9 @@ Other download functions:
 ``` r
 # \donttest{
   download_data_stock_prices(c("AAPL", "MSFT"))
-#> No `start_date` or `end_date` provided. Using the range 2024-12-15 to
-#> 2025-12-15 to avoid downloading large amounts of data.
-#> # A tibble: 500 × 8
+#> No `start_date` or `end_date` provided. Using the range 2024-12-16 to
+#> 2025-12-16 to avoid downloading large amounts of data.
+#> # A tibble: 502 × 8
 #>    symbol date          volume  open   low  high close adjusted_close
 #>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
 #>  1 AAPL   2024-12-16  51694800  248.  248.  251.  251.           249.
@@ -84,7 +84,7 @@ Other download functions:
 #>  8 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
 #>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
 #> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
-#> # ℹ 490 more rows
+#> # ℹ 492 more rows
   download_data_stock_prices("GOOGL", "2021-01-01", "2022-01-01" )
 #> # A tibble: 252 × 8
 #>    symbol date         volume  open   low  high close adjusted_close

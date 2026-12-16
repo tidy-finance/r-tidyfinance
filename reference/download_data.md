@@ -173,7 +173,7 @@ download_data("Index Constituents", index = "S&P 500")
 #> # ℹ 494 more rows
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
@@ -253,9 +253,9 @@ download_data("FRED", "FRED-QD", vintage = "2020-03")
 #> #   IPMAT <dbl>, IPDMAT <dbl>, IPNMAT <dbl>, IPDCONGD <dbl>, IPB51110SQ <dbl>,
 #> #   IPNCONGD <dbl>, IPBUSEQ <dbl>, IPB51220SQ <dbl>, TCU <dbl>, CUMFNS <dbl>, …
 download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
-#> No `start_date` or `end_date` provided. Using the range 2024-12-15 to
-#> 2025-12-15 to avoid downloading large amounts of data.
-#> # A tibble: 500 × 8
+#> No `start_date` or `end_date` provided. Using the range 2024-12-16 to
+#> 2025-12-16 to avoid downloading large amounts of data.
+#> # A tibble: 502 × 8
 #>    symbol date          volume  open   low  high close adjusted_close
 #>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
 #>  1 AAPL   2024-12-16  51694800  248.  248.  251.  251.           249.
@@ -268,7 +268,7 @@ download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
 #>  8 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
 #>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
 #> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
-#> # ℹ 490 more rows
+#> # ℹ 492 more rows
 download_data(
   "Baker-Wurgler",
   "sentiment_monthly",
@@ -404,7 +404,7 @@ download_data(
   rebalancing = "annual"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 1,572 × 22
+#> # A data frame: 786 × 22
 #>        id date            ret sorting_variable min_size_quantile min_stock_price
 #>     <int> <date>        <dbl> <chr>                        <dbl>           <dbl>
 #>  1 2.53e6 1960-07-01 -0.0149  high52                         0.2              NA
@@ -417,7 +417,7 @@ download_data(
 #>  8 2.53e6 1961-02-01  0.0205  high52                         0.2              NA
 #>  9 2.53e6 1961-03-01  0.00732 high52                         0.2              NA
 #> 10 2.53e6 1961-04-01 -0.00829 high52                         0.2              NA
-#> # ℹ 1,562 more rows
+#> # ℹ 776 more rows
 #> # ℹ 16 more variables: min_listing_age <int>, exclude_financials <lgl>,
 #> #   exclude_utilities <lgl>, exclude_negative_book_equity <lgl>,
 #> #   exclude_negative_earnings <lgl>, sorting_variable_lag <chr>,
@@ -452,7 +452,7 @@ download_data(
   sorting_variable = "bm"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 1,584 × 32
+#> # A data frame: 792 × 32
 #>         id date       turnover cost_quoted cost_gibbs cost_high_low
 #>      <int> <date>        <dbl>       <dbl>      <dbl>         <dbl>
 #>  1 2160626 1960-01-01  1                NA  0.00390       0.00343  
@@ -465,7 +465,7 @@ download_data(
 #>  8 2160626 1960-08-01  0.0338           NA  0.000234      0.000195 
 #>  9 2160626 1960-09-01  0.0190           NA  0.000127      0.0000810
 #> 10 2160626 1960-10-01  0.0206           NA  0.000139      0.0000946
-#> # ℹ 1,574 more rows
+#> # ℹ 782 more rows
 #> # ℹ 26 more variables: cost_close_high_low <dbl>, cost_edge <dbl>,
 #> #   cost_vov <dbl>, cost_composite_spread <dbl>, cost_hierarchy_spread <dbl>,
 #> #   impact <dbl>, microcap_share <dbl>, sorting_variable <chr>,

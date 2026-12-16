@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <a class="navbar-brand me-2" href="../index.html">tidyfinance</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9008</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0.9009</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -147,10 +147,19 @@ contains 5-second aggregated orderbook snapshots filtered to the requested
 date range. For <code>"factor_library"</code>, contains the columns <code>id</code>, <code>date</code>, and
 <code>ret</code> joined with the full grid metadata for the matched portfolio IDs.
 For <code>"factor_library_costs"</code>, contains the columns <code>id</code>, <code>date</code>,
-<code>turnover</code>, <code>cost</code>, and <code>microcap_share</code> joined with the grid metadata in
-the same way. The costs start in January 1994; <code>turnover</code> and <code>cost</code> are
-<code>0</code> in months without trades and <code>microcap_share</code> is <code>NA</code> in months
-without holdings. For <code>"factor_library_persistence"</code>, contains the columns
+<code>turnover</code>, one column <code>cost_&lt;measure&gt;</code> per spread measure of the
+release, in units of <code>ret</code>, <code>impact</code>
+(the price impact per dollar of the size of each leg, so <code>ret - W * impact</code> is the return of legs worth <code>W</code> dollars each), and
+<code>microcap_share</code>, joined with the grid metadata in the same way. The
+costs are <code>0</code> in months without trades and <code>NA</code> before a measure
+starts, e.g. <code>cost_quoted</code> before February 1993. <code>microcap_share</code> is <code>NA</code>
+in months without holdings. The November 2026 release has <code>cost_quoted</code>,
+<code>cost_gibbs</code>, <code>cost_high_low</code>, <code>cost_close_high_low</code>, <code>cost_edge</code>,
+<code>cost_vov</code>, and <code>cost_composite_spread</code>; later releases add measures, such
+as <code>cost_hierarchy_spread</code>, and the package passes every column through,
+so code that selects the costs with <code>starts_with("cost_")</code> keeps working.
+Releases before November 2026 have a single <code>cost</code> column from January
+1994 instead. For <code>"factor_library_persistence"</code>, contains the columns
 <code>sorting_variable</code>, <code>sorting_variable_lag</code>, <code>rebalancing</code>, <code>date</code>, and
 <code>persistence</code>, the Spearman correlation across stocks between the value
 of the sorting variable under the lag and rebalancing and its up-to-date
@@ -170,10 +179,18 @@ values. No default is applied.</p></li>
 <li><p><code>min_size_quantile</code> (defaults to <code>0.2</code>): Fraction of the smallest
 stocks (by market cap) excluded from the portfolio universe. <code>0.2</code>
 drops the bottom 20%.</p></li>
+<li><p><code>min_stock_price</code> (defaults to <code>NA</code>): Minimum stock price in the
+month before, <code>NA</code> (none) or <code>5</code>.</p></li>
+<li><p><code>min_listing_age</code> (defaults to <code>NULL</code>, unrestricted): Minimum
+listing age in months, <code>NA</code> (none) in the current release and <code>24</code> in
+the October 2026 release.</p></li>
 <li><p><code>exclude_financials</code> (defaults to <code>FALSE</code>): Whether to drop
 financial-sector stocks (SIC 6000-6799) from the universe.</p></li>
 <li><p><code>exclude_utilities</code> (default: <code>FALSE</code>): Whether to drop
 utility-sector stocks (SIC 4900-4999) from the universe.</p></li>
+<li><p><code>exclude_negative_book_equity</code> (defaults to <code>NULL</code>,
+unrestricted): Whether to drop firms with negative book equity,
+always <code>FALSE</code> so far.</p></li>
 <li><p><code>exclude_negative_earnings</code> (defaults to <code>FALSE</code>): Whether to
 drop firms with negative earnings before sorting.</p></li>
 <li><p><code>sorting_variable_lag</code> (defaults to <code>"6m"</code>): Lag applied to the
@@ -200,7 +217,14 @@ size quantile of the stocks that set the main breakpoints (e.g.,
 <li><p><code>weighting_scheme</code> (defaults to <code>"VW"</code>): Return weighting within
 portfolios: <code>"VW"</code> for value-weighted, <code>"EW"</code> for equal-weighted, or
 <code>"capped VW"</code> for value-weighted with capped weights.</p></li>
-</ul></div>
+<li><p><code>is_osap_path</code>, <code>is_jkp_path</code>, <code>is_hxz_path</code> (no default): Flags
+for the specification closest to the original study, as Open Source
+Asset Pricing document it, and the specifications of Jensen, Kelly,
+and Pedersen (2023) and of Hou, Xue, and Zhang (2020). These
+specifications differ from the defaults above, so combine the flags
+with <code>fill_all = TRUE</code>, e.g., <code>is_jkp_path = TRUE, fill_all = TRUE</code>.</p></li>
+</ul><p>Defaults on columns that the grid of an earlier release lacks are skipped.</p>
+    </div>
     <div class="section level2">
     <h2 id="revisions">Revisions<a class="anchor" aria-label="anchor" href="#revisions"></a></h2>
 
