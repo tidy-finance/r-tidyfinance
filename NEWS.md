@@ -60,6 +60,22 @@
 - Downloads no longer send a random browser user agent (#356). This affects 
   Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
   Hugging Face and index constituent downloads.
+- `download_data("Tidy Finance", "factor_library", ...)` and
+  `"factor_library_costs"` filter on the grid columns of the November 2026
+  release: `min_stock_price`, which defaults to `NA` (no price filter),
+  `min_listing_age` and `exclude_negative_book_equity`, which are constant
+  within a release and unrestricted by default, and the flags `is_osap_path`, `is_jkp_path`, and `is_hxz_path`, which take
+  no default. Before, every specification came twice, with and without the
+  $5 price filter. Defaults on columns that the grid of an earlier
+  `grid_revision` lacks are skipped.
+- The documentation of `"factor_library_costs"` describes the cost columns of
+  the November 2026 release, one per spread measure plus `impact`, which
+  replace the single `cost` column of earlier releases.
+- New columns of a factor library release need no change to the package:
+  `filter_factor_library_grid()` accepts a filter on every column of the grid,
+  and `"factor_library_costs"` passes every cost column through, such as
+  `cost_hierarchy_spread` or a later measure from intraday data. A result
+  without any cost file has only the columns `id` and `date`.
 
 ## New features
 
