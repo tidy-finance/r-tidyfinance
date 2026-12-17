@@ -1,4 +1,4 @@
-# tidyfinance (development version)
+# tidyfinance 1.1.0
 
 ## Bug fixes
 
@@ -41,8 +41,8 @@
   (portfolio ID 251975 instead of 251948).
 - A download that returns a web page now fails with a message that says so
   and points to `path`, instead of a parsing error.
-- Downloads no longer send a random browser user agent (#356). This affects 
-  Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen, 
+- Downloads no longer send a random browser user agent (#356). This affects
+  Fama-French, Open Source Asset Pricing, Damodaran, Jensen-Kelly-Pedersen,
   Hugging Face and index constituent downloads.
 - `download_data("Tidy Finance", "factor_library", ...)` and
   `"factor_library_costs"` filter on the grid columns of the November 2026
@@ -104,7 +104,7 @@
   Hugging Face, e.g., `release = "2025.10"`. `sheet_id` now defaults to
   `NULL`. Pass a Google Drive file ID to download a release from Google Drive
   as before (#352).
-  
+
 # tidyfinance 1.0.0
 
 ## Breaking changes
@@ -383,7 +383,7 @@
   requested IDs has returns, the result is an empty tibble with all columns.
 
 # tidyfinance 0.8.0
-  
+
 ## New features
 
 - Added `download_data_pastor_stambaugh()` and the `"Pastor-Stambaugh"` domain
@@ -489,7 +489,7 @@
 
 - Added `test-coverage.yaml` workflow and badge to README.
 - Added tests to get coverage to 100% (excl. `set_wrds_credentials()`).
-- Fama-French factor data is now downloaded and parsed internally via `httr2`, 
+- Fama-French factor data is now downloaded and parsed internally via `httr2`,
   so `frenchdata` is no longer declared in `Imports`. The behavior of
   `download_data_factors_ff()` is unchanged.
 - `download_data("tidyfinance", "factor_library", ...)` now honors the
@@ -543,18 +543,18 @@
 - Added `download_data_huggingface()` and `get_available_huggingface_files()`. and support for `type = "hf_high_frequency_sp500"`.
 - Deprecated `type` parameter in favor of `domain` and `dataset`.
 - Added `detail` parameter to `estimate_fama_macbeth()` to include average `n_obs`, `r_squared`, and `adj_r_squared`.
-- Removed lower bound of excess returns in `download_data_wrds_crsp()`. 
+- Removed lower bound of excess returns in `download_data_wrds_crsp()`.
 - Removed `add_lag_columns()` in favor of `add_lagged_columns()`.
 - Added domain `"tidyfinance"` with datasets `"high_frequency_sp500"`, `"factor_library"`, and `"risk_free"`.
 
 ## Improvements
 
-- Removed `renv` due to lack of benefits. 
+- Removed `renv` due to lack of benefits.
 - Moved optional dependencies to imports for improved user experience (except for `furrr`).
 
 ## Bug fixes
 
-- Removed erroneous time zone adjustment in `download_data_wrds_trace_enhanced()` [#133](https://github.com/tidy-finance/r-tidyfinance/issues/133). 
+- Removed erroneous time zone adjustment in `download_data_wrds_trace_enhanced()` [#133](https://github.com/tidy-finance/r-tidyfinance/issues/133).
 - Replaced tabs in `list_supported_types_ff()` with underscores [#134](https://github.com/tidy-finance/r-tidyfinance/issues/134).
 - `compute_portfolio_returns()` and `implement_portfolio_sort()` now apply `min_portfolio_size` to the reported portfolio cross-section. For bivariate sorts this is the firm count per `(main_portfolio, date)` summed across secondary buckets, not per `(main, secondary, date)` cell as before. Previously, setting `min_portfolio_size` to the number of cells (e.g. `n_main * n_secondary`) silently voided every cell. Univariate behaviour is unchanged. The default has changed from `0L` to `1L`, so each reported portfolio is required to have at least one observation by default; pass `min_portfolio_size = 0L` to deactivate the check. The param documentation has also been corrected to reflect that small portfolios receive `NA` (not zero).
 - `compute_long_short_returns()` no longer errors with `object 'top' not found` when the input panel contains only one distinct portfolio (e.g., because `assign_portfolio()` collapsed to a single bucket on a constant sorting variable). The long-short return is now `NA` on such dates, consistent with "no investment, no return", instead of crashing.
@@ -581,7 +581,7 @@
 ## Improvements
 
 - Unified `start_date` and `end_date` validation across applications.
-- Updated tests of `download_*()` functions to cover unavailable or broken resources. 
+- Updated tests of `download_*()` functions to cover unavailable or broken resources.
 
 # tidyfinance 0.4.2
 
@@ -618,12 +618,12 @@
 - Added `list_supported_indexes()` and `download_data_constituents()` to download index constituents.
 - Added `estimate_betas()` to estimate risk factor betas.
 - Added `estimate_fama_macbeth()` to estimate Fama-MacBeth models.
-- Added `download_data_constituents()` to download index constituents. 
+- Added `download_data_constituents()` to download index constituents.
 - Added `download_data_osap()` to download data from Open Source Asset Pricing.
 - Added `download_data_fred()` to download data from Federal Reserve Economic Data.
 - Added `compute_portfolio_returns()` to implement different portfolio sorting approaches.
 - Added `compute_long_short_returns()` to quickly compute long-short portfolio returns.
-- Added `compute_breakpoints()` to make `assign_portfolio()` more flexible. 
+- Added `compute_breakpoints()` to make `assign_portfolio()` more flexible.
 - Added `breakpoint_options()` and `data_options()` to provide more flexibility with respect to column names.
 
 ## Bug fixes
@@ -633,11 +633,11 @@
 ## Improvements
 
 - Migrated to `cli` for error messages and warnings.
-- Aligned documentation across functions. 
-- Switched to `NULL` for optional default values. 
+- Aligned documentation across functions.
+- Switched to `NULL` for optional default values.
 - Removed dependency from named placeholder that is only available from R 4.2 on.
 - Removed `readxl` dependency from `download_data_macro_predictors()`.
-- Removed redundant `check_if_package_installed()` function. 
+- Removed redundant `check_if_package_installed()` function.
 - Updated `estimate_model()` to support both `estimate_betas()` and `estimate_fama_macbeth()`.
 - Updated `assign_portfolio()` to support `compute_portfolio_returns()`.
 - Renamed `download_data_stocks()` to `download_data_stock_prices()` for better naming.
@@ -648,13 +648,13 @@
 
 - Added support for all available Fama-French datasets (check via `list_supported_types()`). All type names are created from a string cleaning algorithm and are hence more consistent. We kept implicit support for legacy type names to avoid breaking existing code.
 - Added new function to download stock data from Yahoo Finance: `download_data_stocks()`.
-- Added support for `wrds_compustat_quarterly`. 
+- Added support for `wrds_compustat_quarterly`.
 
 ## Bug fixes
 
 - CRSP monthly data always contains the historically accurate stock characteristics instead of the oft misleading most recent information.
 - Consistently implemented the `additional_columns` option for CRSP and Compustat instead of having the error prone option to pass columns via `...`.
-- Added replacement of `-999` by NA in Fama-French types, which was missing in the initial implementation. 
+- Added replacement of `-999` by NA in Fama-French types, which was missing in the initial implementation.
 
 ## Improvements
 
@@ -662,7 +662,7 @@
 - Made all `start_date` and `end_date` optional with a message to user which dates are used as defaults.
 - Introduced automatic checks via GitHub Actions workflows.
 - Synchronized `date` column and its references across WRDS types (see corresponding vignette for more information).
-- Improved handling of imports with `tidyfinance-package.R` file. 
+- Improved handling of imports with `tidyfinance-package.R` file.
 - Reformatted DESCRIPTION and roxygen comments for more consistency with `tidyverse` style.
 
 # tidyfinance 0.2.1
