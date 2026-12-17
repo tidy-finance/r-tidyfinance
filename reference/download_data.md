@@ -173,7 +173,7 @@ download_data("Index Constituents", index = "S&P 500")
 #> # ℹ 494 more rows
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value
@@ -253,21 +253,21 @@ download_data("FRED", "FRED-QD", vintage = "2020-03")
 #> #   IPMAT <dbl>, IPDMAT <dbl>, IPNMAT <dbl>, IPDCONGD <dbl>, IPB51110SQ <dbl>,
 #> #   IPNCONGD <dbl>, IPBUSEQ <dbl>, IPB51220SQ <dbl>, TCU <dbl>, CUMFNS <dbl>, …
 download_data("Stock Prices", symbols = c("AAPL", "MSFT"))
-#> No `start_date` or `end_date` provided. Using the range 2024-12-16 to
-#> 2025-12-16 to avoid downloading large amounts of data.
+#> No `start_date` or `end_date` provided. Using the range 2024-12-17 to
+#> 2025-12-17 to avoid downloading large amounts of data.
 #> # A tibble: 502 × 8
 #>    symbol date          volume  open   low  high close adjusted_close
 #>    <chr>  <date>         <dbl> <dbl> <dbl> <dbl> <dbl>          <dbl>
-#>  1 AAPL   2024-12-16  51694800  248.  248.  251.  251.           249.
-#>  2 AAPL   2024-12-17  51356400  250.  250.  254.  253.           251.
-#>  3 AAPL   2024-12-18  56774100  252.  248.  254.  248.           246.
-#>  4 AAPL   2024-12-19  60882300  248.  247.  252   250.           248.
-#>  5 AAPL   2024-12-20 147495300  248.  246.  255   254.           252.
-#>  6 AAPL   2024-12-23  40858800  255.  253.  256.  255.           253.
-#>  7 AAPL   2024-12-24  23234700  255.  255.  258.  258.           256.
-#>  8 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
-#>  9 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
-#> 10 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
+#>  1 AAPL   2024-12-17  51356400  250.  250.  254.  253.           251.
+#>  2 AAPL   2024-12-18  56774100  252.  248.  254.  248.           246.
+#>  3 AAPL   2024-12-19  60882300  248.  247.  252   250.           248.
+#>  4 AAPL   2024-12-20 147495300  248.  246.  255   254.           252.
+#>  5 AAPL   2024-12-23  40858800  255.  253.  256.  255.           253.
+#>  6 AAPL   2024-12-24  23234700  255.  255.  258.  258.           256.
+#>  7 AAPL   2024-12-26  27237100  258.  258.  260.  259.           257.
+#>  8 AAPL   2024-12-27  42355300  258.  253.  259.  256.           254.
+#>  9 AAPL   2024-12-30  35557500  252.  251.  254.  252.           250.
+#> 10 AAPL   2024-12-31  39480700  252.  249.  253.  250.           248.
 #> # ℹ 492 more rows
 download_data(
   "Baker-Wurgler",

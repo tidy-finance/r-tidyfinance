@@ -1,24 +1,6 @@
 # Changelog
 
-## tidyfinance (development version)
-
-### Breaking changes
-
-- [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md)
-  and `download_data("Open Source Asset Pricing")` now download the
-  long-short returns from the [Open Source Asset Pricing dataset on
-  Hugging
-  Face](https://huggingface.co/datasets/OpenSourceAP/CrossSection)
-  instead of Google Drive, which OSAP no longer updates. The default is
-  the October 2026 release (v2.1.0) instead of the October 2025 release
-  (v2.0.0). It runs through December 2025, uses CRSP v2 (CIZ), and
-  revises 26 predictors, so results change slightly
-  ([\#352](https://github.com/tidy-finance/r-tidyfinance/issues/352)).
-- [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md)
-  gains `release` to download an earlier release from Hugging Face,
-  e.g., `release = "2025.10"`. `sheet_id` now defaults to `NULL`. Pass a
-  Google Drive file ID to download a release from Google Drive as before
-  ([\#352](https://github.com/tidy-finance/r-tidyfinance/issues/352)).
+## tidyfinance 1.1.0
 
 ### Bug fixes
 
@@ -34,14 +16,12 @@
   breakpoints but the first is gone too: it pushed a value of exactly
   zero on a breakpoint into the portfolio below
   ([\#364](https://github.com/tidy-finance/r-tidyfinance/issues/364)).
-
 - [`compute_breakpoints()`](https://r.tidy-finance.org/reference/compute_breakpoints.md)
   with `smooth_bunching = TRUE` no longer puts the largest value outside
   a cluster at the upper edge into the edge portfolio. The `1e-15` added
   to separate it from the cluster was lost in rounding for values above
   about 8
   ([\#364](https://github.com/tidy-finance/r-tidyfinance/issues/364)).
-
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   works again for the S&P 500, S&P 100, S&P SmallCap 600, Russell 1000,
   2000 and 3000, MSCI World, MSCI Emerging Markets and MSCI ACWI.
@@ -52,13 +32,11 @@
   (IVV, OEF, IJR, IWB, IWM, IWV, URTH, EEM, ACWI). Exchange names as
   these files spell them (e.g. “Hong Kong Exchanges And Clearing Ltd”)
   get the same Yahoo suffix and currency as before.
-
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   no longer returns swaps and warrants for the US indexes. iShares’
   `latest-holdings.csv` files list them with asset class “Equity”, so
   the S&P SmallCap 600 returned 63 duplicated symbols. Rows whose `Type`
   is not “EQUITY” are now dropped.
-
 - [`download_data_constituents()`](https://r.tidy-finance.org/reference/download_data_constituents.md)
   works again for the DAX, MDAX, TecDAX, EURO STOXX 50, STOXX Europe
   600, MSCI Europe, FTSE 100, Nasdaq 100, Dow Jones and Nikkei 225.
@@ -72,15 +50,12 @@
   and no Yahoo suffix, so two of them can share a symbol (e.g. `SAN` for
   Banco Santander and Sanofi). TecDAX now points to the right fund
   (portfolio ID 251975 instead of 251948).
-
 - A download that returns a web page now fails with a message that says
   so and points to `path`, instead of a parsing error.
-
 - Downloads no longer send a random browser user agent
   ([\#356](https://github.com/tidy-finance/r-tidyfinance/issues/356)).
   This affects Fama-French, Open Source Asset Pricing, Damodaran,
   Jensen-Kelly-Pedersen, Hugging Face and index constituent downloads.
-
 - `download_data("Tidy Finance", "factor_library", ...)` and
   `"factor_library_costs"` filter on the grid columns of the November
   2026 release: `min_stock_price`, which defaults to `NA` (no price
@@ -90,11 +65,9 @@
   default. Before, every specification came twice, with and without the
   \$5 price filter. Defaults on columns that the grid of an earlier
   `grid_revision` lacks are skipped.
-
 - The documentation of `"factor_library_costs"` describes the cost
   columns of the November 2026 release, one per spread measure plus
   `impact`, which replace the single `cost` column of earlier releases.
-
 - New columns of a factor library release need no change to the package:
   `filter_factor_library_grid()` accepts a filter on every column of the
   grid, and `"factor_library_costs"` passes every cost column through,
@@ -145,6 +118,21 @@
   `"factors"` and `"portfolios"` datasets. They download one file each
   and combine them into one table. If any file fails, they return an
   empty tibble.
+- [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md)
+  and `download_data("Open Source Asset Pricing")` now download the
+  long-short returns from the [Open Source Asset Pricing dataset on
+  Hugging
+  Face](https://huggingface.co/datasets/OpenSourceAP/CrossSection)
+  instead of Google Drive, which OSAP no longer updates. The default is
+  the October 2026 release (v2.1.0) instead of the October 2025 release
+  (v2.0.0). It runs through December 2025, uses CRSP v2 (CIZ), and
+  revises 26 predictors, so results change slightly
+  ([\#352](https://github.com/tidy-finance/r-tidyfinance/issues/352)).
+- [`download_data_osap()`](https://r.tidy-finance.org/reference/download_data_osap.md)
+  gains `release` to download an earlier release from Hugging Face,
+  e.g., `release = "2025.10"`. `sheet_id` now defaults to `NULL`. Pass a
+  Google Drive file ID to download a release from Google Drive as before
+  ([\#352](https://github.com/tidy-finance/r-tidyfinance/issues/352)).
 
 ## tidyfinance 1.0.0
 
