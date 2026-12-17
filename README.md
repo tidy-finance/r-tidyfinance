@@ -431,6 +431,8 @@ download_data(
   start_date = "2020-01-01",
   end_date = "2020-12-31"
 )
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 11s
+#> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 16 × 3
 #>    date       series    value
 #>    <date>     <chr>     <dbl>
@@ -565,24 +567,24 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.6s]
+#> ✔ Connected to WRDS. [14.5s]
 #> 
 #> ℹ Downloading CRSP monthly data from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP monthly data from WRDS. [2.1s]
+#> ✔ Downloaded CRSP monthly data from WRDS. [6.9s]
 #> 
 #> # A tibble: 43,478 × 15
 #>    permno date       calculation_date      ret   shrout    prc primaryexch siccd
 #>     <int> <date>     <date>              <dbl>    <dbl>  <dbl> <chr>       <int>
-#>  1  14313 2020-01-01 2020-01-31        0.00609   2.10e6   2.31 Q            3629
-#>  2  14316 2020-01-01 2020-01-31       -0.158     6.54e7  16.2  Q            2834
-#>  3  14317 2020-01-01 2020-01-31        0.129     2.54e7  79.7  Q            1542
-#>  4  14318 2020-01-01 2020-01-31       -0.0380    6.84e7  31.9  Q            6351
-#>  5  14325 2020-01-01 2020-01-31        0.276     5.94e7  76.0  Q            3841
-#>  6  14328 2020-01-01 2020-01-31       -0.0994    5.21e7   6.52 N            7832
-#>  7  14329 2020-01-01 2020-01-31        0.0171    2.49e8  44.1  N            5812
-#>  8  14338 2020-01-01 2020-01-31       -0.0280    2.82e8 108.   N            7011
-#>  9  14339 2020-01-01 2020-01-31        0.111     2.05e7   6.5  Q            6799
-#> 10  14352 2020-01-01 2020-01-31        0.0295    3.92e7   8.73 Q            2834
+#>  1  10026 2020-01-01 2020-01-31       -0.100     1.89e7 166.   Q            2052
+#>  2  10028 2020-01-01 2020-01-31        0.607     2.69e7   2.17 A            5094
+#>  3  10032 2020-01-01 2020-01-31       -0.0756    2.92e7  71.1  Q            3672
+#>  4  10044 2020-01-01 2020-01-31       -0.0986    6   e6   8.32 Q            2060
+#>  5  10051 2020-01-01 2020-01-31       -0.115     3.73e7  24.4  N            8093
+#>  6  10104 2020-01-01 2020-01-31       -0.00561   3.21e9  52.4  N            7372
+#>  7  10107 2020-01-01 2020-01-31        0.0795    7.61e9 170.   Q            7370
+#>  8  10138 2020-01-01 2020-01-31        0.0959    2.35e8 134.   Q            6211
+#>  9  10145 2020-01-01 2020-01-31       -0.0214    7.15e8 173.   N            5099
+#> 10  10158 2020-01-01 2020-01-31        0.0966    2.90e7  19.2  N            8711
 #> # ℹ 43,468 more rows
 #> # ℹ 7 more variables: listing_age <int>, mktcap <dbl>, mktcap_lag <dbl>,
 #> #   prc_lag <dbl>, exchange <chr>, industry <chr>, ret_excess <dbl>
@@ -598,10 +600,10 @@ download_data(
   end_date = "2020-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.6s]
+#> ✔ Connected to WRDS. [7.1s]
 #> 
 #> ℹ Downloading Compustat annual data from WRDS. This can take a few minutes.
-#> ✔ Downloaded Compustat annual data from WRDS. [1s]
+#> ✔ Downloaded Compustat annual data from WRDS. [2.6s]
 #> 
 #> # A tibble: 11,993 × 25
 #>    gvkey  date       datadate        seq     ceq      at      lt  txditc    txdb
@@ -630,10 +632,10 @@ download_data(
   dataset = "ccm_links"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.8s]
+#> ✔ Connected to WRDS. [8.5s]
 #> 
 #> ℹ Downloading CRSP-Compustat links from WRDS. This can take a few minutes.
-#> ✔ Downloaded CRSP-Compustat links from WRDS. [1s]
+#> ✔ Downloaded CRSP-Compustat links from WRDS. [2.7s]
 #> 
 #> # A tibble: 33,324 × 4
 #>    permno gvkey  linkdt     linkenddt 
@@ -642,7 +644,7 @@ download_data(
 #>  2  10015 001001 1983-09-20 1986-07-31
 #>  3  10023 001002 1972-12-14 1973-06-05
 #>  4  10031 001003 1983-12-07 1989-08-16
-#>  5  54594 001004 1972-04-24 2026-12-14
+#>  5  54594 001004 1972-04-24 2026-12-17
 #>  6  61903 001005 1973-01-31 1983-01-31
 #>  7  10058 001007 1973-10-01 1979-01-30
 #>  8  10058 001007 1979-01-31 1984-09-28
@@ -662,10 +664,10 @@ download_data(
   end_date = "2021-12-31"
 )
 #> ℹ Connecting to WRDS. Approve the Duo request if prompted.
-#> ✔ Connected to WRDS. [2.6s]
+#> ✔ Connected to WRDS. [10.2s]
 #> 
 #> ℹ Downloading enhanced TRACE data from WRDS. This can take a few minutes.
-#> ✔ Downloaded enhanced TRACE data from WRDS. [818ms]
+#> ✔ Downloaded enhanced TRACE data from WRDS. [2.1s]
 #> 
 #> # A tibble: 7,694 × 8
 #>    cusip_id  trd_exctn_dt trd_exctn_tm rptd_pr entrd_vol_qt yld_pt rpt_side_cd
@@ -697,26 +699,26 @@ download_data(
   sorting_variable = "assetgrowth"
 )
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> # A data frame: 779 × 19
+#> # A data frame: 792 × 22
 #>        id date            ret sorting_variable min_size_quantile min_stock_price
 #>     <int> <date>        <dbl> <chr>                        <dbl>           <dbl>
-#>  1 2.12e6 1960-02-01 -0.0272  assetgrowth                    0.2              NA
-#>  2 2.12e6 1960-03-01 -0.0590  assetgrowth                    0.2              NA
-#>  3 2.12e6 1960-04-01 -0.0156  assetgrowth                    0.2              NA
-#>  4 2.12e6 1960-05-01 -0.0751  assetgrowth                    0.2              NA
-#>  5 2.12e6 1960-06-01  0.00232 assetgrowth                    0.2              NA
-#>  6 2.12e6 1960-07-01  0.0306  assetgrowth                    0.2              NA
-#>  7 2.12e6 1960-08-01 -0.0193  assetgrowth                    0.2              NA
-#>  8 2.12e6 1960-09-01  0.0360  assetgrowth                    0.2              NA
-#>  9 2.12e6 1960-10-01  0.0302  assetgrowth                    0.2              NA
-#> 10 2.12e6 1960-11-01 -0.0283  assetgrowth                    0.2              NA
-#> # ℹ 769 more rows
-#> # ℹ 13 more variables: min_listing_age <int>, exclude_financials <lgl>,
+#>  1 2.12e6 1960-01-01  0.0122  assetgrowth                    0.2              NA
+#>  2 2.12e6 1960-02-01 -0.0272  assetgrowth                    0.2              NA
+#>  3 2.12e6 1960-03-01 -0.0590  assetgrowth                    0.2              NA
+#>  4 2.12e6 1960-04-01 -0.0156  assetgrowth                    0.2              NA
+#>  5 2.12e6 1960-05-01 -0.0751  assetgrowth                    0.2              NA
+#>  6 2.12e6 1960-06-01  0.00232 assetgrowth                    0.2              NA
+#>  7 2.12e6 1960-07-01  0.0306  assetgrowth                    0.2              NA
+#>  8 2.12e6 1960-08-01 -0.0193  assetgrowth                    0.2              NA
+#>  9 2.12e6 1960-09-01  0.0347  assetgrowth                    0.2              NA
+#> 10 2.12e6 1960-10-01  0.0295  assetgrowth                    0.2              NA
+#> # ℹ 782 more rows
+#> # ℹ 16 more variables: min_listing_age <int>, exclude_financials <lgl>,
 #> #   exclude_utilities <lgl>, exclude_negative_book_equity <lgl>,
 #> #   exclude_negative_earnings <lgl>, sorting_variable_lag <chr>,
 #> #   rebalancing <chr>, n_portfolios_main <dbl>, sorting_method <chr>,
 #> #   breakpoints_min_size_threshold <dbl>, n_portfolios_secondary <dbl>,
-#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>
+#> #   breakpoints_exchanges <chr>, weighting_scheme <chr>, is_osap_path <lgl>, …
 ```
 
 The package also provides functions to construct your own factor

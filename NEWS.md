@@ -1,19 +1,5 @@
 # tidyfinance (development version)
 
-## Breaking changes
-
-- `download_data_osap()` and `download_data("Open Source Asset Pricing")` now
-  download the long-short returns from the
-  [Open Source Asset Pricing dataset on Hugging Face](https://huggingface.co/datasets/OpenSourceAP/CrossSection)
-  instead of Google Drive, which OSAP no longer updates. The default is the
-  October 2026 release (v2.1.0) instead of the October 2025 release (v2.0.0).
-  It runs through December 2025, uses CRSP v2 (CIZ), and revises 26
-  predictors, so results change slightly (#352).
-- `download_data_osap()` gains `release` to download an earlier release from
-  Hugging Face, e.g., `release = "2025.10"`. `sheet_id` now defaults to
-  `NULL`. Pass a Google Drive file ID to download a release from Google Drive
-  as before (#352).
-
 ## Bug fixes
 
 - `compute_breakpoints()` and `assign_portfolio()` now put a stock whose
@@ -24,12 +10,10 @@
   warning about clusters. The `1e-20` added to all breakpoints but the first
   is gone too: it pushed a value of exactly zero on a breakpoint into the
   portfolio below (#364).
-
 - `compute_breakpoints()` with `smooth_bunching = TRUE` no longer puts the
   largest value outside a cluster at the upper edge into the edge portfolio.
   The `1e-15` added to separate it from the cluster was lost in rounding for
   values above about 8 (#364).
-
 - `download_data_constituents()` works again for the S&P 500, S&P 100,
   S&P SmallCap 600, Russell 1000, 2000 and 3000, MSCI World, MSCI Emerging
   Markets and MSCI ACWI. iShares changed its website in December 2026, and
@@ -109,7 +93,18 @@
   several values in `factors`, e.g., `factors = c("be_me", "ret_12_1")`, for
   the `"factors"` and `"portfolios"` datasets. They download one file each and
   combine them into one table. If any file fails, they return an empty tibble.
-
+- `download_data_osap()` and `download_data("Open Source Asset Pricing")` now
+  download the long-short returns from the
+  [Open Source Asset Pricing dataset on Hugging Face](https://huggingface.co/datasets/OpenSourceAP/CrossSection)
+  instead of Google Drive, which OSAP no longer updates. The default is the
+  October 2026 release (v2.1.0) instead of the October 2025 release (v2.0.0).
+  It runs through December 2025, uses CRSP v2 (CIZ), and revises 26
+  predictors, so results change slightly (#352).
+- `download_data_osap()` gains `release` to download an earlier release from
+  Hugging Face, e.g., `release = "2025.10"`. `sheet_id` now defaults to
+  `NULL`. Pass a Google Drive file ID to download a release from Google Drive
+  as before (#352).
+  
 # tidyfinance 1.0.0
 
 ## Breaking changes
