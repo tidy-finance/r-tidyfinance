@@ -173,7 +173,7 @@ download_data("Index Constituents", index = "S&P 500")
 #> # ℹ 494 more rows
 download_data("FRED", series = c("GDP", "CPIAUCNS"))
 #> No `start_date` or `end_date` provided. Returning the full data set.
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  8s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 1,686 × 3
 #>    date       series value

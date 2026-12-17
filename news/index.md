@@ -1,5 +1,7 @@
 # Changelog
 
+## tidyfinance (development version)
+
 ## tidyfinance 1.1.0
 
 ### Bug fixes

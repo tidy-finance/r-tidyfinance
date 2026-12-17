@@ -99,7 +99,7 @@ Other download functions:
 #> 10 1913-10-01 CPIAUCNS  10  
 #> # ℹ 1,357 more rows
   download_data_fred(c("GDP", "CPIAUCNS"), "2010-01-01", "2010-12-31")
-#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA: 10s
+#> Downloading series ■■■■■■■■■■■■■■■■                  50% | ETA:  9s
 #> Downloading series ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  100% | ETA:  0s
 #> # A tibble: 16 × 3
 #>    date       series    value
