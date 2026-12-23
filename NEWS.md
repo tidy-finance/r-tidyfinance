@@ -1,5 +1,9 @@
 # tidyfinance (development version)
 
+- `citation("tidyfinance")` and the README now give the article
+  "tidyfinance: Transparent Factor Construction for Empirical Asset Pricing",
+  forthcoming in The R Journal, next to the book.
+
 # tidyfinance 1.1.0
 
 ## Bug fixes
