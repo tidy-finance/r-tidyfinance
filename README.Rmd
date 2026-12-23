@@ -336,3 +336,21 @@ winsorize()
 trim()
 create_summary_statistics()
 ```
+
+## Citation
+
+If you use `tidyfinance` in your research, please cite the accompanying article:
+
+> Frey, C., Scheuch, C., Voigt, S., & Weiss, P. (2026). tidyfinance: Transparent Factor Construction for Empirical Asset Pricing. *The R Journal*, forthcoming.
+
+```bibtex
+@article{Frey2026,
+  title = {{tidyfinance}: Transparent Factor Construction for Empirical Asset Pricing},
+  author = {Frey, Christoph and Scheuch, Christoph and Voigt, Stefan and Weiss, Patrick},
+  journal = {The R Journal},
+  year = {2026},
+  note = {Forthcoming}
+}
+```
+
+Run `citation("tidyfinance")` to see the reference for the book *Tidy Finance with R* as well.

@@ -1,3 +1,20 @@
+citHeader("To cite the tidyfinance package in publications, please use the article in The R Journal. To cite the book, please use the second entry:")
+
+bibentry(bibtype = "Article",
+         textVersion = "Frey, Scheuch, Voigt, and Weiss (2026). tidyfinance: Transparent Factor Construction for Empirical Asset Pricing. The R Journal, forthcoming.",
+         title = "{tidyfinance}: Transparent Factor Construction for Empirical Asset Pricing",
+         author = c(person(given = "Christoph",
+                           family = "Frey"),
+                    person(given = "Christoph",
+                           family = "Scheuch"),
+                    person(given = "Stefan",
+                           family = "Voigt"),
+                    person(given = "Patrick",
+                           family = "Weiss")),
+         journal = "The R Journal",
+         year = "2026",
+         note = "Forthcoming")
+
 bibentry(bibtype = "Book",
          textVersion = "Scheuch, Voigt, and Weiss (2023). Tidy Finance with R (1st ed.). Chapman and Hall/CRC. https://doi.org/10.1201/b23237.",
          title = "Tidy Finance with R",
