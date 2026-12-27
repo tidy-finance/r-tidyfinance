@@ -283,7 +283,7 @@ list_supported_jkp_factors <- function(region = NULL, dataset = "factors") {
 #' @noRd
 fetch_jkp_availability <- function(max_tries = 3) {
   url <- paste0(
-    "https://jkpfactors-data.s3.amazonaws.com/public/availability.json"
+    "https://data.jkpfactors.com/public/availability.json"
   )
 
   resp <- httr2::request(url) |>
@@ -351,12 +351,12 @@ validate_jkp_selection <- function(
   invisible(TRUE)
 }
 
-#' Build the S3 Download URL for a Global Factor Data Archive
+#' Build the Download URL for a Global Factor Data Archive
 #'
 #' @keywords internal
 #' @noRd
 build_jkp_url <- function(dataset, region, selector, frequency, weighting) {
-  base_url <- "https://jkpfactors-data.s3.amazonaws.com"
+  base_url <- "https://data.jkpfactors.com"
   # The S3 object keys wrap each selector in literal square brackets, which are
   # URL-encoded as %5B and %5D.
   b <- function(x) paste0("%5B", x, "%5D")
@@ -380,12 +380,12 @@ build_jkp_url <- function(dataset, region, selector, frequency, weighting) {
   }
 }
 
-#' Build the S3 Download URL for a Global Factor Data Reference File
+#' Build the Download URL for a Global Factor Data Reference File
 #'
 #' @keywords internal
 #' @noRd
 build_jkp_reference_url <- function(dataset, frequency) {
-  base_url <- "https://jkpfactors-data.s3.amazonaws.com/public/other"
+  base_url <- "https://data.jkpfactors.com/public/other"
 
   if (dataset == "nyse_cutoffs") {
     paste0(base_url, "/nyse_cutoffs.csv")

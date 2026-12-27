@@ -1,5 +1,10 @@
 # tidyfinance (development version)
 
+- `download_data_jkp()` and `list_supported_jkp_factors()` read Global Factor
+  Data from `data.jkpfactors.com`, the library's own download address, instead
+  of directly from its Amazon S3 bucket. The files and their paths are the
+  same.
+
 # tidyfinance 1.1.0
 
 ## Bug fixes

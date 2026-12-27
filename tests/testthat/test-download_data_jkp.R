@@ -279,14 +279,14 @@ test_that("builds the bracketed S3 object keys", {
   expect_equal(
     build_jkp_url("factors", "usa", "all_factors", "monthly", "vw_cap"),
     paste0(
-      "https://jkpfactors-data.s3.amazonaws.com/public/",
+      "https://data.jkpfactors.com/public/",
       "%5Busa%5D_%5Ball_factors%5D_%5Bmonthly%5D_%5Bvw_cap%5D.zip"
     )
   )
   expect_equal(
     build_jkp_url("portfolios", "usa", "be_me", "monthly", "vw_cap"),
     paste0(
-      "https://jkpfactors-data.s3.amazonaws.com/public/portfolios/",
+      "https://data.jkpfactors.com/public/portfolios/",
       "%5Busa%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.zip"
     )
   )
@@ -294,7 +294,7 @@ test_that("builds the bracketed S3 object keys", {
   expect_equal(
     build_jkp_url("industry", "usa", "gics", "daily", "ew"),
     paste0(
-      "https://jkpfactors-data.s3.amazonaws.com/public/industry/",
+      "https://data.jkpfactors.com/public/industry/",
       "%5Busa%5D_%5Bgics%5D_%5Bmonthly%5D_%5Bew%5D.zip"
     )
   )
