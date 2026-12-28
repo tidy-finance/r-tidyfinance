@@ -3,7 +3,7 @@
 Downloads and processes data from [Global Factor
 Data](https://jkpfactors.com/data), the public data library accompanying
 Jensen, Kelly, and Pedersen (2023). The data are stored as zipped CSV
-files (and a few plain CSV reference files) in a public AWS S3 bucket.
+files (and a few plain CSV reference files) at `data.jkpfactors.com`.
 For the factor, portfolio, and industry products the function validates
 the requested selection against the library's live availability
 manifest, then downloads the matching archive, unzips it, aligns monthly

@@ -2,7 +2,16 @@
 
 ## tidyfinance (development version)
 
+- [`download_data_jkp()`](https://r.tidy-finance.org/reference/download_data_jkp.md)
+  and
+  [`list_supported_jkp_factors()`](https://r.tidy-finance.org/reference/list_supported_jkp_factors.md)
+  read Global Factor Data from `data.jkpfactors.com`, the library’s own
+  download address, instead of directly from its Amazon S3 bucket. The
+  files and their paths are the same.
+
 ## tidyfinance 1.1.0
+
+CRAN release: 2026-12-17
 
 ### Bug fixes
 

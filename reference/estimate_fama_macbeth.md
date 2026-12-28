@@ -46,7 +46,7 @@ estimate_fama_macbeth(
   covariance matrix estimation, and `prewhite`, which indicates whether
   to apply a prewhitening transformation. Default is an empty list,
   which uses the defaults of
-  [`sandwich::NeweyWest()`](https://zeileis.codeberg.page/sandwich/reference/NeweyWest.html):
+  [`sandwich::NeweyWest()`](https://rdrr.io/pkg/sandwich/man/NeweyWest.html):
   prewhitening with a VAR(1) and the automatic bandwidth of Newey and
   West (1994).
 

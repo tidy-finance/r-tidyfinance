@@ -103,13 +103,13 @@ Other download functions:
 #>    <chr>  <chr>                          <chr>         <chr>    <chr>   
 #>  1 AAPL   APPLE                          United States NASDAQ   USD     
 #>  2 MSFT   MICROSOFT                      United States NASDAQ   USD     
-#>  3 NVDA   NVIDIA                         United States NASDAQ   USD     
+#>  3 NVDA   NVIDIA CORP                    United States NASDAQ   USD     
 #>  4 AMZN   AMAZON.COM INC                 United States NASDAQ   USD     
 #>  5 AVGO   BROADCOM INC                   United States NASDAQ   USD     
 #>  6 GOOGL  ALPHABET CLASS A               United States NASDAQ   USD     
 #>  7 META   META PLATFORMS CLASS A         United States NASDAQ   USD     
 #>  8 GOOG   ALPHABET CLASS C               United States NASDAQ   USD     
-#>  9 LLY    ELI LILLY                      United States NYSE     USD     
+#>  9 TSLA   TESLA INC                      United States NASDAQ   USD     
 #> 10 BRK-B  BERKSHIRE HATHAWAY INC CLASS B United States NYSE     USD     
 #> # ℹ 494 more rows
 # }
